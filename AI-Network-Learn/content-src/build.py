@@ -3,6 +3,7 @@ import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ARTICLES
 import a_ai, a_aidev, a_aiinfra, a_net, a_infra, a_secprog
 from g_extra import EXTRA
+from diagrams import DIAGRAMS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = ROOT + '/src/data/'
 PAL = [('#e3f2fd','#1565c0'),('#fff3e0','#ef6c00'),('#f3e5f5','#6a1b9a'),('#e8f5e9','#2e7d32'),('#ffebee','#c62828')]
@@ -38,7 +39,10 @@ def add_alias(lang, alias, gid):
 ids={a['id'] for a in ARTICLES}
 for a in ARTICLES:
     d=a['diagram']
-    if isinstance(d,str): img='/images/'+d
+    if a['id'] in DIAGRAMS:
+        open(f"{ROOT}/public/images/{a['id']}.svg",'w').write(DIAGRAMS[a['id']]())
+        img=f"/images/{a['id']}.svg"
+    elif isinstance(d,str): img='/images/'+d
     else:
         kind,nodes=d; label=' → '.join(nodes)
         open(f"{ROOT}/public/images/{a['id']}.svg",'w').write(svg_flow(nodes,label) if kind=='flow' else svg_stack(nodes,label))

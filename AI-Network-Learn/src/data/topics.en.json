@@ -5,7 +5,7 @@
   "title": "Large Language Models (LLMs)",
   "term": "LLM",
   "short": "An AI model that generates text by predicting the next token.",
-  "image": "/images/llm.svg",
+  "image": "/images/llms.svg",
   "keywords": [
    "LLM",
    "LLMs",
@@ -793,7 +793,7 @@
   "title": "TCP",
   "term": "TCP",
   "short": "A reliable transport protocol: all data arrives, in order, without duplicates.",
-  "image": "/images/tcp-udp.svg",
+  "image": "/images/tcp.svg",
   "keywords": [
    "TCP",
    "transmission control protocol",

@@ -5,7 +5,7 @@
   "title": "Große Sprachmodelle (LLMs)",
   "term": "LLM",
   "short": "Ein KI-Modell, das Text erzeugt, indem es den nächsten Token vorhersagt.",
-  "image": "/images/llm.svg",
+  "image": "/images/llms.svg",
   "keywords": [
    "LLM",
    "LLMs",
@@ -798,7 +798,7 @@
   "title": "TCP",
   "term": "TCP",
   "short": "Ein zuverlässiges Transportprotokoll: alle Daten kommen an, in Reihenfolge, ohne Duplikate.",
-  "image": "/images/tcp-udp.svg",
+  "image": "/images/tcp.svg",
   "keywords": [
    "TCP",
    "Transmission Control Protocol",
