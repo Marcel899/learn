@@ -123,5 +123,826 @@
    "The root refers it to the TLD server (.com).",
    "The TLD refers it to the authoritative server, which returns the answer."
   ]
+ },
+ {
+  "id": "py-hello",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "inputs": [],
+  "title": "Hello, World!",
+  "description": "Your first Python program: print text to the screen.",
+  "question": "Write a program that prints exactly this text:\n\nHello, World!",
+  "starter": "# Use print() to output text\n",
+  "tests": [
+   {
+    "name": "Output is \"Hello, World!\"",
+    "stdout": "Hello, World!"
+   }
+  ],
+  "hints": [
+   "print(\"...\") outputs text.",
+   "Watch the comma and the exclamation mark."
+  ],
+  "solution": [
+   "print() outputs whatever is inside the brackets.",
+   "Text goes in quotes in Python."
+  ],
+  "solutionCode": "print(\"Hello, World!\")"
+ },
+ {
+  "id": "py-greeting",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "inputs": [
+   "Ada"
+  ],
+  "title": "Greeting with input",
+  "description": "Read a name with input() and greet the person.",
+  "question": "Ask for a name with input(). Then print \"Hello, NAME!\".\n\nExample: input Ada → output Hello, Ada!",
+  "starter": "name = input(\"What is your name? \")\n# Now print the greeting\n",
+  "tests": [
+   {
+    "name": "Input \"Ada\"",
+    "inputs": [
+     "Ada"
+    ],
+    "stdout": "Hello, Ada!"
+   },
+   {
+    "name": "Input \"Linus\"",
+    "inputs": [
+     "Linus"
+    ],
+    "stdout": "Hello, Linus!"
+   }
+  ],
+  "hints": [
+   "input() returns the typed text.",
+   "An f-string makes it easy: f\"Hello, {name}!\""
+  ],
+  "solution": [
+   "input() waits for input and stores it in the variable name.",
+   "An f-string inserts the value of name into the text."
+  ],
+  "solutionCode": "name = input(\"What is your name? \")\nprint(f\"Hello, {name}!\")"
+ },
+ {
+  "id": "py-celsius",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "tests": [
+   {
+    "name": "celsius_to_fahrenheit(0) == 32",
+    "expr": "celsius_to_fahrenheit(0)",
+    "expected": "32"
+   },
+   {
+    "name": "celsius_to_fahrenheit(100) == 212",
+    "expr": "celsius_to_fahrenheit(100)",
+    "expected": "212"
+   },
+   {
+    "name": "celsius_to_fahrenheit(-40) == -40",
+    "expr": "celsius_to_fahrenheit(-40)",
+    "expected": "-40"
+   },
+   {
+    "name": "celsius_to_fahrenheit(37.5) == 99.5",
+    "expr": "celsius_to_fahrenheit(37.5)",
+    "expected": "99.5"
+   }
+  ],
+  "title": "Temperature converter",
+  "description": "Your first own function with a return value.",
+  "question": "Write a function celsius_to_fahrenheit(c) that converts degrees Celsius to Fahrenheit.\n\nFormula: F = C × 9 / 5 + 32",
+  "starter": "def celsius_to_fahrenheit(c):\n    # calculate here and return the result\n    pass\n\n\nprint(celsius_to_fahrenheit(100))\n",
+  "hints": [
+   "return hands a value back from a function.",
+   "return c * 9 / 5 + 32"
+  ],
+  "solution": [
+   "The function receives c as a parameter.",
+   "It evaluates the formula and returns the result."
+  ],
+  "solutionCode": "def celsius_to_fahrenheit(c):\n    return c * 9 / 5 + 32"
+ },
+ {
+  "id": "py-even",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "tests": [
+   {
+    "name": "is_even(4) == True",
+    "expr": "is_even(4)",
+    "expected": "True"
+   },
+   {
+    "name": "is_even(7) == False",
+    "expr": "is_even(7)",
+    "expected": "False"
+   },
+   {
+    "name": "is_even(0) == True",
+    "expr": "is_even(0)",
+    "expected": "True"
+   },
+   {
+    "name": "is_even(-3) == False",
+    "expr": "is_even(-3)",
+    "expected": "False"
+   }
+  ],
+  "title": "Even or odd?",
+  "description": "Conditions and the remainder operator %.",
+  "question": "Write a function is_even(n) that returns True if n is even, otherwise False.",
+  "starter": "def is_even(n):\n    pass\n\n\nprint(is_even(4), is_even(7))\n",
+  "hints": [
+   "n % 2 is the remainder after dividing by 2.",
+   "For even numbers the remainder is 0: return n % 2 == 0"
+  ],
+  "solution": [
+   "% gives the remainder of a division.",
+   "If the remainder is 0 the number is even. The comparison == already yields True or False."
+  ],
+  "solutionCode": "def is_even(n):\n    return n % 2 == 0"
+ },
+ {
+  "id": "py-average",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "tests": [
+   {
+    "name": "average([1, 2, 3]) == 2",
+    "expr": "average([1, 2, 3])",
+    "expected": "2"
+   },
+   {
+    "name": "average([10, 20]) == 15",
+    "expr": "average([10, 20])",
+    "expected": "15"
+   },
+   {
+    "name": "average([2.5]) == 2.5",
+    "expr": "average([2.5])",
+    "expected": "2.5"
+   },
+   {
+    "name": "average([]) == 0",
+    "expr": "average([])",
+    "expected": "0"
+   }
+  ],
+  "title": "Calculate an average",
+  "description": "Working with lists.",
+  "question": "Write a function average(numbers) that returns the average of a list of numbers.\n\nAn empty list should give 0.",
+  "starter": "def average(numbers):\n    pass\n\n\nprint(average([1, 2, 3]))\n",
+  "hints": [
+   "sum(numbers) adds all numbers, len(numbers) counts them.",
+   "Check if not numbers: first, otherwise you divide by 0."
+  ],
+  "solution": [
+   "If the list is empty, return 0.",
+   "Otherwise divide the sum by the count."
+  ],
+  "solutionCode": "def average(numbers):\n    if not numbers:\n        return 0\n    return sum(numbers) / len(numbers)"
+ },
+ {
+  "id": "py-calculator",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "calculate(2, '+', 3) == 5",
+    "expr": "calculate(2, '+', 3)",
+    "expected": "5"
+   },
+   {
+    "name": "calculate(10, '-', 4) == 6",
+    "expr": "calculate(10, '-', 4)",
+    "expected": "6"
+   },
+   {
+    "name": "calculate(6, '*', 7) == 42",
+    "expr": "calculate(6, '*', 7)",
+    "expected": "42"
+   },
+   {
+    "name": "calculate(9, '/', 2) == 4.5",
+    "expr": "calculate(9, '/', 2)",
+    "expected": "4.5"
+   },
+   {
+    "name": "calculate(5, '/', 0) == None",
+    "expr": "calculate(5, '/', 0)",
+    "expected": "None"
+   },
+   {
+    "name": "calculate(1, '%', 1) == None",
+    "expr": "calculate(1, '%', 1)",
+    "expected": "None"
+   }
+  ],
+  "title": "Calculator",
+  "description": "if / elif / else: do something different for each operator.",
+  "question": "Write a function calculate(a, op, b). op is one of '+', '-', '*' or '/'.\n\nThe function returns the result. For a division by 0 or an unknown operator it returns None.",
+  "starter": "def calculate(a, op, b):\n    if op == '+':\n        return a + b\n    # add the other operations\n\n\nprint(calculate(2, '+', 3))\nprint(calculate(9, '/', 2))\n",
+  "hints": [
+   "Use elif op == '-': and so on for the other cases.",
+   "For '/' first check whether b == 0.",
+   "Without a return Python returns None automatically, but an explicit return None is clearer."
+  ],
+  "solution": [
+   "Check each operator with if and elif.",
+   "Handle b == 0 for division.",
+   "Return None for anything else."
+  ],
+  "solutionCode": "def calculate(a, op, b):\n    if op == '+':\n        return a + b\n    elif op == '-':\n        return a - b\n    elif op == '*':\n        return a * b\n    elif op == '/':\n        if b == 0:\n            return None\n        return a / b\n    return None"
+ },
+ {
+  "id": "py-fizzbuzz",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "Output 1 to 15",
+    "stdout": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"
+   }
+  ],
+  "title": "FizzBuzz",
+  "description": "The classic programming exercise: loops and conditions.",
+  "question": "Print the numbers 1 to 15, each on its own line. But:\n• divisible by 3 → print \"Fizz\" instead\n• divisible by 5 → \"Buzz\"\n• divisible by 3 and 5 → \"FizzBuzz\"",
+  "starter": "for i in range(1, 16):\n    print(i)\n",
+  "hints": [
+   "range(1, 16) yields 1 to 15.",
+   "Check \"divisible by 15\" first, otherwise the 3 rule fires first."
+  ],
+  "solution": [
+   "A for loop runs over 1 to 15.",
+   "Check i % 15 == 0 first, then i % 3 == 0, then i % 5 == 0.",
+   "Otherwise print the number itself."
+  ],
+  "solutionCode": "for i in range(1, 16):\n    if i % 15 == 0:\n        print('FizzBuzz')\n    elif i % 3 == 0:\n        print('Fizz')\n    elif i % 5 == 0:\n        print('Buzz')\n    else:\n        print(i)"
+ },
+ {
+  "id": "py-password",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "is_strong('Sommer2026') == True",
+    "expr": "is_strong('Sommer2026')",
+    "expected": "True"
+   },
+   {
+    "name": "is_strong('kurz1A') == False  (too short)",
+    "expr": "is_strong('kurz1A')",
+    "expected": "False"
+   },
+   {
+    "name": "is_strong('allessklein1') == False  (no uppercase)",
+    "expr": "is_strong('allessklein1')",
+    "expected": "False"
+   },
+   {
+    "name": "is_strong('OhneZiffern') == False  (no digit)",
+    "expr": "is_strong('OhneZiffern')",
+    "expected": "False"
+   }
+  ],
+  "title": "Password checker",
+  "description": "Inspect characters in a string, matching the authentication topic.",
+  "question": "Write a function is_strong(pw). It returns True if the password\n• is at least 8 characters long,\n• contains at least one digit and\n• contains at least one uppercase letter.\nOtherwise it returns False.",
+  "starter": "def is_strong(pw):\n    pass\n\n\nprint(is_strong(\"Summer2026\"))\n",
+  "hints": [
+   "len(pw) returns the length.",
+   "c.isdigit() and c.isupper() check a single character.",
+   "any(c.isdigit() for c in pw) is True if at least one character is a digit."
+  ],
+  "solution": [
+   "Check the length with len().",
+   "Use any() to check for a digit and an uppercase letter.",
+   "Combine all three conditions with and."
+  ],
+  "solutionCode": "def is_strong(pw):\n    return (len(pw) >= 8\n            and any(c.isdigit() for c in pw)\n            and any(c.isupper() for c in pw))"
+ },
+ {
+  "id": "py-wordcount",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "count_words('a b a') == {'a': 2, 'b': 1}",
+    "expr": "count_words('a b a')",
+    "expected": "{'a': 2, 'b': 1}"
+   },
+   {
+    "name": "count_words('Hello hello world') == {'hello': 2, 'world': 1}",
+    "expr": "count_words('Hello hello world')",
+    "expected": "{'hello': 2, 'world': 1}"
+   },
+   {
+    "name": "count_words('') == {}",
+    "expr": "count_words('')",
+    "expected": "{}"
+   }
+  ],
+  "title": "Count words",
+  "description": "Dictionaries: count how often each word appears.",
+  "question": "Write a function count_words(text). It returns a dictionary that says how often each word appears.\n\nCase does not matter: \"Hello\" and \"hello\" are the same word. Store the words in lowercase.",
+  "starter": "def count_words(text):\n    counts = {}\n    # go through every word and count it\n    return counts\n\n\nprint(count_words(\"Hello hello world\"))\n",
+  "hints": [
+   "text.lower().split() gives a list of lowercase words.",
+   "counts.get(word, 0) returns the current count or 0."
+  ],
+  "solution": [
+   "Lowercase the text and split it into words.",
+   "For each word increase its counter in the dictionary by 1."
+  ],
+  "solutionCode": "def count_words(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts"
+ },
+ {
+  "id": "py-json",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "Berlin → 4.5",
+    "expr": "get_temperature('{\"city\": \"Berlin\", \"temp_c\": 4.5}')",
+    "expected": "4.5"
+   },
+   {
+    "name": "Rome → 17",
+    "expr": "get_temperature('{\"city\": \"Rome\", \"temp_c\": 17}')",
+    "expected": "17"
+   }
+  ],
+  "title": "Read an API response",
+  "description": "Parse JSON, just like with any real web API.",
+  "question": "A weather API answers with JSON text like\n{\"city\": \"Berlin\", \"temp_c\": 4.5}\n\nWrite a function get_temperature(json_text) that returns the temperature (temp_c) as a number.",
+  "starter": "import json\n\n\ndef get_temperature(json_text):\n    pass\n\n\nprint(get_temperature('{\"city\": \"Berlin\", \"temp_c\": 4.5}'))\n",
+  "hints": [
+   "json.loads(text) turns JSON text into a Python dictionary.",
+   "Access a value with data[\"temp_c\"]."
+  ],
+  "solution": [
+   "json.loads() parses the text into a dictionary.",
+   "Return the value under the key \"temp_c\"."
+  ],
+  "solutionCode": "import json\n\n\ndef get_temperature(json_text):\n    data = json.loads(json_text)\n    return data[\"temp_c\"]"
+ },
+ {
+  "id": "py-prime",
+  "topicId": "python",
+  "difficulty": "hard",
+  "type": "python",
+  "tests": [
+   {
+    "name": "is_prime(2) == True",
+    "expr": "is_prime(2)",
+    "expected": "True"
+   },
+   {
+    "name": "is_prime(17) == True",
+    "expr": "is_prime(17)",
+    "expected": "True"
+   },
+   {
+    "name": "is_prime(1) == False",
+    "expr": "is_prime(1)",
+    "expected": "False"
+   },
+   {
+    "name": "is_prime(21) == False",
+    "expr": "is_prime(21)",
+    "expected": "False"
+   },
+   {
+    "name": "is_prime(7919) == True",
+    "expr": "is_prime(7919)",
+    "expected": "True"
+   },
+   {
+    "name": "[n for n in range(20) if is_prime(n)]",
+    "expr": "[n for n in range(20) if is_prime(n)]",
+    "expected": "[2, 3, 5, 7, 11, 13, 17, 19]"
+   }
+  ],
+  "title": "Prime numbers",
+  "description": "Loops that stop early.",
+  "question": "Write a function is_prime(n) that returns True if n is a prime number.\n\nA prime is greater than 1 and divisible only by 1 and itself.",
+  "starter": "def is_prime(n):\n    pass\n\n\nprint([n for n in range(20) if is_prime(n)])\n",
+  "hints": [
+   "Numbers below 2 are not prime.",
+   "Try every divisor from 2 to n - 1. If n % divisor == 0 for one of them, n is not prime.",
+   "Faster: checking divisors up to the square root of n is enough (int(n ** 0.5) + 1)."
+  ],
+  "solution": [
+   "Return False right away for n < 2.",
+   "Check all divisors from 2 up to the square root of n.",
+   "If one divides n without remainder, return False. Otherwise True."
+  ],
+  "solutionCode": "def is_prime(n):\n    if n < 2:\n        return False\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            return False\n    return True"
+ },
+ {
+  "id": "py-calculator-app",
+  "topicId": "python",
+  "difficulty": "hard",
+  "type": "python",
+  "inputs": [
+   "3 + 4",
+   "10 / 4",
+   "7 / 0",
+   "q"
+  ],
+  "title": "Calculator program",
+  "description": "A complete small program: loop, split input, handle errors.",
+  "question": "Write a program that keeps reading a calculation such as \"3 + 4\" and prints the result.\n\n• Number, operator and number are separated by spaces. The numbers are integers.\n• Allowed operators: + - * /\n• For a division by 0 print \"Error: division by zero\".\n• On the input \"q\" print \"Bye!\" and end the program.\n\nExample: 3 + 4 → 7, 10 / 4 → 2.5",
+  "starter": "while True:\n    line = input(\"> \")\n    if line == \"q\":\n        print(\"Bye!\")\n        break\n    # split line into a, op and b and calculate\n",
+  "tests": [
+   {
+    "name": "3 + 4, then q",
+    "inputs": [
+     "3 + 4",
+     "q"
+    ],
+    "stdout": "7\nBye!"
+   },
+   {
+    "name": "All operators",
+    "inputs": [
+     "2 * 6",
+     "9 - 12",
+     "10 / 4",
+     "q"
+    ],
+    "stdout": "12\n-3\n2.5\nBye!"
+   },
+   {
+    "name": "Division by zero",
+    "inputs": [
+     "7 / 0",
+     "1 + 1",
+     "q"
+    ],
+    "stdout": "Error: division by zero\n2\nBye!"
+   }
+  ],
+  "hints": [
+   "line.split() turns \"3 + 4\" into [\"3\", \"+\", \"4\"].",
+   "a, op, b = line.split() gets all three parts at once. Convert a and b with int().",
+   "You can reuse calculate from the \"Calculator\" exercise."
+  ],
+  "solution": [
+   "A while True loop reads line by line.",
+   "On \"q\" say goodbye and leave the loop with break.",
+   "Otherwise split the line, convert the numbers and calculate.",
+   "For division by 0 print the error message."
+  ],
+  "solutionCode": "while True:\n    line = input(\"> \")\n    if line == \"q\":\n        print(\"Bye!\")\n        break\n    a, op, b = line.split()\n    a, b = int(a), int(b)\n    if op == \"+\":\n        print(a + b)\n    elif op == \"-\":\n        print(a - b)\n    elif op == \"*\":\n        print(a * b)\n    elif op == \"/\":\n        if b == 0:\n            print(\"Error: division by zero\")\n        else:\n            print(a / b)"
+ },
+ {
+  "id": "term-orient",
+  "topicId": "linux",
+  "difficulty": "easy",
+  "type": "terminal",
+  "files": {
+   "~/willkommen.txt": "Willkommen auf deinem Server!\nWelcome to your server!\n",
+   "~/notizen/einkauf.txt": "Milch\nBrot\n"
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "First steps in the terminal",
+  "description": "The key commands for finding your way around a server.",
+  "question": "You are logged in to a Linux server via SSH. Look around: where are you, what is here, and what do the files say?",
+  "hints": [
+   "Type a command and press Enter. help lists all commands.",
+   "cd notizen enters the directory, cd .. goes back up."
+  ],
+  "solution": [
+   "pwd shows the current directory.",
+   "ls lists files and directories.",
+   "cat willkommen.txt shows the content.",
+   "cd notizen changes into the directory."
+  ],
+  "solutionCode": "pwd\nls\ncat willkommen.txt\ncd notizen",
+  "tasks": [
+   {
+    "label": "Find out which directory you are in with pwd.",
+    "check": {
+     "type": "ran",
+     "cmd": "pwd"
+    }
+   },
+   {
+    "label": "List the files here with ls.",
+    "check": {
+     "type": "ran",
+     "cmd": "ls"
+    }
+   },
+   {
+    "label": "Read the file willkommen.txt with cat.",
+    "check": {
+     "type": "ran",
+     "cmd": "cat"
+    }
+   },
+   {
+    "label": "Change into the directory notizen with cd.",
+    "check": {
+     "type": "cwd",
+     "path": "~/notizen"
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-project",
+  "topicId": "linux",
+  "difficulty": "easy",
+  "type": "terminal",
+  "files": {},
+  "dirs": [],
+  "cwd": "~",
+  "title": "Create a project folder",
+  "description": "Create directories and files, like when setting up a new project.",
+  "question": "Set up the folder structure for a new project:\n\n~/projekt/\n├── README.md\n└── src/",
+  "hints": [
+   "mkdir name creates a directory, touch name an empty file.",
+   "You can use paths: touch projekt/README.md",
+   "tree shows the structure."
+  ],
+  "solution": [
+   "mkdir projekt",
+   "touch projekt/README.md",
+   "mkdir projekt/src",
+   "cd projekt/src"
+  ],
+  "solutionCode": "mkdir projekt\ntouch projekt/README.md\nmkdir projekt/src\ncd projekt/src",
+  "tasks": [
+   {
+    "label": "Create a directory projekt in your home directory.",
+    "check": {
+     "type": "dir",
+     "path": "~/projekt"
+    }
+   },
+   {
+    "label": "Create an empty file README.md inside it.",
+    "check": {
+     "type": "exists",
+     "path": "~/projekt/README.md"
+    }
+   },
+   {
+    "label": "Create a subdirectory src inside it.",
+    "check": {
+     "type": "dir",
+     "path": "~/projekt/src"
+    }
+   },
+   {
+    "label": "Change into projekt/src.",
+    "check": {
+     "type": "cwd",
+     "path": "~/projekt/src"
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-write",
+  "topicId": "linux",
+  "difficulty": "medium",
+  "type": "terminal",
+  "files": {
+   "~/projekt/README.md": ""
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "Write into files",
+  "description": "Redirect output into files with > and >>.",
+  "question": "Servers have no mouse-driven text editor. Small files are often written directly with echo and a redirect.\n\n>  overwrites the file\n>> appends to the end",
+  "hints": [
+   "echo \"Mein Server\" > projekt/README.md",
+   "For the second line use >> instead of >."
+  ],
+  "solution": [
+   "echo \"Mein Server\" > projekt/README.md writes the first line.",
+   "echo \"Version 1\" >> projekt/README.md appends a line.",
+   "cat projekt/README.md shows both lines."
+  ],
+  "solutionCode": "echo \"Mein Server\" > projekt/README.md\necho \"Version 1\" >> projekt/README.md\ncat projekt/README.md",
+  "tasks": [
+   {
+    "label": "Use echo to write the text \"Mein Server\" into ~/projekt/README.md.",
+    "check": {
+     "type": "content",
+     "path": "~/projekt/README.md",
+     "contains": [
+      "Mein Server"
+     ]
+    }
+   },
+   {
+    "label": "Append a second line \"Version 1\" without deleting the first.",
+    "check": {
+     "type": "content",
+     "path": "~/projekt/README.md",
+     "contains": [
+      "Mein Server\n",
+      "Version 1"
+     ]
+    }
+   },
+   {
+    "label": "Check the result with cat.",
+    "check": {
+     "type": "ran",
+     "cmd": "cat"
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-logs",
+  "topicId": "linux",
+  "difficulty": "medium",
+  "type": "terminal",
+  "files": {
+   "/var/log/app.log": "2026-12-14 08:59:58 INFO  server started on port 8080\n2026-12-14 09:00:03 INFO  GET /api/users 200\n2026-12-14 09:00:07 ERROR database connection refused\n2026-12-14 09:00:09 INFO  GET /api/users 200\n2026-12-14 09:00:12 WARN  slow response 2300ms\n2026-12-14 09:00:15 ERROR disk almost full (95%)\n2026-12-14 09:00:21 INFO  POST /api/orders 201\n"
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "Find errors in logs",
+  "description": "Use grep to filter the important lines out of a long log file.",
+  "question": "Your web app behaves strangely. Find the error messages in the log file /var/log/app.log and save them into a separate file for your colleague.",
+  "hints": [
+   "grep ERROR /var/log/app.log shows only matching lines.",
+   "With > you redirect grep's output into a file."
+  ],
+  "solution": [
+   "cat /var/log/app.log shows the whole file.",
+   "grep ERROR /var/log/app.log filters the errors.",
+   "grep ERROR /var/log/app.log > ~/fehler.txt saves them."
+  ],
+  "solutionCode": "cat /var/log/app.log\ngrep ERROR /var/log/app.log\ngrep ERROR /var/log/app.log > ~/fehler.txt",
+  "tasks": [
+   {
+    "label": "Look at the log file /var/log/app.log.",
+    "check": {
+     "type": "ran",
+     "cmd": "cat"
+    }
+   },
+   {
+    "label": "Use grep to show only the lines containing ERROR.",
+    "check": {
+     "type": "ran",
+     "cmd": "grep"
+    }
+   },
+   {
+    "label": "Save exactly these error lines into ~/fehler.txt.",
+    "check": {
+     "type": "content",
+     "path": "~/fehler.txt",
+     "contains": [
+      "database connection refused",
+      "disk almost full"
+     ],
+     "notContains": [
+      "INFO",
+      "WARN"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-cleanup",
+  "topicId": "linux",
+  "difficulty": "medium",
+  "type": "terminal",
+  "files": {
+   "~/downloads/alt.zip": "PK...",
+   "~/downloads/bericht_final_v2.txt": "Quartalsbericht\n",
+   "~/downloads/foto.png": "PNG",
+   "~/downloads/tmp/cache.bin": "0101"
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "Clean up",
+  "description": "Delete, rename and move files.",
+  "question": "Your downloads folder is a mess. Clean it up. Look at it first with ls or tree.",
+  "hints": [
+   "rm file deletes a file, rm -r dir a directory with its contents.",
+   "mv old new renames. mv file dir/ moves.",
+   "Careful: on real servers deleted files are gone. There is no recycle bin."
+  ],
+  "solution": [
+   "rm downloads/alt.zip",
+   "mv downloads/bericht_final_v2.txt downloads/bericht.txt",
+   "mkdir bilder, then mv downloads/foto.png bilder/",
+   "rm -r downloads/tmp"
+  ],
+  "solutionCode": "rm downloads/alt.zip\nmv downloads/bericht_final_v2.txt downloads/bericht.txt\nmkdir bilder\nmv downloads/foto.png bilder/\nrm -r downloads/tmp",
+  "tasks": [
+   {
+    "label": "Delete the file downloads/alt.zip.",
+    "check": {
+     "type": "absent",
+     "path": "~/downloads/alt.zip"
+    }
+   },
+   {
+    "label": "Rename bericht_final_v2.txt to bericht.txt.",
+    "check": {
+     "type": "content",
+     "path": "~/downloads/bericht.txt",
+     "contains": [
+      "Quartalsbericht"
+     ]
+    }
+   },
+   {
+    "label": "Create a directory ~/bilder and move foto.png into it.",
+    "check": {
+     "type": "exists",
+     "path": "~/bilder/foto.png"
+    }
+   },
+   {
+    "label": "Delete the directory downloads/tmp with its contents.",
+    "check": {
+     "type": "absent",
+     "path": "~/downloads/tmp"
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-pipes",
+  "topicId": "linux",
+  "difficulty": "hard",
+  "type": "terminal",
+  "files": {
+   "/var/log/access.log": "10.0.0.1 - GET /index.html 200\n10.0.0.2 - GET /login 200\n10.0.0.3 - GET /admin 403\n10.0.0.4 - GET /index.html 200\n10.0.0.1 - GET /admin 403\n10.0.0.2 - GET /api/users 200\n10.0.0.3 - GET /admin 403\n10.0.0.4 - GET /favicon.ico 404\n"
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "Chain commands",
+  "description": "Pass one command's output to the next with the pipe |.",
+  "question": "Someone keeps trying to access /admin. Investigate the access log /var/log/access.log.\n\nThe pipe | passes the output of the left command as input to the right one.",
+  "hints": [
+   "wc -l /var/log/access.log counts the lines.",
+   "grep 403 /var/log/access.log shows the forbidden requests.",
+   "grep 403 /var/log/access.log | wc -l > ~/verboten.txt"
+  ],
+  "solution": [
+   "wc -l counts lines.",
+   "grep 403 filters the forbidden requests.",
+   "The pipe passes the result to wc -l, > saves the number."
+  ],
+  "solutionCode": "wc -l /var/log/access.log\ngrep 403 /var/log/access.log\ngrep 403 /var/log/access.log | wc -l > ~/verboten.txt",
+  "tasks": [
+   {
+    "label": "Count with wc -l how many requests are in /var/log/access.log.",
+    "check": {
+     "type": "ran",
+     "cmd": "wc"
+    }
+   },
+   {
+    "label": "Show only the requests with status 403 (forbidden).",
+    "check": {
+     "type": "ran",
+     "cmd": "grep"
+    }
+   },
+   {
+    "label": "Write the number of 403 requests into ~/verboten.txt (just the number). Tip: grep 403 … | wc -l",
+    "check": {
+     "type": "content",
+     "path": "~/verboten.txt",
+     "contains": [
+      "3"
+     ],
+     "notContains": [
+      "GET"
+     ]
+    }
+   }
+  ]
  }
 ]

@@ -4,6 +4,8 @@ import type { Exercise, HttpAnswer } from '../types';
 import { validateHttp, validateText, type HeaderRow, type HttpResult } from '../lib/validate';
 import { useProgress } from '../context/ProgressContext';
 import { useLang } from '../context/LanguageContext';
+import PythonExercise from './PythonExercise';
+import TerminalExercise from './TerminalExercise';
 
 const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD'];
 
@@ -24,7 +26,10 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
 
   return (
     <Box>
-      <Typography className="mono" sx={{ bgcolor: 'grey.100', p: 2, borderRadius: 2, mb: 2 }}>{exercise.question}</Typography>
+      <Typography className="task-brief" sx={{ mb: 2 }}>{exercise.question}</Typography>
+
+      {exercise.type === 'python' && <PythonExercise id={exercise.id} starter={exercise.starter} tests={exercise.tests} inputs={exercise.inputs} onResult={onResult} />}
+      {exercise.type === 'terminal' && <TerminalExercise files={exercise.files} dirs={exercise.dirs} cwd={exercise.cwd} tasks={exercise.tasks} onResult={onResult} />}
 
       {exercise.type === 'http-builder' && <HttpBuilder expected={exercise.answer} response={exercise.response} onResult={onResult} correct={correct} />}
       {exercise.type === 'dns-quiz' && <TextAnswer onSubmit={(v) => onResult(validateText(v, exercise.answer, exercise.acceptable))} />}
@@ -32,7 +37,7 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
 
       <Box aria-live="polite" sx={{ mt: 2 }}>
         {correct === true && <Alert severity="success">{t.correct}</Alert>}
-        {correct === false && <Alert severity="error">{t.wrong}</Alert>}
+        {correct === false && exercise.type !== 'terminal' && <Alert severity="error">{t.wrong}</Alert>}
       </Box>
 
       {hintCount > 0 && (
@@ -59,6 +64,7 @@ export default function ExerciseView({ exercise }: { exercise: Exercise }) {
           {exercise.type === 'multiple-choice' && <Typography>{t.answer}: <strong>{exercise.options[exercise.answer]}</strong></Typography>}
           {exercise.type === 'dns-quiz' && <Typography>{t.answer}: <strong>{exercise.answer}</strong></Typography>}
           {exercise.type === 'http-builder' && <Typography className="mono" component="pre">{formatRequest(exercise.answer)}</Typography>}
+          {exercise.solutionCode && <pre className="solution-code">{exercise.solutionCode}</pre>}
         </Box>
       </Collapse>
     </Box>

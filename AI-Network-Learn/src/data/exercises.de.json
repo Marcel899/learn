@@ -123,5 +123,826 @@
    "Der Root verweist auf den TLD-Server (.com).",
    "Der TLD verweist auf den autoritativen Server, der die Antwort liefert."
   ]
+ },
+ {
+  "id": "py-hello",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "inputs": [],
+  "title": "Hallo, Welt!",
+  "description": "Dein erstes Python-Programm: Text auf dem Bildschirm ausgeben.",
+  "question": "Schreib ein Programm, das genau diesen Text ausgibt:\n\nHallo, Welt!",
+  "starter": "# Gib mit print() einen Text aus\n",
+  "tests": [
+   {
+    "name": "Ausgabe ist „Hallo, Welt!“",
+    "stdout": "Hallo, Welt!"
+   }
+  ],
+  "hints": [
+   "Mit print(\"...\") gibst du Text aus.",
+   "Achte auf das Komma und das Ausrufezeichen."
+  ],
+  "solution": [
+   "print() gibt alles aus, was in den Klammern steht.",
+   "Text steht in Python in Anführungszeichen."
+  ],
+  "solutionCode": "print(\"Hallo, Welt!\")"
+ },
+ {
+  "id": "py-greeting",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "inputs": [
+   "Ada"
+  ],
+  "title": "Begrüßung mit Eingabe",
+  "description": "Lies mit input() einen Namen ein und begrüße die Person.",
+  "question": "Frag mit input() nach einem Namen. Gib dann „Hallo, NAME!“ aus.\n\nBeispiel: Eingabe Ada → Ausgabe Hallo, Ada!",
+  "starter": "name = input(\"Wie heißt du? \")\n# Gib jetzt die Begrüßung aus\n",
+  "tests": [
+   {
+    "name": "Eingabe „Ada“",
+    "inputs": [
+     "Ada"
+    ],
+    "stdout": "Hallo, Ada!"
+   },
+   {
+    "name": "Eingabe „Linus“",
+    "inputs": [
+     "Linus"
+    ],
+    "stdout": "Hallo, Linus!"
+   }
+  ],
+  "hints": [
+   "input() gibt den eingetippten Text zurück.",
+   "Mit einem f-String geht es am einfachsten: f\"Hallo, {name}!\""
+  ],
+  "solution": [
+   "input() wartet auf eine Eingabe und speichert sie in der Variable name.",
+   "Ein f-String setzt den Wert von name in den Text ein."
+  ],
+  "solutionCode": "name = input(\"Wie heißt du? \")\nprint(f\"Hallo, {name}!\")"
+ },
+ {
+  "id": "py-celsius",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "tests": [
+   {
+    "name": "celsius_to_fahrenheit(0) == 32",
+    "expr": "celsius_to_fahrenheit(0)",
+    "expected": "32"
+   },
+   {
+    "name": "celsius_to_fahrenheit(100) == 212",
+    "expr": "celsius_to_fahrenheit(100)",
+    "expected": "212"
+   },
+   {
+    "name": "celsius_to_fahrenheit(-40) == -40",
+    "expr": "celsius_to_fahrenheit(-40)",
+    "expected": "-40"
+   },
+   {
+    "name": "celsius_to_fahrenheit(37.5) == 99.5",
+    "expr": "celsius_to_fahrenheit(37.5)",
+    "expected": "99.5"
+   }
+  ],
+  "title": "Temperatur-Umrechner",
+  "description": "Deine erste eigene Funktion mit Rückgabewert.",
+  "question": "Schreib eine Funktion celsius_to_fahrenheit(c), die Grad Celsius in Fahrenheit umrechnet.\n\nFormel: F = C × 9 / 5 + 32",
+  "starter": "def celsius_to_fahrenheit(c):\n    # rechne hier und gib das Ergebnis mit return zurück\n    pass\n\n\nprint(celsius_to_fahrenheit(100))\n",
+  "hints": [
+   "Mit return gibt eine Funktion einen Wert zurück.",
+   "return c * 9 / 5 + 32"
+  ],
+  "solution": [
+   "Die Funktion bekommt c als Parameter.",
+   "Sie rechnet die Formel aus und gibt das Ergebnis mit return zurück."
+  ],
+  "solutionCode": "def celsius_to_fahrenheit(c):\n    return c * 9 / 5 + 32"
+ },
+ {
+  "id": "py-even",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "tests": [
+   {
+    "name": "is_even(4) == True",
+    "expr": "is_even(4)",
+    "expected": "True"
+   },
+   {
+    "name": "is_even(7) == False",
+    "expr": "is_even(7)",
+    "expected": "False"
+   },
+   {
+    "name": "is_even(0) == True",
+    "expr": "is_even(0)",
+    "expected": "True"
+   },
+   {
+    "name": "is_even(-3) == False",
+    "expr": "is_even(-3)",
+    "expected": "False"
+   }
+  ],
+  "title": "Gerade oder ungerade?",
+  "description": "Bedingungen und der Rest-Operator %.",
+  "question": "Schreib eine Funktion is_even(n), die True zurückgibt, wenn n gerade ist, sonst False.",
+  "starter": "def is_even(n):\n    pass\n\n\nprint(is_even(4), is_even(7))\n",
+  "hints": [
+   "n % 2 ist der Rest beim Teilen durch 2.",
+   "Bei geraden Zahlen ist der Rest 0: return n % 2 == 0"
+  ],
+  "solution": [
+   "% liefert den Rest einer Division.",
+   "Ist der Rest 0, ist die Zahl gerade. Der Vergleich == liefert direkt True oder False."
+  ],
+  "solutionCode": "def is_even(n):\n    return n % 2 == 0"
+ },
+ {
+  "id": "py-average",
+  "topicId": "python",
+  "difficulty": "easy",
+  "type": "python",
+  "tests": [
+   {
+    "name": "average([1, 2, 3]) == 2",
+    "expr": "average([1, 2, 3])",
+    "expected": "2"
+   },
+   {
+    "name": "average([10, 20]) == 15",
+    "expr": "average([10, 20])",
+    "expected": "15"
+   },
+   {
+    "name": "average([2.5]) == 2.5",
+    "expr": "average([2.5])",
+    "expected": "2.5"
+   },
+   {
+    "name": "average([]) == 0",
+    "expr": "average([])",
+    "expected": "0"
+   }
+  ],
+  "title": "Durchschnitt berechnen",
+  "description": "Mit Listen rechnen.",
+  "question": "Schreib eine Funktion average(numbers), die den Durchschnitt einer Liste von Zahlen zurückgibt.\n\nBei einer leeren Liste soll 0 herauskommen.",
+  "starter": "def average(numbers):\n    pass\n\n\nprint(average([1, 2, 3]))\n",
+  "hints": [
+   "sum(numbers) addiert alle Zahlen, len(numbers) zählt sie.",
+   "Prüf zuerst mit if not numbers:, ob die Liste leer ist. Sonst teilst du durch 0."
+  ],
+  "solution": [
+   "Ist die Liste leer, gib 0 zurück.",
+   "Sonst teile die Summe durch die Anzahl."
+  ],
+  "solutionCode": "def average(numbers):\n    if not numbers:\n        return 0\n    return sum(numbers) / len(numbers)"
+ },
+ {
+  "id": "py-calculator",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "calculate(2, '+', 3) == 5",
+    "expr": "calculate(2, '+', 3)",
+    "expected": "5"
+   },
+   {
+    "name": "calculate(10, '-', 4) == 6",
+    "expr": "calculate(10, '-', 4)",
+    "expected": "6"
+   },
+   {
+    "name": "calculate(6, '*', 7) == 42",
+    "expr": "calculate(6, '*', 7)",
+    "expected": "42"
+   },
+   {
+    "name": "calculate(9, '/', 2) == 4.5",
+    "expr": "calculate(9, '/', 2)",
+    "expected": "4.5"
+   },
+   {
+    "name": "calculate(5, '/', 0) == None",
+    "expr": "calculate(5, '/', 0)",
+    "expected": "None"
+   },
+   {
+    "name": "calculate(1, '%', 1) == None",
+    "expr": "calculate(1, '%', 1)",
+    "expected": "None"
+   }
+  ],
+  "title": "Taschenrechner",
+  "description": "if / elif / else: je nach Rechenzeichen etwas anderes tun.",
+  "question": "Schreib eine Funktion calculate(a, op, b). op ist eines der Zeichen '+', '-', '*' oder '/'.\n\nDie Funktion gibt das Ergebnis zurück. Bei einer Division durch 0 oder einem unbekannten Zeichen gibt sie None zurück.",
+  "starter": "def calculate(a, op, b):\n    if op == '+':\n        return a + b\n    # ergänze die anderen Rechenarten\n\n\nprint(calculate(2, '+', 3))\nprint(calculate(9, '/', 2))\n",
+  "hints": [
+   "Nutz elif op == '-': usw. für die weiteren Fälle.",
+   "Bei '/' prüfst du zuerst, ob b == 0 ist.",
+   "Steht am Ende kein return, gibt Python automatisch None zurück. Sauberer ist aber ein ausdrückliches return None."
+  ],
+  "solution": [
+   "Prüf jedes Rechenzeichen mit if und elif.",
+   "Fang bei der Division den Fall b == 0 ab.",
+   "Für alles andere gib None zurück."
+  ],
+  "solutionCode": "def calculate(a, op, b):\n    if op == '+':\n        return a + b\n    elif op == '-':\n        return a - b\n    elif op == '*':\n        return a * b\n    elif op == '/':\n        if b == 0:\n            return None\n        return a / b\n    return None"
+ },
+ {
+  "id": "py-fizzbuzz",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "Ausgabe 1 bis 15",
+    "stdout": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"
+   }
+  ],
+  "title": "FizzBuzz",
+  "description": "Der Klassiker unter den Programmier-Übungen: Schleifen und Bedingungen.",
+  "question": "Gib die Zahlen von 1 bis 15 aus, jede in einer eigenen Zeile. Aber:\n• durch 3 teilbar → statt der Zahl „Fizz“\n• durch 5 teilbar → „Buzz“\n• durch 3 und 5 teilbar → „FizzBuzz“",
+  "starter": "for i in range(1, 16):\n    print(i)\n",
+  "hints": [
+   "range(1, 16) liefert 1 bis 15.",
+   "Prüf den Fall „durch 15 teilbar“ zuerst, sonst greift schon die 3er-Regel."
+  ],
+  "solution": [
+   "Eine for-Schleife läuft über 1 bis 15.",
+   "Prüf zuerst i % 15 == 0, dann i % 3 == 0, dann i % 5 == 0.",
+   "Sonst gib die Zahl selbst aus."
+  ],
+  "solutionCode": "for i in range(1, 16):\n    if i % 15 == 0:\n        print('FizzBuzz')\n    elif i % 3 == 0:\n        print('Fizz')\n    elif i % 5 == 0:\n        print('Buzz')\n    else:\n        print(i)"
+ },
+ {
+  "id": "py-password",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "is_strong('Sommer2026') == True",
+    "expr": "is_strong('Sommer2026')",
+    "expected": "True"
+   },
+   {
+    "name": "is_strong('kurz1A') == False  (too short)",
+    "expr": "is_strong('kurz1A')",
+    "expected": "False"
+   },
+   {
+    "name": "is_strong('allessklein1') == False  (no uppercase)",
+    "expr": "is_strong('allessklein1')",
+    "expected": "False"
+   },
+   {
+    "name": "is_strong('OhneZiffern') == False  (no digit)",
+    "expr": "is_strong('OhneZiffern')",
+    "expected": "False"
+   }
+  ],
+  "title": "Passwort-Prüfer",
+  "description": "Zeichen in einem Text untersuchen, passend zum Thema Authentifizierung.",
+  "question": "Schreib eine Funktion is_strong(pw). Sie gibt True zurück, wenn das Passwort\n• mindestens 8 Zeichen lang ist,\n• mindestens eine Ziffer enthält und\n• mindestens einen Großbuchstaben enthält.\nSonst gibt sie False zurück.",
+  "starter": "def is_strong(pw):\n    pass\n\n\nprint(is_strong(\"Sommer2026\"))\n",
+  "hints": [
+   "len(pw) gibt die Länge zurück.",
+   "c.isdigit() und c.isupper() prüfen ein einzelnes Zeichen.",
+   "any(c.isdigit() for c in pw) ist True, wenn mindestens ein Zeichen eine Ziffer ist."
+  ],
+  "solution": [
+   "Prüf die Länge mit len().",
+   "Prüf mit any(), ob eine Ziffer und ein Großbuchstabe vorkommen.",
+   "Verknüpf alle drei Bedingungen mit and."
+  ],
+  "solutionCode": "def is_strong(pw):\n    return (len(pw) >= 8\n            and any(c.isdigit() for c in pw)\n            and any(c.isupper() for c in pw))"
+ },
+ {
+  "id": "py-wordcount",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "count_words('a b a') == {'a': 2, 'b': 1}",
+    "expr": "count_words('a b a')",
+    "expected": "{'a': 2, 'b': 1}"
+   },
+   {
+    "name": "count_words('Hallo hallo Welt') == {'hallo': 2, 'welt': 1}",
+    "expr": "count_words('Hallo hallo Welt')",
+    "expected": "{'hallo': 2, 'welt': 1}"
+   },
+   {
+    "name": "count_words('') == {}",
+    "expr": "count_words('')",
+    "expected": "{}"
+   }
+  ],
+  "title": "Wörter zählen",
+  "description": "Dictionaries: zu jedem Wort zählen, wie oft es vorkommt.",
+  "question": "Schreib eine Funktion count_words(text). Sie gibt ein Dictionary zurück, das zu jedem Wort angibt, wie oft es vorkommt.\n\nGroß- und Kleinschreibung zählt nicht: „Hallo“ und „hallo“ sind dasselbe Wort. Speichere die Wörter kleingeschrieben.",
+  "starter": "def count_words(text):\n    counts = {}\n    # gehe jedes Wort durch und zähle es\n    return counts\n\n\nprint(count_words(\"Hallo hallo Welt\"))\n",
+  "hints": [
+   "text.lower().split() liefert eine Liste der Wörter in Kleinbuchstaben.",
+   "counts.get(wort, 0) liefert den bisherigen Zähler oder 0."
+  ],
+  "solution": [
+   "Mach den Text klein und zerlege ihn mit split() in Wörter.",
+   "Erhöh für jedes Wort den Zähler im Dictionary um 1."
+  ],
+  "solutionCode": "def count_words(text):\n    counts = {}\n    for word in text.lower().split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts"
+ },
+ {
+  "id": "py-json",
+  "topicId": "python",
+  "difficulty": "medium",
+  "type": "python",
+  "tests": [
+   {
+    "name": "Berlin → 4.5",
+    "expr": "get_temperature('{\"city\": \"Berlin\", \"temp_c\": 4.5}')",
+    "expected": "4.5"
+   },
+   {
+    "name": "Rome → 17",
+    "expr": "get_temperature('{\"city\": \"Rome\", \"temp_c\": 17}')",
+    "expected": "17"
+   }
+  ],
+  "title": "API-Antwort auslesen",
+  "description": "JSON parsen, so wie bei jeder echten Web-API.",
+  "question": "Eine Wetter-API antwortet mit JSON-Text wie\n{\"city\": \"Berlin\", \"temp_c\": 4.5}\n\nSchreib eine Funktion get_temperature(json_text), die daraus die Temperatur (temp_c) als Zahl zurückgibt.",
+  "starter": "import json\n\n\ndef get_temperature(json_text):\n    pass\n\n\nprint(get_temperature('{\"city\": \"Berlin\", \"temp_c\": 4.5}'))\n",
+  "hints": [
+   "json.loads(text) wandelt JSON-Text in ein Python-Dictionary um.",
+   "Auf einen Wert greifst du mit daten[\"temp_c\"] zu."
+  ],
+  "solution": [
+   "json.loads() parst den Text in ein Dictionary.",
+   "Gib den Wert unter dem Schlüssel \"temp_c\" zurück."
+  ],
+  "solutionCode": "import json\n\n\ndef get_temperature(json_text):\n    data = json.loads(json_text)\n    return data[\"temp_c\"]"
+ },
+ {
+  "id": "py-prime",
+  "topicId": "python",
+  "difficulty": "hard",
+  "type": "python",
+  "tests": [
+   {
+    "name": "is_prime(2) == True",
+    "expr": "is_prime(2)",
+    "expected": "True"
+   },
+   {
+    "name": "is_prime(17) == True",
+    "expr": "is_prime(17)",
+    "expected": "True"
+   },
+   {
+    "name": "is_prime(1) == False",
+    "expr": "is_prime(1)",
+    "expected": "False"
+   },
+   {
+    "name": "is_prime(21) == False",
+    "expr": "is_prime(21)",
+    "expected": "False"
+   },
+   {
+    "name": "is_prime(7919) == True",
+    "expr": "is_prime(7919)",
+    "expected": "True"
+   },
+   {
+    "name": "[n for n in range(20) if is_prime(n)]",
+    "expr": "[n for n in range(20) if is_prime(n)]",
+    "expected": "[2, 3, 5, 7, 11, 13, 17, 19]"
+   }
+  ],
+  "title": "Primzahlen",
+  "description": "Schleifen mit frühem Abbruch.",
+  "question": "Schreib eine Funktion is_prime(n), die True zurückgibt, wenn n eine Primzahl ist.\n\nEine Primzahl ist größer als 1 und nur durch 1 und sich selbst teilbar.",
+  "starter": "def is_prime(n):\n    pass\n\n\nprint([n for n in range(20) if is_prime(n)])\n",
+  "hints": [
+   "Zahlen kleiner als 2 sind keine Primzahlen.",
+   "Probier alle Teiler von 2 bis n - 1. Findest du einen mit n % teiler == 0, ist n keine Primzahl.",
+   "Schneller: Es reicht, Teiler bis zur Wurzel von n zu prüfen (int(n ** 0.5) + 1)."
+  ],
+  "solution": [
+   "Gib für n < 2 sofort False zurück.",
+   "Prüf alle Teiler von 2 bis zur Wurzel von n.",
+   "Teilt einer davon n ohne Rest, gib False zurück. Sonst True."
+  ],
+  "solutionCode": "def is_prime(n):\n    if n < 2:\n        return False\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            return False\n    return True"
+ },
+ {
+  "id": "py-calculator-app",
+  "topicId": "python",
+  "difficulty": "hard",
+  "type": "python",
+  "inputs": [
+   "3 + 4",
+   "10 / 4",
+   "7 / 0",
+   "q"
+  ],
+  "title": "Taschenrechner-Programm",
+  "description": "Ein komplettes kleines Programm: Schleife, Eingaben zerlegen, Fehler abfangen.",
+  "question": "Schreib ein Programm, das immer wieder eine Rechnung einliest, zum Beispiel „3 + 4“, und das Ergebnis ausgibt.\n\n• Zahl, Rechenzeichen und Zahl sind durch Leerzeichen getrennt. Die Zahlen sind ganze Zahlen.\n• Erlaubt sind + - * /\n• Bei Division durch 0 gibst du „Fehler: Division durch 0“ aus.\n• Bei der Eingabe „q“ gibst du „Tschüss!“ aus und beendest das Programm.\n\nBeispiel: 3 + 4 → 7, 10 / 4 → 2.5",
+  "starter": "while True:\n    line = input(\"> \")\n    if line == \"q\":\n        print(\"Tschüss!\")\n        break\n    # zerlege line in a, op und b und rechne\n",
+  "tests": [
+   {
+    "name": "3 + 4, dann q",
+    "inputs": [
+     "3 + 4",
+     "q"
+    ],
+    "stdout": "7\nTschüss!"
+   },
+   {
+    "name": "Alle Rechenarten",
+    "inputs": [
+     "2 * 6",
+     "9 - 12",
+     "10 / 4",
+     "q"
+    ],
+    "stdout": "12\n-3\n2.5\nTschüss!"
+   },
+   {
+    "name": "Division durch 0",
+    "inputs": [
+     "7 / 0",
+     "1 + 1",
+     "q"
+    ],
+    "stdout": "Fehler: Division durch 0\n2\nTschüss!"
+   }
+  ],
+  "hints": [
+   "line.split() macht aus „3 + 4“ die Liste [\"3\", \"+\", \"4\"].",
+   "Mit a, op, b = line.split() bekommst du alle drei Teile auf einmal. Wandle a und b mit int() in Zahlen um.",
+   "Du kannst die Funktion calculate aus der Übung „Taschenrechner“ wiederverwenden."
+  ],
+  "solution": [
+   "Eine while-True-Schleife liest Zeile für Zeile.",
+   "Bei „q“ verabschiedest du dich und beendest die Schleife mit break.",
+   "Sonst zerlegst du die Zeile, wandelst die Zahlen um und rechnest.",
+   "Bei Division durch 0 gibst du die Fehlermeldung aus."
+  ],
+  "solutionCode": "while True:\n    line = input(\"> \")\n    if line == \"q\":\n        print(\"Tschüss!\")\n        break\n    a, op, b = line.split()\n    a, b = int(a), int(b)\n    if op == \"+\":\n        print(a + b)\n    elif op == \"-\":\n        print(a - b)\n    elif op == \"*\":\n        print(a * b)\n    elif op == \"/\":\n        if b == 0:\n            print(\"Fehler: Division durch 0\")\n        else:\n            print(a / b)"
+ },
+ {
+  "id": "term-orient",
+  "topicId": "linux",
+  "difficulty": "easy",
+  "type": "terminal",
+  "files": {
+   "~/willkommen.txt": "Willkommen auf deinem Server!\nWelcome to your server!\n",
+   "~/notizen/einkauf.txt": "Milch\nBrot\n"
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "Erste Schritte im Terminal",
+  "description": "Die wichtigsten Befehle, um dich auf einem Server zurechtzufinden.",
+  "question": "Du bist per SSH auf einem Linux-Server eingeloggt. Schau dich um: Wo bist du, was liegt hier, und was steht in den Dateien?",
+  "hints": [
+   "Tippe einen Befehl und drück Enter. help zeigt alle Befehle.",
+   "cd notizen wechselt in den Ordner, cd .. geht einen Ordner zurück."
+  ],
+  "solution": [
+   "pwd zeigt den aktuellen Ordner.",
+   "ls listet Dateien und Ordner auf.",
+   "cat willkommen.txt zeigt den Inhalt.",
+   "cd notizen wechselt in den Ordner."
+  ],
+  "solutionCode": "pwd\nls\ncat willkommen.txt\ncd notizen",
+  "tasks": [
+   {
+    "label": "Finde mit pwd heraus, in welchem Ordner du bist.",
+    "check": {
+     "type": "ran",
+     "cmd": "pwd"
+    }
+   },
+   {
+    "label": "Zeig mit ls an, welche Dateien es hier gibt.",
+    "check": {
+     "type": "ran",
+     "cmd": "ls"
+    }
+   },
+   {
+    "label": "Lies die Datei willkommen.txt mit cat.",
+    "check": {
+     "type": "ran",
+     "cmd": "cat"
+    }
+   },
+   {
+    "label": "Wechsle mit cd in den Ordner notizen.",
+    "check": {
+     "type": "cwd",
+     "path": "~/notizen"
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-project",
+  "topicId": "linux",
+  "difficulty": "easy",
+  "type": "terminal",
+  "files": {},
+  "dirs": [],
+  "cwd": "~",
+  "title": "Projektordner anlegen",
+  "description": "Ordner und Dateien erstellen, wie beim Einrichten eines neuen Projekts.",
+  "question": "Richte die Ordnerstruktur für ein neues Projekt ein:\n\n~/projekt/\n├── README.md\n└── src/",
+  "hints": [
+   "mkdir name legt einen Ordner an, touch name eine leere Datei.",
+   "Du kannst Pfade angeben: touch projekt/README.md",
+   "Mit tree siehst du die Struktur."
+  ],
+  "solution": [
+   "mkdir projekt",
+   "touch projekt/README.md",
+   "mkdir projekt/src",
+   "cd projekt/src"
+  ],
+  "solutionCode": "mkdir projekt\ntouch projekt/README.md\nmkdir projekt/src\ncd projekt/src",
+  "tasks": [
+   {
+    "label": "Leg im Home-Ordner einen Ordner projekt an.",
+    "check": {
+     "type": "dir",
+     "path": "~/projekt"
+    }
+   },
+   {
+    "label": "Leg darin eine leere Datei README.md an.",
+    "check": {
+     "type": "exists",
+     "path": "~/projekt/README.md"
+    }
+   },
+   {
+    "label": "Leg darin einen Unterordner src an.",
+    "check": {
+     "type": "dir",
+     "path": "~/projekt/src"
+    }
+   },
+   {
+    "label": "Wechsle in den Ordner projekt/src.",
+    "check": {
+     "type": "cwd",
+     "path": "~/projekt/src"
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-write",
+  "topicId": "linux",
+  "difficulty": "medium",
+  "type": "terminal",
+  "files": {
+   "~/projekt/README.md": ""
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "In Dateien schreiben",
+  "description": "Ausgaben in Dateien umleiten mit > und >>.",
+  "question": "Auf Servern gibt es keinen Texteditor mit Maus. Kleine Dateien beschreibt man oft direkt mit echo und einer Umleitung.\n\n>  überschreibt die Datei\n>> hängt am Ende an",
+  "hints": [
+   "echo \"Mein Server\" > projekt/README.md",
+   "Für die zweite Zeile brauchst du >> statt >."
+  ],
+  "solution": [
+   "echo \"Mein Server\" > projekt/README.md schreibt die erste Zeile.",
+   "echo \"Version 1\" >> projekt/README.md hängt eine Zeile an.",
+   "cat projekt/README.md zeigt beide Zeilen."
+  ],
+  "solutionCode": "echo \"Mein Server\" > projekt/README.md\necho \"Version 1\" >> projekt/README.md\ncat projekt/README.md",
+  "tasks": [
+   {
+    "label": "Schreib mit echo den Text „Mein Server“ in die Datei ~/projekt/README.md.",
+    "check": {
+     "type": "content",
+     "path": "~/projekt/README.md",
+     "contains": [
+      "Mein Server"
+     ]
+    }
+   },
+   {
+    "label": "Häng eine zweite Zeile „Version 1“ an, ohne die erste zu löschen.",
+    "check": {
+     "type": "content",
+     "path": "~/projekt/README.md",
+     "contains": [
+      "Mein Server\n",
+      "Version 1"
+     ]
+    }
+   },
+   {
+    "label": "Prüf das Ergebnis mit cat.",
+    "check": {
+     "type": "ran",
+     "cmd": "cat"
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-logs",
+  "topicId": "linux",
+  "difficulty": "medium",
+  "type": "terminal",
+  "files": {
+   "/var/log/app.log": "2026-12-14 08:59:58 INFO  server started on port 8080\n2026-12-14 09:00:03 INFO  GET /api/users 200\n2026-12-14 09:00:07 ERROR database connection refused\n2026-12-14 09:00:09 INFO  GET /api/users 200\n2026-12-14 09:00:12 WARN  slow response 2300ms\n2026-12-14 09:00:15 ERROR disk almost full (95%)\n2026-12-14 09:00:21 INFO  POST /api/orders 201\n"
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "Fehler in Logs finden",
+  "description": "Mit grep die wichtigen Zeilen aus einer langen Logdatei filtern.",
+  "question": "Deine Web-App verhält sich seltsam. Finde in der Logdatei /var/log/app.log die Fehlermeldungen und speichere sie für deine Kollegin in einer eigenen Datei.",
+  "hints": [
+   "grep ERROR /var/log/app.log zeigt nur passende Zeilen.",
+   "Mit > leitest du die Ausgabe von grep in eine Datei um."
+  ],
+  "solution": [
+   "cat /var/log/app.log zeigt die ganze Datei.",
+   "grep ERROR /var/log/app.log filtert die Fehler.",
+   "grep ERROR /var/log/app.log > ~/fehler.txt speichert sie."
+  ],
+  "solutionCode": "cat /var/log/app.log\ngrep ERROR /var/log/app.log\ngrep ERROR /var/log/app.log > ~/fehler.txt",
+  "tasks": [
+   {
+    "label": "Sieh dir die Logdatei /var/log/app.log an.",
+    "check": {
+     "type": "ran",
+     "cmd": "cat"
+    }
+   },
+   {
+    "label": "Zeig mit grep nur die Zeilen, die ERROR enthalten.",
+    "check": {
+     "type": "ran",
+     "cmd": "grep"
+    }
+   },
+   {
+    "label": "Speichere genau diese Fehlerzeilen in ~/fehler.txt.",
+    "check": {
+     "type": "content",
+     "path": "~/fehler.txt",
+     "contains": [
+      "database connection refused",
+      "disk almost full"
+     ],
+     "notContains": [
+      "INFO",
+      "WARN"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-cleanup",
+  "topicId": "linux",
+  "difficulty": "medium",
+  "type": "terminal",
+  "files": {
+   "~/downloads/alt.zip": "PK...",
+   "~/downloads/bericht_final_v2.txt": "Quartalsbericht\n",
+   "~/downloads/foto.png": "PNG",
+   "~/downloads/tmp/cache.bin": "0101"
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "Aufräumen",
+  "description": "Dateien löschen, umbenennen und verschieben.",
+  "question": "Dein Download-Ordner ist chaotisch. Räum ihn auf. Schau dir vorher mit ls oder tree an, was drin ist.",
+  "hints": [
+   "rm datei löscht eine Datei, rm -r ordner einen Ordner mit Inhalt.",
+   "mv alt neu benennt um. mv datei ordner/ verschiebt.",
+   "Vorsicht: Gelöschtes ist auf echten Servern weg. Es gibt keinen Papierkorb."
+  ],
+  "solution": [
+   "rm downloads/alt.zip",
+   "mv downloads/bericht_final_v2.txt downloads/bericht.txt",
+   "mkdir bilder, dann mv downloads/foto.png bilder/",
+   "rm -r downloads/tmp"
+  ],
+  "solutionCode": "rm downloads/alt.zip\nmv downloads/bericht_final_v2.txt downloads/bericht.txt\nmkdir bilder\nmv downloads/foto.png bilder/\nrm -r downloads/tmp",
+  "tasks": [
+   {
+    "label": "Lösch die Datei downloads/alt.zip.",
+    "check": {
+     "type": "absent",
+     "path": "~/downloads/alt.zip"
+    }
+   },
+   {
+    "label": "Benenn bericht_final_v2.txt in bericht.txt um.",
+    "check": {
+     "type": "content",
+     "path": "~/downloads/bericht.txt",
+     "contains": [
+      "Quartalsbericht"
+     ]
+    }
+   },
+   {
+    "label": "Leg einen Ordner ~/bilder an und verschieb foto.png dorthin.",
+    "check": {
+     "type": "exists",
+     "path": "~/bilder/foto.png"
+    }
+   },
+   {
+    "label": "Lösch den Ordner downloads/tmp samt Inhalt.",
+    "check": {
+     "type": "absent",
+     "path": "~/downloads/tmp"
+    }
+   }
+  ]
+ },
+ {
+  "id": "term-pipes",
+  "topicId": "linux",
+  "difficulty": "hard",
+  "type": "terminal",
+  "files": {
+   "/var/log/access.log": "10.0.0.1 - GET /index.html 200\n10.0.0.2 - GET /login 200\n10.0.0.3 - GET /admin 403\n10.0.0.4 - GET /index.html 200\n10.0.0.1 - GET /admin 403\n10.0.0.2 - GET /api/users 200\n10.0.0.3 - GET /admin 403\n10.0.0.4 - GET /favicon.ico 404\n"
+  },
+  "dirs": [],
+  "cwd": "~",
+  "title": "Befehle verketten",
+  "description": "Mit der Pipe | die Ausgabe eines Befehls an den nächsten weitergeben.",
+  "question": "Jemand versucht immer wieder, auf /admin zuzugreifen. Untersuch das Zugriffslog /var/log/access.log.\n\nDie Pipe | gibt die Ausgabe des linken Befehls als Eingabe an den rechten weiter.",
+  "hints": [
+   "wc -l /var/log/access.log zählt die Zeilen.",
+   "grep 403 /var/log/access.log zeigt die verbotenen Anfragen.",
+   "grep 403 /var/log/access.log | wc -l > ~/verboten.txt"
+  ],
+  "solution": [
+   "wc -l zählt Zeilen.",
+   "grep 403 filtert die verbotenen Anfragen.",
+   "Die Pipe gibt das Ergebnis an wc -l weiter, > speichert die Zahl."
+  ],
+  "solutionCode": "wc -l /var/log/access.log\ngrep 403 /var/log/access.log\ngrep 403 /var/log/access.log | wc -l > ~/verboten.txt",
+  "tasks": [
+   {
+    "label": "Zähl mit wc -l, wie viele Anfragen in /var/log/access.log stehen.",
+    "check": {
+     "type": "ran",
+     "cmd": "wc"
+    }
+   },
+   {
+    "label": "Zeig nur die Anfragen mit Status 403 (verboten).",
+    "check": {
+     "type": "ran",
+     "cmd": "grep"
+    }
+   },
+   {
+    "label": "Schreib die Anzahl der 403-Anfragen in ~/verboten.txt (nur die Zahl). Tipp: grep 403 … | wc -l",
+    "check": {
+     "type": "content",
+     "path": "~/verboten.txt",
+     "contains": [
+      "3"
+     ],
+     "notContains": [
+      "GET"
+     ]
+    }
+   }
+  ]
  }
 ]

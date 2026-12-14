@@ -25,6 +25,15 @@ const en = {
   termsHere: 'Terms in this article', check: 'Check answer', tryAgain: 'Try again', quizScore: (a: number, b: number) => `${a} of ${b} correct`,
   categories: { 'ai-fundamentals': 'AI fundamentals', 'ai-development': 'AI development', 'ai-infrastructure': 'AI infrastructure',
     networking: 'Networking', infrastructure: 'Infrastructure', cybersecurity: 'Cybersecurity', programming: 'Programming' } as Record<string, string>,
+  run: 'Run', runTests: 'Check solution', resetCode: 'Reset code', output: 'Output', console: 'Console',
+  inputsLabel: 'Inputs for input() – one per line', loadingPy: 'Loading Python (first time only, ~10 MB)…', runningPy: 'Running…',
+  pyLoadFailed: 'Python could not be loaded. Check your internet connection and try again.',
+  timeout: 'Stopped after 8 seconds. Is there an endless loop?', noOutput: '(no output)', tests: 'Tests',
+  testsPassed: (a: number, b: number) => `${a} of ${b} tests passed`, got: 'got', expected: 'expected', line: 'line',
+  eofHint: 'Your program called input() more often than there are inputs. Add a line in the inputs box.',
+  editor: 'Code editor', terminal: 'Terminal', tasks: 'Tasks', resetTerminal: 'Reset terminal', termHint: 'Type help for all commands. ↑/↓ = history, Tab = complete.',
+  allTasksDone: 'All tasks done!', type: 'Type',
+  typeNames: { python: 'Python', terminal: 'Terminal', 'http-builder': 'HTTP', 'dns-quiz': 'DNS', 'multiple-choice': 'Quiz' } as Record<string, string>,
   close: 'Close', inShort: 'In short', inDetail: 'In detail', openGlossary: 'Open in glossary', moreDetails: 'More details',
 };
 type Strings = typeof en;
@@ -53,6 +62,15 @@ const de: Strings = {
   termsHere: 'Begriffe in diesem Artikel', check: 'Antwort prüfen', tryAgain: 'Nochmal versuchen', quizScore: (a, b) => `${a} von ${b} richtig`,
   categories: { 'ai-fundamentals': 'KI-Grundlagen', 'ai-development': 'KI-Entwicklung', 'ai-infrastructure': 'KI-Infrastruktur',
     networking: 'Netzwerke', infrastructure: 'Infrastruktur', cybersecurity: 'Cybersicherheit', programming: 'Programmierung' },
+  run: 'Ausführen', runTests: 'Lösung prüfen', resetCode: 'Code zurücksetzen', output: 'Ausgabe', console: 'Konsole',
+  inputsLabel: 'Eingaben für input() – eine pro Zeile', loadingPy: 'Python wird geladen (nur beim ersten Mal, ca. 10 MB)…', runningPy: 'Läuft…',
+  pyLoadFailed: 'Python konnte nicht geladen werden. Prüf deine Internetverbindung und versuch es nochmal.',
+  timeout: 'Nach 8 Sekunden abgebrochen. Hast du eine Endlosschleife?', noOutput: '(keine Ausgabe)', tests: 'Tests',
+  testsPassed: (a, b) => `${a} von ${b} Tests bestanden`, got: 'bekommen', expected: 'erwartet', line: 'Zeile',
+  eofHint: 'Dein Programm ruft input() öfter auf, als Eingaben vorhanden sind. Ergänze eine Zeile im Eingabefeld.',
+  editor: 'Code-Editor', terminal: 'Terminal', tasks: 'Aufgaben', resetTerminal: 'Terminal zurücksetzen', termHint: 'Tippe help für alle Befehle. ↑/↓ = Verlauf, Tab = vervollständigen.',
+  allTasksDone: 'Alle Aufgaben erledigt!', type: 'Art',
+  typeNames: { python: 'Python', terminal: 'Terminal', 'http-builder': 'HTTP', 'dns-quiz': 'DNS', 'multiple-choice': 'Quiz' },
   close: 'Schließen', inShort: 'Kurz gesagt', inDetail: 'Ausführlich', openGlossary: 'Im Glossar öffnen', moreDetails: 'Mehr Details',
 };
 export const strings: Record<Lang, Strings> = { en, de };

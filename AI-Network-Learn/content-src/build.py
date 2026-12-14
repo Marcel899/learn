@@ -4,6 +4,7 @@ from common import ARTICLES
 import a_ai, a_aidev, a_aiinfra, a_net, a_infra, a_secprog
 from g_extra import EXTRA
 from diagrams import DIAGRAMS
+from g_exercises import EXERCISES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = ROOT + '/src/data/'
 PAL = [('#ffffff','#334155')]
@@ -87,7 +88,8 @@ for li,lang in enumerate(('en','de')):
     json.dump(out[lang],open(D+f'topics.{lang}.json','w'),ensure_ascii=False,indent=1)
     json.dump(gloss[lang],open(D+f'glossary.{lang}.json','w'),ensure_ascii=False,indent=1)
     # exercises: keep the interactive builder / dns ones only; quizzes come from articles
-    ex=[e for e in json.load(open(D+f'exercises.{lang}.json')) if e['type']!='multiple-choice']
+    new_ids={e['id'] for e in EXERCISES[lang]}
+    ex=[e for e in json.load(open(D+f'exercises.{lang}.json')) if e['type']!='multiple-choice' and e['id'] not in new_ids]+EXERCISES[lang]
     for e in ex:
         if e['id']=='http-post-user': e['topicId']='rest-apis'
     json.dump(ex,open(D+f'exercises.{lang}.json','w'),ensure_ascii=False,indent=1)
