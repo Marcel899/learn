@@ -42,7 +42,7 @@ export default function LearnPage() {
         <Typography variant="h4" component="h2" gutterBottom>{topic.title}</Typography>
         {topic.image && (
           <Box component="figure" sx={{ m: 0, mb: 2, textAlign: 'center' }}>
-            <img src={topic.image} alt={`Diagram: ${topic.title}`} style={{ maxWidth: '100%', maxHeight: 260 }} />
+            <img src={import.meta.env.BASE_URL + topic.image.replace(/^\//, "")} alt={`Diagram: ${topic.title}`} style={{ maxWidth: '100%', maxHeight: 260 }} />
           </Box>
         )}
         {/* Content is trusted seed data shipped with the app */}
