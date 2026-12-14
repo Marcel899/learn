@@ -5,6 +5,7 @@ import LearnPage from './components/LearnPage';
 import TrainPage from './components/TrainPage';
 import GlossaryPage from './components/GlossaryPage';
 import Flashcards from './components/Flashcards';
+import PodcastsPage from './components/PodcastsPage';
 
 
 export default function App() {
@@ -13,6 +14,7 @@ export default function App() {
   const tabs = [
     { label: t.learn, to: '/learn' },
     { label: t.train, to: '/train' },
+    { label: t.podcasts, to: '/podcasts' },
     { label: t.glossary, to: '/glossary' },
     { label: t.flashcards, to: '/flashcards' },
   ];
@@ -49,6 +51,7 @@ export default function App() {
           <Route path="/" element={<Navigate to="/learn" replace />} />
           <Route path="/learn/:topicId?" element={<LearnPage />} />
           <Route path="/train/:exerciseId?" element={<TrainPage />} />
+          <Route path="/podcasts" element={<PodcastsPage />} />
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/flashcards" element={<Flashcards />} />
           <Route path="*" element={<Navigate to="/learn" replace />} />

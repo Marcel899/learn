@@ -18,6 +18,8 @@ const en = {
   yourAnswer: 'Your answer', options: 'Answer options', searchTerms: 'Search terms', termCount: (n: number) => `${n} term(s)`,
   cardOf: (a: number, b: number) => `Card ${a} of ${b}. Tap the card to flip.`, showTerm: 'Show term', showDef: 'Show definition',
   prev: '← Prev', next: 'Next →', missed: 'Missed it', gotIt: 'Got it', reshuffle: 'Reshuffle (missed first)', review: 'Needs review',
+  podcasts: 'Podcasts', podcast: 'Podcast', podcastIntro: 'Short audio lessons (~3 min each). Listen from start to finish to mark an episode as done.',
+  listened: (a: number, b: number) => `${a} of ${b} episodes listened`, readMore: 'Read more',
   close: 'Close', inShort: 'In short', inDetail: 'In detail', openGlossary: 'Open in glossary', moreDetails: 'More details',
 };
 type Strings = typeof en;
@@ -39,6 +41,8 @@ const de: Strings = {
   yourAnswer: 'Deine Antwort', options: 'Antwortmöglichkeiten', searchTerms: 'Begriffe suchen', termCount: (n) => `${n} Begriff(e)`,
   cardOf: (a, b) => `Karte ${a} von ${b}. Tippe auf die Karte zum Umdrehen.`, showTerm: 'Begriff zeigen', showDef: 'Definition zeigen',
   prev: '← Zurück', next: 'Weiter →', missed: 'Nicht gewusst', gotIt: 'Gewusst', reshuffle: 'Neu mischen (Unbekanntes zuerst)', review: 'Wiederholen',
+  podcasts: 'Podcasts', podcast: 'Podcast', podcastIntro: 'Kurze Audio-Lektionen (je ca. 3 Min.). Hör eine Folge bis zum Ende, um sie als erledigt zu markieren.',
+  listened: (a, b) => `${a} von ${b} Folgen gehört`, readMore: 'Mehr lesen',
   close: 'Schließen', inShort: 'Kurz gesagt', inDetail: 'Ausführlich', openGlossary: 'Im Glossar öffnen', moreDetails: 'Mehr Details',
 };
 export const strings: Record<Lang, Strings> = { en, de };
