@@ -54,7 +54,9 @@ def svg(w, h, label, body):
 def text(x, y, s, size=13, c='#263238', anchor='middle', weight='normal', mono=False, italic=False):
     fam = ' font-family="ui-monospace, Menlo, monospace"' if mono else ''
     st = ' font-style="italic"' if italic else ''
-    return f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}" fill="{c}" text-anchor="{anchor}" font-weight="{weight}"{fam}{st}>{E(s)}</text>'
+    dark_bg = c.lower() in ('#80cbc4', '#a5d6a7', '#eceff1', '#ffcc80', '#fff', '#ffffff', 'white')
+    halo = '' if dark_bg else ' stroke="#ffffff" stroke-width="3" stroke-opacity=".9" stroke-linejoin="round" paint-order="stroke"'
+    return f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}" fill="{c}" text-anchor="{anchor}" font-weight="{weight}"{fam}{st}{halo}>{E(s)}</text>'
 def box(x, y, w, h, c, rx=10, fill=None, dash=False, shadow=True):
     d = ' stroke-dasharray="6 4"' if dash else ''
     f = ' filter="url(#sh)"' if shadow else ''
@@ -97,7 +99,7 @@ def sequence(actors, msgs, label='', w=720):
         x1, x2 = xs[a], xs[z]; dirn = 1 if x2 > x1 else -1
         c = {'secure': GREEN, 'bad': RED}.get(st, '#455a64'); mk = {'secure': 'arg', 'bad': 'arr'}.get(st, 'ar')
         b.append(arrow(x1 + 6 * dirn, y, x2 - 8 * dirn, y, c, dash=(st == 'dash'), marker=mk))
-        b.append(text((x1 + x2) / 2, y - 7, ('🔒 ' if st == 'secure' else '') + t, 12, c, mono=True))
+        b.append(text((x1 + x2) / 2, y - 9, ('🔒 ' if st == 'secure' else '') + t, 12, c, mono=True))
     return svg(w, h, label, b)
 
 def hub(center, spokes, label='', w=720, h=330, clabel=None):
@@ -143,8 +145,8 @@ def d_tokens():
         wdt = 24 + len(t) * 12
         b += [box(x, 68, wdt, 40, c, rx=8), text(x + wdt / 2, 94, t, 15, c, weight='700', mono=True),
               arrow(x + wdt / 2, 112, x + wdt / 2, 138, c), text(x + wdt / 2, 158, f'ID {i}', 13, c, mono=True),
-              arrow(x + wdt / 2, 168, x + wdt / 2, 192, c), f'<rect x="{x + wdt / 2 - 30:.0f}" y="196" width="60" height="16" rx="3" fill="{c}" opacity=".25"/>',
-              text(x + wdt / 2, 208, '[.1,-.4,…]', 10, c, mono=True)]
+              arrow(x + wdt / 2, 168, x + wdt / 2, 192, c), f'<rect x="{x + wdt / 2 - 30:.0f}" y="196" width="72" height="18" rx="4" fill="#fff" stroke="{c}"/>',
+              text(x + wdt / 2, 209, "[.1,-.4,…]", 10, c, mono=True)]
         x += wdt + 70
     b += [text(30, 94, 'tokens', 11.5, GREY, anchor='start'), text(30, 158, 'IDs', 11.5, GREY, anchor='start'), text(30, 208, 'vectors', 11.5, GREY, anchor='start')]
     return svg(720, 226, 'Text split into tokens, each mapped to an ID and an embedding vector', b)
@@ -365,7 +367,7 @@ def d_firewalls():
             b.append(text(212, y - 4, t, 12, GREEN, weight='700', mono=True))
             b.append(icon('check', 400, y - 30, GREEN, 24))
         else:
-            b += [arrow(124, y, 292, y, RED, marker='arr'), icon('cross', 262, y - 34, RED, 22), text(190, y - 6, t, 12, RED, weight='700', mono=True)]
+            b += [arrow(124, y, 292, y, RED, marker='arr'), icon("cross", 360, y - 11, RED, 22), text(190, y - 6, t, 12, RED, weight='700', mono=True)]
     return svg(720, 300, 'Firewall allows HTTPS and admin SSH, blocks other traffic', b)
 
 def d_python():
