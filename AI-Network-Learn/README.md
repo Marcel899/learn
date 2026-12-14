@@ -53,7 +53,7 @@ server/index.js         Optional Express simulation API
 ## Deploying to GitHub Pages
 Rebuild the committed `docs/` folder after changes:
 ```bash
-BASE_PATH=/learn/ npm run build && rm -rf ../docs && cp -r dist ../docs && touch ../docs/.nojekyll
+BASE_PATH=/learn/docs/ npm run build && rm -rf ../docs && cp -r dist ../docs && touch ../docs/.nojekyll && cp ../docs/404.html ../404.html
 ```
 
 ## Design notes
