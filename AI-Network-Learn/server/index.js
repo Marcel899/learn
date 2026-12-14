@@ -2,7 +2,7 @@
 import express from 'express';
 import { readFileSync } from 'node:fs';
 
-const exercises = JSON.parse(readFileSync(new URL('../src/data/exercises.json', import.meta.url)));
+const exercises = JSON.parse(readFileSync(new URL('../src/data/exercises.en.json', import.meta.url)));
 const zone = {
   'example.com': { A: '93.184.216.34', MX: '10 mail.example.com.' },
   'www.example.com': { CNAME: 'example.com.' },

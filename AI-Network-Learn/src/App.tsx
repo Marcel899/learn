@@ -1,19 +1,21 @@
-import { AppBar, Box, Container, Tab, Tabs, Toolbar, Typography } from '@mui/material';
+import { AppBar, Box, Container, Tab, Tabs, ToggleButton, ToggleButtonGroup, Toolbar, Typography } from '@mui/material';
+import { useLang } from './context/LanguageContext';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import LearnPage from './components/LearnPage';
 import TrainPage from './components/TrainPage';
 import GlossaryPage from './components/GlossaryPage';
 import Flashcards from './components/Flashcards';
 
-const tabs = [
-  { label: 'Learn', to: '/learn' },
-  { label: 'Train', to: '/train' },
-  { label: 'Glossary', to: '/glossary' },
-  { label: 'Flashcards', to: '/flashcards' },
-];
 
 export default function App() {
   const { pathname } = useLocation();
+  const { t, lang, setLang } = useLang();
+  const tabs = [
+    { label: t.learn, to: '/learn' },
+    { label: t.train, to: '/train' },
+    { label: t.glossary, to: '/glossary' },
+    { label: t.flashcards, to: '/flashcards' },
+  ];
   const current = tabs.findIndex((t) => pathname.startsWith(t.to));
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50' }}>
@@ -26,11 +28,20 @@ export default function App() {
             indicatorColor="secondary"
             variant="scrollable"
             allowScrollButtonsMobile
-            aria-label="Main sections"
+            aria-label={t.sections}
+            sx={{ flex: 1 }}
             component="nav"
           >
             {tabs.map((t) => <Tab key={t.to} label={t.label} component={Link} to={t.to} />)}
           </Tabs>
+          <ToggleButtonGroup
+            size="small" exclusive value={lang} aria-label={t.language}
+            onChange={(_, v) => v && setLang(v)}
+            sx={{ bgcolor: 'rgba(255,255,255,0.15)', '& .MuiToggleButton-root': { color: 'white', px: 1.5, fontWeight: 600 }, '& .Mui-selected': { bgcolor: 'rgba(255,255,255,0.35) !important', color: 'white !important' } }}
+          >
+            <ToggleButton value="en" aria-label="English">EN</ToggleButton>
+            <ToggleButton value="de" aria-label="Deutsch">DE</ToggleButton>
+          </ToggleButtonGroup>
         </Toolbar>
       </AppBar>
       <Container component="main" maxWidth="lg" sx={{ py: 3 }}>

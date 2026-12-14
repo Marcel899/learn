@@ -1,0 +1,200 @@
+[
+ {
+  "id": "client",
+  "term": "Client",
+  "definition": "Ein Programm, das etwas anfragt – z. B. dein Browser.",
+  "details": "Ein Client beginnt das Gespräch. Dein Browser, eine Handy-App oder der Befehl <code>curl</code> sind Clients: Sie öffnen eine Verbindung zu einem [[server|Server]], senden eine [[request|Anfrage]] und warten auf die [[response|Antwort]]. Der Client entscheidet, <em>was</em> gefragt wird, der Server, <em>wie</em> geantwortet wird. Ein Gerät kann gleichzeitig Client und Server sein (z. B. ein Webserver, der eine Datenbank abfragt, ist deren Client)."
+ },
+ {
+  "id": "server",
+  "term": "Server",
+  "definition": "Ein Programm, das auf Anfragen wartet und sie beantwortet.",
+  "details": "Ein Server lauscht auf einem [[port|Port]] und wartet. Kommt eine [[request|Anfrage]] an, verarbeitet er sie (Datei lesen, Datenbank abfragen, Code ausführen) und schickt eine [[response|Antwort]] zurück. „Server“ kann die Software (z. B. nginx) oder die Maschine meinen. Server bedienen meist viele Clients gleichzeitig und müssen daher viele Verbindungen parallel verarbeiten."
+ },
+ {
+  "id": "request",
+  "term": "Anfrage (Request)",
+  "definition": "Die Nachricht, mit der ein Client etwas anfordert.",
+  "details": "In [[http|HTTP]] besteht eine Anfrage aus der <strong>Anfragezeile</strong> ([[method|Methode]], Pfad, Version, z. B. <code>GET /index.html HTTP/1.1</code>), einer Liste von [[header|Headern]] und einem optionalen <strong>Body</strong>. Wie ein Brief: Die Anfragezeile ist der Betreff, die Header stehen auf dem Umschlag, der Body ist der eigentliche Inhalt."
+ },
+ {
+  "id": "response",
+  "term": "Antwort (Response)",
+  "definition": "Die Antwort, die ein Server zurückschickt.",
+  "details": "Eine [[http|HTTP]]-Antwort beginnt mit einem [[status-code|Statuscode]] (z. B. <code>200 OK</code>), danach folgen [[header|Header]] wie <code>Content-Type</code> und ein optionaler Body (HTML, [[json|JSON]], ein Bild …). Der Client liest zuerst den Statuscode, um zu wissen, ob es geklappt hat."
+ },
+ {
+  "id": "port",
+  "term": "Port",
+  "definition": "Eine Nummer, die einen Dienst auf einem Rechner kennzeichnet.",
+  "details": "Die [[ip-address|IP-Adresse]] findet den Rechner, der Port das Programm darauf – wie Hausadresse plus Wohnungsnummer. Ports gehen von 0 bis 65535. Bekannte: 80 ([[http|HTTP]]), 443 ([[https|HTTPS]]), 22 (SSH), 53 ([[dns|DNS]]). Eine [[firewall|Firewall]] entscheidet oft, welche Ports erreichbar sind."
+ },
+ {
+  "id": "ip-address",
+  "term": "IP-Adresse",
+  "definition": "Die numerische Adresse eines Geräts im Netz.",
+  "details": "<strong>IPv4</strong> nutzt 32 Bit, geschrieben als vier Zahlen wie <code>192.0.2.1</code> – ca. 4,3 Milliarden Adressen, was nicht mehr reicht. <strong>IPv6</strong> nutzt 128 Bit in Hex-Schreibweise wie <code>2001:db8::1</code> – praktisch unbegrenzt viele. Weil IPv4 knapp ist, nutzen Heimnetze NAT: Viele Geräte teilen sich eine öffentliche IPv4-Adresse. Menschen tippen selten IPs – [[dns|DNS]] übersetzt Namen in Adressen."
+ },
+ {
+  "id": "stateless",
+  "term": "Zustandslos",
+  "definition": "Jede Anfrage steht für sich; der Server merkt sich nichts dazwischen.",
+  "details": "[[http|HTTP]] selbst hat kein Gedächtnis: Anfrage Nr. 2 weiß nichts von Nr. 1. Das macht Server einfach und gut skalierbar (jeder Server kann jede Anfrage beantworten). Für „eingeloggte“ Sitzungen schickt der Client jedes Mal zusätzliche Daten mit – meist ein <strong>Cookie</strong> oder ein <strong>Token</strong> in einem [[header|Header]] wie <code>Authorization: Bearer …</code>."
+ },
+ {
+  "id": "tcp",
+  "term": "TCP",
+  "definition": "Zuverlässiger Transport: alle Daten kommen an, in richtiger Reihenfolge.",
+  "details": "TCP (Transmission Control Protocol) baut zuerst mit einem dreistufigen [[handshake|Handshake]] eine Verbindung auf. Jedes Datenstück wird nummeriert, der Empfänger bestätigt, was ankam, und Verlorenes wird neu gesendet. Bei Überlastung bremst TCP (Staukontrolle). Preis: zusätzliche Hin- und Rückwege, also höhere [[latency|Latenz]] als [[udp|UDP]]. Genutzt von [[http|HTTP]], E-Mail, SSH."
+ },
+ {
+  "id": "udp",
+  "term": "UDP",
+  "definition": "Schneller Transport ohne Garantien.",
+  "details": "UDP (User Datagram Protocol) schickt einfach Pakete („Datagramme“) – kein [[handshake|Handshake]], keine Bestätigung, kein erneutes Senden, keine Reihenfolge. Wie Postkarten einwerfen: schnell und billig, aber manche gehen verloren. Ideal, wenn Tempo wichtiger ist als Perfektion: Videoanrufe, Onlinespiele, [[dns|DNS]]-Abfragen. Das moderne HTTP/3 baut seine eigene Zuverlässigkeit (QUIC) auf UDP auf."
+ },
+ {
+  "id": "handshake",
+  "term": "Handshake",
+  "definition": "Die Begrüßungsnachrichten, bevor echte Daten fließen.",
+  "details": "Der [[tcp|TCP]]-Handshake hat drei Schritte: Der Client sendet <code>SYN</code> („Ich will reden“), der Server antwortet <code>SYN-ACK</code> („OK, ich höre dich“), der Client bestätigt mit <code>ACK</code>. Erst dann fließen Daten. [[https|HTTPS]] fügt einen zweiten <strong>TLS-Handshake</strong> hinzu, bei dem beide Seiten Schlüssel vereinbaren und der Server sich mit einem Zertifikat ausweist."
+ },
+ {
+  "id": "latency",
+  "term": "Latenz",
+  "definition": "Wie lange Daten von A nach B brauchen.",
+  "details": "Gemessen in Millisekunden. Latenz ist die <em>Verzögerung</em>; <strong>Bandbreite</strong> ist, <em>wie viel</em> Daten pro Sekunde durchpassen. Autobahn-Vergleich: Latenz ist die Fahrzeit, Bandbreite die Anzahl der Spuren. Jeder Hin- und Rückweg ([[handshake|Handshakes]], [[dns|DNS]]-Abfragen) kostet Latenz – deshalb stellen CDNs Server nah an die Nutzer."
+ },
+ {
+  "id": "firewall",
+  "term": "Firewall",
+  "definition": "Ein Filter, der Netzwerkverkehr nach Regeln erlaubt oder blockiert.",
+  "details": "Regeln prüfen [[port|Ports]], [[ip-address|IP-Adressen]] und Protokolle. Beispiel: „eingehend 443 erlauben, alles andere blockieren“. Heimrouter haben eine einfache Firewall, die unaufgeforderte eingehende Verbindungen blockt."
+ },
+ {
+  "id": "http",
+  "term": "HTTP",
+  "definition": "Die Sprache, die Browser und Webserver sprechen.",
+  "details": "HTTP (Hypertext Transfer Protocol) ist ein textbasiertes [[request|Anfrage]]/[[response|Antwort]]-Protokoll auf [[tcp|TCP]]. Es ist [[stateless|zustandslos]]. Eine Anfrage nennt [[method|Methode]] und Pfad; die Antwort liefert einen [[status-code|Statuscode]]. HTTP/1.1 hält Verbindungen offen; HTTP/2 schickt viele Anfragen gleichzeitig über eine Verbindung; HTTP/3 läuft über QUIC/[[udp|UDP]]."
+ },
+ {
+  "id": "https",
+  "term": "HTTPS",
+  "definition": "HTTP mit Verschlüsselung (TLS).",
+  "details": "HTTPS verpackt [[http|HTTP]] in <strong>TLS</strong>. TLS liefert drei Dinge: <strong>Vertraulichkeit</strong> (niemand kann mitlesen), <strong>Integrität</strong> (niemand kann unbemerkt ändern) und <strong>Authentifizierung</strong> (ein Zertifikat beweist, dass du mit dem echten Server sprichst). Es beginnt mit einem TLS-[[handshake|Handshake]] und nutzt [[port|Port]] 443. Das Schloss im Browser zeigt aktives HTTPS."
+ },
+ {
+  "id": "method",
+  "term": "HTTP-Methode",
+  "definition": "Das Verb einer Anfrage: was du tun willst.",
+  "details": "<code>GET</code> liest Daten, <code>POST</code> erstellt etwas, <code>PUT</code> ersetzt, <code>PATCH</code> ändert teilweise, <code>DELETE</code> löscht, <code>HEAD</code> ist GET ohne Body. GET darf nie Daten ändern – Browser und Caches gehen davon aus, dass man GET gefahrlos wiederholen kann. In [[rest|REST]]-APIs beschreiben Methode + Pfad zusammen die Aktion: <code>DELETE /users/7</code>."
+ },
+ {
+  "id": "header",
+  "term": "Header",
+  "definition": "Zusätzliche Schlüssel-Wert-Infos zu Anfrage oder Antwort.",
+  "details": "Format: <code>Name: Wert</code>, einer pro Zeile. Namen sind unabhängig von Groß-/Kleinschreibung. Wichtige: <code>Host</code> (welche Website – Pflicht in HTTP/1.1), <code>Content-Type</code> (was im Body steht, z. B. <code>application/json</code>), <code>Accept</code> (was der Client zurück möchte), <code>Authorization</code> (Zugangsdaten), <code>Cache-Control</code>."
+ },
+ {
+  "id": "status-code",
+  "term": "Statuscode",
+  "definition": "Eine dreistellige Zahl, die sagt, wie die Anfrage lief.",
+  "details": "Die erste Ziffer ist die Kategorie: <strong>2xx</strong> Erfolg (<code>200 OK</code>, <code>201 Created</code>), <strong>3xx</strong> Weiterleitung (<code>301</code>, <code>302</code>), <strong>4xx</strong> Fehler des Clients (<code>400</code> fehlerhafte Anfrage, <code>401</code> nicht angemeldet, <code>403</code> nicht erlaubt, <code>404</code> nicht gefunden), <strong>5xx</strong> Fehler des Servers (<code>500</code>, <code>503</code>). Merkhilfe: 4xx = „dein Fehler“, 5xx = „mein Fehler“."
+ },
+ {
+  "id": "rest",
+  "term": "REST",
+  "definition": "Ein verbreiteter Stil für Web-APIs.",
+  "details": "REST behandelt Daten als <strong>Ressourcen</strong> mit URLs (<code>/users</code>, <code>/users/7</code>) und nutzt [[method|HTTP-Methoden]] als Verben darauf. Antworten sind meist [[json|JSON]]. Es ist [[stateless|zustandslos]]: Jede Anfrage enthält alle nötigen Infos (z. B. ein Token)."
+ },
+ {
+  "id": "json",
+  "term": "JSON",
+  "definition": "Ein einfaches Textformat für strukturierte Daten.",
+  "details": "JSON (JavaScript Object Notation) kennt Objekte <code>{\"name\": \"Ada\"}</code>, Arrays <code>[1, 2, 3]</code>, Strings, Zahlen, <code>true/false</code> und <code>null</code>. Schlüssel müssen in doppelten Anführungszeichen stehen. Für Menschen lesbar und von jeder Programmiersprache verarbeitbar – darum nutzt fast jede API JSON."
+ },
+ {
+  "id": "dns",
+  "term": "DNS",
+  "definition": "Das Telefonbuch des Internets: übersetzt Namen in IP-Adressen.",
+  "details": "DNS (Domain Name System) ist eine weltweite, hierarchische, verteilte Datenbank. Dein Gerät fragt einen [[resolver|Resolver]], der den Baum abläuft: Root → TLD (<code>.com</code>) → autoritativer Server der Domain. Die Antwort ist ein <strong>Eintrag</strong> wie ein [[a-record|A-Record]] oder [[cname|CNAME]], gecacht für seine [[ttl|TTL]]. Abfragen laufen meist über [[udp|UDP]]-[[port|Port]] 53."
+ },
+ {
+  "id": "resolver",
+  "term": "Resolver",
+  "definition": "Der DNS-Server, der die Suche für dich erledigt.",
+  "details": "Dein Gerät stellt nur eine Frage: „Welche IP hat example.com?“. Der <strong>rekursive Resolver</strong> (vom Provider oder z. B. 1.1.1.1) fragt dann nacheinander Root-, TLD- und autoritativen Server und liefert die fertige Antwort. Er speichert Ergebnisse für ihre [[ttl|TTL]], sodass die nächste Abfrage sofort klappt."
+ },
+ {
+  "id": "ttl",
+  "term": "TTL",
+  "definition": "Wie lange eine Antwort zwischengespeichert werden darf.",
+  "details": "TTL (Time To Live) wird in Sekunden angegeben. <code>300</code> heißt: „Diese Antwort darfst du 5 Minuten wiederverwenden.“ Lange TTL = weniger Abfragen und schnellere Seiten, aber Änderungen (z. B. Serverumzug) brauchen länger, bis alle sie sehen."
+ },
+ {
+  "id": "a-record",
+  "term": "A-Record",
+  "definition": "DNS-Eintrag: Name → IPv4-Adresse.",
+  "details": "Beispiel: <code>example.com. 300 IN A 93.184.216.34</code>. Gelesen: Name, [[ttl|TTL]], Klasse (IN = Internet), Typ, Wert. Die IPv6-Variante ist der <strong>AAAA</strong>-Eintrag. Weitere Typen: [[cname|CNAME]] (Alias), <strong>MX</strong> (Mailserver), <strong>NS</strong> (Nameserver), <strong>TXT</strong> (freier Text, oft zur Verifizierung)."
+ },
+ {
+  "id": "cname",
+  "term": "CNAME",
+  "definition": "DNS-Eintrag: Dieser Name ist ein Alias für einen anderen.",
+  "details": "<code>www.example.com. CNAME example.com.</code> heißt „schau stattdessen bei example.com nach“. Der [[resolver|Resolver]] folgt dem Alias zum echten [[a-record|A-Record]]. Praktisch, wenn viele Namen auf ein Ziel zeigen sollen – ein Eintrag ändern, alle Aliase folgen."
+ },
+ {
+  "id": "llm",
+  "term": "LLM",
+  "definition": "Large Language Model: eine KI, die das nächste Textstück vorhersagt.",
+  "details": "Ein LLM ist ein neuronales Netz (meist ein [[transformer|Transformer]]) mit Milliarden [[parameter|Parametern]], trainiert auf riesigen Textmengen. Im Kern macht es eines: Zum bisherigen Text die Wahrscheinlichkeit jedes möglichen nächsten [[token|Tokens]] schätzen – eines wählen und wiederholen. Um das sehr gut zu können, muss es erstaunlicherweise Grammatik, Fakten und etwas Logik lernen."
+ },
+ {
+  "id": "token",
+  "term": "Token",
+  "definition": "Ein kleines Textstück, mit dem das Modell arbeitet.",
+  "details": "Tokens sind oft Wortteile: „unglaublich“ wird vielleicht zu <code>un</code> + <code>glaub</code> + <code>lich</code>. Ein Tokenizer (z. B. BPE) zerlegt Text und ordnet jedem Stück eine Zahl (ID) zu. Faustregel: 1 Token ≈ ¾ englisches Wort; Deutsch braucht meist mehr Tokens. Preise und das [[context-window|Kontextfenster]] werden in Tokens gezählt."
+ },
+ {
+  "id": "embedding",
+  "term": "Embedding",
+  "definition": "Eine Zahlenliste, die Bedeutung darstellt.",
+  "details": "Jede [[token|Token]]-ID wird zu einem Vektor (z. B. 4096 Zahlen). Ähnliche Bedeutungen liegen nah beieinander: „König“ und „Königin“ nah, „König“ und „Banane“ weit weg. Im Modell verfeinert [[attention|Attention]] diese Vektoren mit Kontext. Embeddings ganzer Sätze treiben Suche und Empfehlungen an („finde ähnliche Texte“)."
+ },
+ {
+  "id": "transformer",
+  "term": "Transformer",
+  "definition": "Die Netz-Architektur hinter modernen LLMs.",
+  "details": "Ein Transformer ist ein Stapel von Schichten. Jede hat einen [[attention|Self-Attention]]-Teil (Tokens schauen einander an) und einen Feed-Forward-Teil (jeder Token wird einzeln verarbeitet). <strong>Positionskodierungen</strong> verraten die Reihenfolge der Tokens. Anders als ältere RNNs verarbeitet er alle Tokens parallel – Training auf GPUs geht dadurch schnell."
+ },
+ {
+  "id": "attention",
+  "term": "Self-Attention",
+  "definition": "Wie jeder Token entscheidet, welche anderen Tokens wichtig sind.",
+  "details": "Jeder Token erzeugt drei Vektoren: eine <strong>Query</strong> („Was suche ich?“), einen <strong>Key</strong> („Was biete ich?“) und einen <strong>Value</strong> („mein Inhalt“). Query·Key bewertet, wie relevant jeder andere Token ist; Softmax macht daraus Gewichte; das Ergebnis ist die gewichtete Summe der Values: <code>softmax(QKᵀ/√d)·V</code>. In „Das Tier überquerte die Straße nicht, weil <em>es</em> müde war“ lässt Attention „es“ auf „Tier“ achten."
+ },
+ {
+  "id": "parameter",
+  "term": "Parameter",
+  "definition": "Eine gelernte Zahl im Modell (ein Gewicht).",
+  "details": "Parameter sind die Stellschrauben, die beim Training angepasst werden – Einträge der [[embedding|Embedding]]-Tabelle, der Attention-Matrizen usw. Die Modellgröße wird über ihre Anzahl angegeben („70B“ = 70 Milliarden). Training nutzt eine Verlustfunktion und Gradientenabstieg, um jeden Parameter so zu verschieben, dass die Vorhersagen Schritt für Schritt besser werden."
+ },
+ {
+  "id": "context-window",
+  "term": "Kontextfenster",
+  "definition": "Die maximale Textmenge, die das Modell auf einmal sieht.",
+  "details": "Gemessen in [[token|Tokens]]. Alles – dein Prompt, frühere Nachrichten und die Antwort des Modells – muss hineinpassen. Text außerhalb ist für das Modell unsichtbar. Größere Fenster kosten mehr Speicher und Rechenzeit, weil einfache [[attention|Attention]] jeden Token mit jedem vergleicht (quadratischer Aufwand)."
+ },
+ {
+  "id": "hallucination",
+  "term": "Halluzination",
+  "definition": "Wenn ein Modell überzeugt etwas Falsches behauptet.",
+  "details": "Das Modell erzeugt <em>plausiblen</em>, nicht <em>geprüften</em> Text. Fehlt ihm ein Fakt, produziert es trotzdem etwas, das richtig klingt – eine erfundene Quelle, ein falsches Datum. Gegenmittel: <strong>RAG</strong> (echte Dokumente suchen und in den [[context-window|Kontext]] legen), Quellen verlangen, niedrigere [[temperature|Temperatur]] und Wichtiges selbst prüfen."
+ },
+ {
+  "id": "temperature",
+  "term": "Temperatur",
+  "definition": "Eine Einstellung, wie zufällig die Ausgabe ist.",
+  "details": "Vor der Wahl des nächsten [[token|Tokens]] werden die Wahrscheinlichkeiten umgeformt. Niedrige Temperatur (z. B. 0,2) schärft sie: fast immer der wahrscheinlichste Token – fokussiert und wiederholbar. Hohe Temperatur (z. B. 1,2) glättet sie: unwahrscheinliche Tokens bekommen eine Chance – kreativ, aber riskanter. <strong>Top-p</strong> ist ein verwandter Regler, der nur aus den wahrscheinlichsten Tokens zieht, die zusammen p % ausmachen."
+ }
+]

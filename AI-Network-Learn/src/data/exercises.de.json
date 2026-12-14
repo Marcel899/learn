@@ -1,0 +1,242 @@
+[
+ {
+  "id": "http-get-users",
+  "title": "Benutzerliste abrufen",
+  "topicId": "http",
+  "difficulty": "easy",
+  "description": "Baue eine HTTP-Anfrage, die alle Benutzer einer REST-API als JSON abruft.",
+  "type": "http-builder",
+  "question": "Frage die Sammlung /api/users auf dem Host api.example.com ab und verlange JSON.",
+  "answer": {
+   "method": "GET",
+   "path": "/api/users",
+   "headers": {
+    "Host": "api.example.com",
+    "Accept": "application/json"
+   }
+  },
+  "response": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n[{\"id\":1,\"name\":\"Ada\"},{\"id\":2,\"name\":\"Linus\"}]",
+  "hints": [
+   "Daten lesen geht mit der Methode GET.",
+   "Der Header Accept sagt dem Server, welches Format du möchtest."
+  ],
+  "solution": [
+   "GET verwenden, weil du Daten liest.",
+   "Pfad auf /api/users setzen.",
+   "Host: api.example.com hinzufügen (Pflicht in HTTP/1.1).",
+   "Accept: application/json hinzufügen, um JSON zu bekommen.",
+   "GET braucht keinen Body."
+  ]
+ },
+ {
+  "id": "http-post-user",
+  "title": "Benutzer anlegen",
+  "topicId": "http",
+  "difficulty": "medium",
+  "description": "Baue eine HTTP-Anfrage, die einen neuen Benutzer mit JSON-Body anlegt.",
+  "type": "http-builder",
+  "question": "Sende per POST an /api/users auf api.example.com das JSON {\"name\": \"Ada\"}.",
+  "answer": {
+   "method": "POST",
+   "path": "/api/users",
+   "headers": {
+    "Host": "api.example.com",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "name": "Ada"
+   }
+  },
+  "response": "HTTP/1.1 201 Created\nLocation: /api/users/3\nContent-Type: application/json\n\n{\"id\":3,\"name\":\"Ada\"}",
+  "hints": [
+   "Eine Ressource anlegen geht meist mit POST.",
+   "Sag dem Server mit Content-Type, was du schickst.",
+   "Der Body muss gültiges JSON sein."
+  ],
+  "solution": [
+   "Methode POST legt eine Ressource an.",
+   "Pfad /api/users ist die Sammlung.",
+   "Header Host: api.example.com.",
+   "Header Content-Type: application/json beschreibt den Body.",
+   "Body: {\"name\": \"Ada\"}. Der Server antwortet 201 Created."
+  ]
+ },
+ {
+  "id": "dns-a-record",
+  "title": "A-Record nachschlagen",
+  "topicId": "dns",
+  "difficulty": "easy",
+  "description": "Beantworte eine DNS-Abfrage mit der simulierten Zone unten.",
+  "type": "dns-quiz",
+  "question": "Simulierte Zone:\nexample.com.      300  IN  A      93.184.216.34\nwww.example.com.  300  IN  CNAME  example.com.\nexample.com.      300  IN  MX     10 mail.example.com.\n\nWelche IPv4-Adresse liefert der A-Record von example.com?",
+  "answer": "93.184.216.34",
+  "hints": [
+   "A-Records ordnen Namen IPv4-Adressen zu.",
+   "Suche die Zeile mit dem Typ A."
+  ],
+  "solution": [
+   "Finde den Eintrag vom Typ A für example.com.",
+   "Sein Wert ist 93.184.216.34.",
+   "Clients speichern ihn für die TTL von 300 Sekunden."
+  ]
+ },
+ {
+  "id": "dns-record-type",
+  "title": "Welcher Eintragstyp?",
+  "topicId": "dns",
+  "difficulty": "easy",
+  "description": "Erkenne den DNS-Eintragstyp an seinem Zweck.",
+  "type": "dns-quiz",
+  "question": "Welcher DNS-Eintragstyp sagt anderen Servern, wohin E-Mails für eine Domain zugestellt werden?",
+  "answer": "MX",
+  "acceptable": [
+   "mx",
+   "mx record"
+  ],
+  "hints": [
+   "Die Abkürzung steht für „Mail eXchanger“."
+  ],
+  "solution": [
+   "E-Mail-Zustellung nutzt den MX-Eintrag (Mail Exchanger).",
+   "Er enthält eine Priorität und einen Mailserver, z. B. 10 mail.example.com."
+  ]
+ },
+ {
+  "id": "dns-resolution-order",
+  "title": "Reihenfolge der Auflösung",
+  "topicId": "dns",
+  "difficulty": "medium",
+  "description": "Erinnere dich an die Reihenfolge der Server bei einer DNS-Abfrage.",
+  "type": "dns-quiz",
+  "question": "Welcher Server wird nach dem rekursiven Resolver zuerst gefragt? (root, tld oder authoritative)",
+  "answer": "root",
+  "acceptable": [
+   "root server",
+   "root nameserver",
+   "."
+  ],
+  "hints": [
+   "Er steht ganz oben in der DNS-Hierarchie und wird durch einen Punkt dargestellt."
+  ],
+  "solution": [
+   "Der Resolver fragt zuerst einen Root-Server.",
+   "Der Root verweist auf den TLD-Server (.com).",
+   "Der TLD verweist auf den autoritativen Server, der die Antwort liefert."
+  ]
+ },
+ {
+  "id": "mc-stateless",
+  "title": "Zustandslosigkeit von HTTP",
+  "topicId": "client-server",
+  "difficulty": "easy",
+  "description": "Prüfe dein Verständnis der Client-Server-Grundlagen.",
+  "type": "multiple-choice",
+  "question": "Was bedeutet es, dass HTTP zustandslos ist?",
+  "options": [
+   "Jede Anfrage ist unabhängig von vorherigen",
+   "Der Server speichert nie Dateien",
+   "Verbindungen sind verschlüsselt",
+   "Nur GET-Anfragen sind erlaubt"
+  ],
+  "answer": 0,
+  "hints": [
+   "Denk darüber nach, ob der Server dich zwischen Anfragen wiedererkennt."
+  ],
+  "solution": [
+   "Zustandslos heißt: Jede Anfrage enthält alles, was zur Verarbeitung nötig ist.",
+   "Sitzungen werden darüber mit Cookies oder Tokens gebaut."
+  ]
+ },
+ {
+  "id": "mc-tcp-udp",
+  "title": "TCP oder UDP?",
+  "topicId": "tcp-udp",
+  "difficulty": "easy",
+  "description": "Wähle das richtige Transportprotokoll.",
+  "type": "multiple-choice",
+  "question": "Welches Protokoll macht einen Drei-Wege-Handshake und garantiert die richtige Reihenfolge?",
+  "options": [
+   "UDP",
+   "TCP",
+   "DNS",
+   "ICMP"
+  ],
+  "answer": 1,
+  "hints": [
+   "SYN, SYN-ACK, ACK."
+  ],
+  "solution": [
+   "TCP ist verbindungsorientiert und macht SYN → SYN-ACK → ACK.",
+   "UDP hat keinen Handshake und keine Reihenfolge-Garantie."
+  ]
+ },
+ {
+  "id": "mc-status-404",
+  "title": "Statuscodes",
+  "topicId": "http",
+  "difficulty": "easy",
+  "description": "Deute einen HTTP-Statuscode.",
+  "type": "multiple-choice",
+  "question": "Ein Server antwortet mit 404. Was bedeutet das?",
+  "options": [
+   "Erfolg",
+   "Weiterleitung",
+   "Ressource nicht gefunden",
+   "Server abgestürzt"
+  ],
+  "answer": 2,
+  "hints": [
+   "4xx-Codes sind Fehler des Clients."
+  ],
+  "solution": [
+   "404 Not Found: Die angefragte Ressource existiert nicht.",
+   "2xx = Erfolg, 3xx = Weiterleitung, 4xx = Client-Fehler, 5xx = Server-Fehler."
+  ]
+ },
+ {
+  "id": "mc-llm-token",
+  "title": "Was ist ein Token?",
+  "topicId": "llm-basics",
+  "difficulty": "easy",
+  "description": "LLM-Grundlagen.",
+  "type": "multiple-choice",
+  "question": "Was ist ein Token in einem LLM?",
+  "options": [
+   "Ein Passwort für die API",
+   "Ein Wortteil, dem eine ID zugeordnet ist",
+   "Ein einzelnes Modellgewicht",
+   "Ein GPU-Kern"
+  ],
+  "answer": 1,
+  "hints": [
+   "Tokenizer wie BPE zerlegen Text in Stücke."
+  ],
+  "solution": [
+   "Ein Tokenizer zerlegt Text in Wortteile.",
+   "Jeder Token bekommt eine ID und dann einen Embedding-Vektor."
+  ]
+ },
+ {
+  "id": "mc-llm-temperature",
+  "title": "Temperatur",
+  "topicId": "llm-basics",
+  "difficulty": "medium",
+  "description": "Sampling bei der Inferenz.",
+  "type": "multiple-choice",
+  "question": "Eine höhere Sampling-Temperatur macht Ausgaben im Allgemeinen …",
+  "options": [
+   "deterministischer",
+   "vielfältiger / zufälliger",
+   "kürzer",
+   "schneller berechnet"
+  ],
+  "answer": 1,
+  "hints": [
+   "Die Temperatur formt die Wahrscheinlichkeitsverteilung der nächsten Tokens um."
+  ],
+  "solution": [
+   "Höhere Temperatur glättet die Verteilung, unwahrscheinliche Tokens werden öfter gewählt.",
+   "Niedrige Temperatur bevorzugt den wahrscheinlichsten Token (konservativer)."
+  ]
+ }
+]

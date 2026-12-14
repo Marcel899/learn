@@ -28,7 +28,8 @@ Other scripts: `npm test` (validation unit tests), `npm run build` (production b
 ```
 public/images/          SVG diagrams (client-server, tcp-udp, http, dns, llm)
 src/
-  data/                 topics.json, exercises.json, glossary.json (+ typed index.ts)
+  data/                 topics.{en,de}.json, exercises.{en,de}.json, glossary.{en,de}.json (+ index.ts)
+  i18n.ts               UI strings (English / German)
   components/           LearnPage, TrainPage, ExerciseView, GlossaryPage, Flashcards
   context/              ProgressContext (completion + scores)
   hooks/                useLocalStorage
@@ -44,6 +45,16 @@ server/index.js         Optional Express simulation API
 4. **Multiple choice**: pick an option and click Submit. After any attempt you can open **Show solution** for a step-by-step explanation.
 5. **Progress**: the sidebar shows "X of 10 exercises completed" and keeps it after a refresh (localStorage keys `completedExercises` and `exerciseScores`). A wrong answer marks an exercise incomplete (❌) so you can come back to it. Scoring is 100 on the first try and 25 less for each extra attempt.
 6. **Glossary**: a searchable list of terms. **Flashcards**: flip a card, then mark it Got it or Missed it. Missed terms are saved (`flashcardMisses`) and come back earlier when you reshuffle.
+
+## Language & clickable terms
+- The **EN / DE** toggle in the top bar switches the UI and all content; the choice is saved (`language` in localStorage). First visit follows the browser language.
+- In topic and glossary texts, write `[[termId|label]]` to make a word clickable. It opens a dialog with a short definition and a detailed explanation, which can contain further clickable terms. `termId` must exist in both `glossary.*.json` files.
+
+## Deploying to GitHub Pages
+Rebuild the committed `docs/` folder after changes:
+```bash
+BASE_PATH=/learn/ npm run build && rm -rf ../docs && cp -r dist ../docs && touch ../docs/.nojekyll
+```
 
 ## Design notes
 - Content is seed data. Topic HTML is trusted and shipped with the app.

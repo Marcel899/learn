@@ -1,0 +1,141 @@
+[
+ {
+  "id": "client-server",
+  "title": "Client–Server Architecture",
+  "image": "/images/client-server.svg",
+  "keywords": [
+   "client",
+   "server",
+   "request",
+   "response",
+   "stateless",
+   "port"
+  ],
+  "related": [
+   "tcp-udp",
+   "http"
+  ],
+  "glossary": [
+   "client",
+   "server",
+   "request",
+   "response",
+   "stateless",
+   "port"
+  ],
+  "content": "<p class=\"tip\">💡 <strong>In one sentence:</strong> the Internet works like a restaurant – guests (<em>clients</em>) order, the kitchen (<em>server</em>) cooks and serves.</p>\n<p>Almost everything online follows this pattern. A [[client|client]] – your browser, an app – sends a [[request|request]]. A [[server|server]] receives it, does the work and sends a [[response|response]] back. The client always starts; the server waits.</p>\n<h3>What really happens when you open a website</h3>\n<ol>\n<li>Your browser finds the server’s [[ip-address|IP address]] via [[dns|DNS]].</li>\n<li>It opens a [[tcp|TCP]] connection to the server’s [[port|port]] (443 for [[https|HTTPS]]).</li>\n<li>It sends an [[http|HTTP]] request: <code>GET / HTTP/1.1</code></li>\n<li>The server answers: <code>HTTP/1.1 200 OK</code> plus the HTML of the page.</li>\n<li>The browser renders the page – and sends more requests for images, CSS, scripts.</li>\n</ol>\n<h3>Stateless: the server has no memory</h3>\n<p>HTTP is [[stateless|stateless]]: every request is handled as if it were the first. That keeps servers simple and lets you add more servers easily. To stay “logged in”, your browser sends a cookie or token with <em>every</em> request.</p>\n<h3>Ports: the apartment number</h3>\n<p>The IP address finds the building, the [[port|port]] finds the apartment: 80 = HTTP, 443 = HTTPS, 22 = SSH.</p>"
+ },
+ {
+  "id": "tcp-udp",
+  "title": "TCP vs UDP",
+  "image": "/images/tcp-udp.svg",
+  "keywords": [
+   "tcp",
+   "udp",
+   "transport",
+   "handshake",
+   "datagram",
+   "latency"
+  ],
+  "related": [
+   "client-server",
+   "dns"
+  ],
+  "glossary": [
+   "tcp",
+   "udp",
+   "handshake",
+   "latency",
+   "port"
+  ],
+  "content": "<p class=\"tip\">💡 <strong>In one sentence:</strong> [[tcp|TCP]] is a registered letter (guaranteed, in order, slower); [[udp|UDP]] is a postcard (fast, but may get lost).</p>\n<p>Both are <em>transport protocols</em>: they move data between programs, identified by [[port|ports]]. Which one an application uses is a trade-off between reliability and speed.</p>\n<h3>TCP – reliable</h3>\n<ul>\n<li>Starts with a three-way [[handshake|handshake]]: <code>SYN → SYN-ACK → ACK</code>.</li>\n<li>Numbers every byte; the receiver confirms; lost data is sent again.</li>\n<li>Delivers in the right order and slows down if the network is congested.</li>\n<li>Cost: extra round trips → more [[latency|latency]].</li>\n</ul>\n<h3>UDP – fast</h3>\n<ul>\n<li>No handshake, no confirmation, no re-sending, no order.</li>\n<li>Each packet (“datagram”) travels alone.</li>\n<li>Great when a late packet is useless anyway: video calls, games, [[dns|DNS]].</li>\n</ul>\n<pre><code>TCP: reliable · ordered · heavier   → web, email, SSH\nUDP: best-effort · lightweight      → streaming, games, DNS</code></pre>"
+ },
+ {
+  "id": "http",
+  "title": "HTTP & HTTPS",
+  "image": "/images/http.svg",
+  "keywords": [
+   "http",
+   "https",
+   "method",
+   "header",
+   "status",
+   "tls",
+   "rest",
+   "json"
+  ],
+  "related": [
+   "client-server",
+   "dns"
+  ],
+  "glossary": [
+   "http",
+   "https",
+   "method",
+   "header",
+   "status-code",
+   "rest",
+   "json"
+  ],
+  "content": "<p class=\"tip\">💡 <strong>In one sentence:</strong> [[http|HTTP]] is the shared language of browsers and servers – a short, structured letter and a reply with a result code.</p>\n<h3>Anatomy of a request</h3>\n<p>A [[request|request]] has four parts: the [[method|method]] (what to do), the <strong>path</strong> (which resource), [[header|headers]] (extra info) and an optional <strong>body</strong> (data you send).</p>\n<pre><code>GET / HTTP/1.1\nHost: developer.mozilla.org\nAccept-Language: en</code></pre>\n<h3>Anatomy of a response</h3>\n<p>The [[response|response]] starts with a [[status-code|status code]], then headers, then the content:</p>\n<pre><code>HTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 125</code></pre>\n<h3>Status codes at a glance</h3>\n<ul>\n<li><code>2xx</code> success – <code>200 OK</code>, <code>201 Created</code></li>\n<li><code>3xx</code> go elsewhere – <code>301</code>, <code>302</code></li>\n<li><code>4xx</code> the client made a mistake – <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code></li>\n<li><code>5xx</code> the server failed – <code>500</code></li>\n</ul>\n<h3>APIs: REST + JSON</h3>\n<p>Apps talk to servers through [[rest|REST]] APIs: resources like <code>/users</code> combined with methods (<code>GET</code> read, <code>POST</code> create, <code>DELETE</code> remove). Data travels as [[json|JSON]]. Logins usually use <code>Authorization: Bearer &lt;token&gt;</code>.</p>\n<h3>HTTPS = HTTP + encryption</h3>\n<p>[[https|HTTPS]] wraps HTTP in TLS. After a [[handshake|TLS handshake]] everything is encrypted (nobody can read it), protected against tampering, and the server proves its identity with a certificate. That’s the padlock in your browser.</p>"
+ },
+ {
+  "id": "dns",
+  "title": "Domain Name System (DNS)",
+  "image": "/images/dns.svg",
+  "keywords": [
+   "dns",
+   "domain",
+   "resolver",
+   "record",
+   "ttl",
+   "cname",
+   "ip"
+  ],
+  "related": [
+   "client-server",
+   "http"
+  ],
+  "glossary": [
+   "dns",
+   "resolver",
+   "ttl",
+   "a-record",
+   "cname",
+   "ip-address"
+  ],
+  "content": "<p class=\"tip\">💡 <strong>In one sentence:</strong> [[dns|DNS]] is the Internet’s phone book – you know the name (<code>example.com</code>), DNS finds the number ([[ip-address|IP address]]).</p>\n<p>Computers connect using IP addresses like <code>93.184.216.34</code>; humans prefer names. DNS translates between them – in milliseconds, billions of times a day.</p>\n<h3>The lookup, step by step</h3>\n<ol>\n<li>Your device asks a [[resolver|recursive resolver]]: “IP of example.com?”</li>\n<li>The resolver asks a <strong>root server</strong> → “ask the <code>.com</code> servers”.</li>\n<li>It asks the <strong>TLD server</strong> for <code>.com</code> → “ask example.com’s name server”.</li>\n<li>The <strong>authoritative server</strong> answers with the record.</li>\n<li>The resolver returns it to you and caches it for its [[ttl|TTL]].</li>\n</ol>\n<h3>Record types</h3>\n<pre><code>A      → IPv4 address\nAAAA   → IPv6 address\nCNAME  → alias to another name\nMX     → mail server\nNS     → name server\nTXT    → free text</code></pre>\n<p>Reading a record: <code>example.com. 300 IN A 93.184.216.34</code> = name, TTL in seconds, class, type, value. See [[a-record|A record]] and [[cname|CNAME]].</p>"
+ },
+ {
+  "id": "llm-basics",
+  "title": "LLM Basics",
+  "image": "/images/llm.svg",
+  "keywords": [
+   "llm",
+   "ai",
+   "token",
+   "transformer",
+   "attention",
+   "embedding",
+   "inference",
+   "training",
+   "hallucination",
+   "temperature"
+  ],
+  "related": [
+   "http"
+  ],
+  "glossary": [
+   "llm",
+   "token",
+   "embedding",
+   "transformer",
+   "attention",
+   "parameter",
+   "context-window",
+   "temperature",
+   "hallucination"
+  ],
+  "content": "<p class=\"tip\">💡 <strong>In one sentence:</strong> an [[llm|LLM]] is an extremely well-trained autocomplete – it predicts the next piece of text, again and again.</p>\n<h3>From text to answer</h3>\n<ol>\n<li><strong>Tokenize:</strong> text is cut into [[token|tokens]] (word pieces) and each gets an ID.</li>\n<li><strong>Embed:</strong> each ID becomes an [[embedding|embedding]] – a vector that captures meaning.</li>\n<li><strong>Transform:</strong> many [[transformer|transformer]] layers let tokens exchange information via [[attention|self-attention]].</li>\n<li><strong>Predict:</strong> the model outputs a probability for every possible next token, picks one, appends it and repeats (“autoregressive”).</li>\n</ol>\n<pre><code>attention(Q, K, V) = softmax(Q·Kᵀ / √d) · V</code></pre>\n<h3>Training vs. inference</h3>\n<p><strong>Training</strong> adjusts billions of [[parameter|parameters]] so predictions improve (pretraining on huge text, then fine-tuning and RLHF to make it helpful). <strong>Inference</strong> is using the finished model to generate text – the parameters no longer change.</p>\n<h3>Knobs and limits</h3>\n<ul>\n<li>[[temperature|Temperature]] / top-p: how random the choice of the next token is.</li>\n<li>[[context-window|Context window]]: how many tokens the model can see at once.</li>\n<li>[[hallucination|Hallucination]]: the model writes what is <em>plausible</em>, not what is <em>checked</em> – so verify important facts or ground it with retrieval (RAG).</li>\n</ul>"
+ }
+]

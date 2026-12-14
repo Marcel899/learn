@@ -2,7 +2,7 @@ export interface Topic {
   id: string; title: string; content: string; image?: string;
   keywords?: string[]; related?: string[]; glossary?: string[];
 }
-export interface GlossaryTerm { term: string; definition: string }
+export interface GlossaryTerm { id: string; term: string; definition: string; details: string }
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export interface HttpAnswer { method: string; path: string; headers: Record<string, string>; body?: unknown }
 interface Base {
