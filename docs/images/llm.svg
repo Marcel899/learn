@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 140" role="img" aria-label="LLM pipeline: text to tokens to embeddings to transformer to next token">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#333"/></marker></defs>
+<g font-family="sans-serif" font-size="13" text-anchor="middle">
+<rect x="5" y="45" width="100" height="50" rx="8" fill="#e3f2fd" stroke="#1565c0"/><text x="55" y="75">Text</text>
+<rect x="125" y="45" width="100" height="50" rx="8" fill="#e8f5e9" stroke="#2e7d32"/><text x="175" y="75">Tokens</text>
+<rect x="245" y="45" width="100" height="50" rx="8" fill="#fff3e0" stroke="#ef6c00"/><text x="295" y="75">Embeddings</text>
+<rect x="365" y="45" width="110" height="50" rx="8" fill="#f3e5f5" stroke="#6a1b9a"/><text x="420" y="68">Transformer</text><text x="420" y="85">(self-attention)</text>
+<rect x="495" y="45" width="100" height="50" rx="8" fill="#ffebee" stroke="#c62828"/><text x="545" y="75">Next token</text>
+</g>
+<g stroke="#333" stroke-width="2"><line x1="105" y1="70" x2="123" y2="70" marker-end="url(#a)"/><line x1="225" y1="70" x2="243" y2="70" marker-end="url(#a)"/><line x1="345" y1="70" x2="363" y2="70" marker-end="url(#a)"/><line x1="475" y1="70" x2="493" y2="70" marker-end="url(#a)"/></g>
+<path d="M545,95 C545,130 55,130 55,98" fill="none" stroke="#999" stroke-dasharray="4" marker-end="url(#a)"/><text x="300" y="134" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#666">autoregressive loop</text>
+</svg>
