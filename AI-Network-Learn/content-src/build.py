@@ -6,7 +6,7 @@ from g_extra import EXTRA
 from diagrams import DIAGRAMS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = ROOT + '/src/data/'
-PAL = [('#e3f2fd','#1565c0'),('#fff3e0','#ef6c00'),('#f3e5f5','#6a1b9a'),('#e8f5e9','#2e7d32'),('#ffebee','#c62828')]
+PAL = [('#ffffff','#334155')]
 
 def lines(t, w): return textwrap.wrap(t, w) or [t]
 def svg_flow(nodes, label):
@@ -15,10 +15,10 @@ def svg_flow(nodes, label):
        '<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#455a64"/></marker></defs>']
     for i,t in enumerate(nodes):
         x=10+i*(bw+gap); f,s=PAL[i%len(PAL)]
-        o.append(f'<rect x="{x:.0f}" y="35" width="{bw:.0f}" height="80" rx="10" fill="{f}" stroke="{s}" stroke-width="2"/>')
+        o.append(f'<rect x="{x:.0f}" y="35" width="{bw:.0f}" height="80" rx="4" fill="{f}" stroke="{s}" stroke-width="1.25"/>')
         ls=lines(t, max(8,int(bw/7.6)))[:4]; y0=75-(len(ls)-1)*8
         for j,l in enumerate(ls):
-            o.append(f'<text x="{x+bw/2:.0f}" y="{y0+j*16+4:.0f}" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#222">{html.escape(l)}</text>')
+            o.append(f'<text x="{x+bw/2:.0f}" y="{y0+j*16+4:.0f}" text-anchor="middle" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#0f172a">{html.escape(l)}</text>')
         if i<n-1: o.append(f'<line x1="{x+bw+2:.0f}" y1="75" x2="{x+bw+gap-3:.0f}" y2="75" stroke="#455a64" stroke-width="2" marker-end="url(#a)"/>')
     o.append('</svg>'); return '\n'.join(o)
 def svg_stack(nodes, label):
@@ -26,8 +26,8 @@ def svg_stack(nodes, label):
     o=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(label)}">']
     for i,t in enumerate(nodes):
         y=10+i*(h+8); f,s=PAL[i%len(PAL)]
-        o.append(f'<rect x="40" y="{y}" width="480" height="{h}" rx="8" fill="{f}" stroke="{s}" stroke-width="2"/>')
-        o.append(f'<text x="280" y="{y+h/2+5:.0f}" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#222">{html.escape(t)}</text>')
+        o.append(f'<rect x="40" y="{y}" width="480" height="{h}" rx="4" fill="{f}" stroke="{s}" stroke-width="1.25"/>')
+        o.append(f'<text x="280" y="{y+h/2+5:.0f}" text-anchor="middle" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#0f172a">{html.escape(t)}</text>')
     o.append('</svg>'); return '\n'.join(o)
 
 out={'en':[], 'de':[]}; gloss={'en':[], 'de':[]}; aliasmap={'en':{}, 'de':{}}

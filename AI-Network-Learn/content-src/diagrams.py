@@ -1,13 +1,14 @@
 """Hand-built SVG diagrams with a small icon library. Each article gets its own layout."""
 from html import escape as E
 
-BLUE, ORANGE, PURPLE, GREEN, RED, TEAL, GREY = '#1565c0', '#ef6c00', '#6a1b9a', '#2e7d32', '#c62828', '#00838f', '#546e7a'
-LIGHT = {BLUE: '#e3f2fd', ORANGE: '#fff3e0', PURPLE: '#f3e5f5', GREEN: '#e8f5e9', RED: '#ffebee', TEAL: '#e0f7fa', GREY: '#eceff1'}
-FONT = 'font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif"'
+# Restrained palette: ink + one accent; semantic green/red only where meaning requires it
+BLUE, ORANGE, PURPLE, GREEN, RED, TEAL, GREY = '#1d4ed8', '#475569', '#1e293b', '#15803d', '#b91c1c', '#0f766e', '#64748b'
+LIGHT = {c: '#ffffff' for c in (BLUE, ORANGE, PURPLE, GREEN, RED, TEAL, GREY)}
+FONT = 'font-family="Inter, Helvetica Neue, Arial, sans-serif"'
 
 # ---------- icons: drawn in a 32×32 box, stroke = colour ----------
 def _ic(body, x, y, c, s=1.0):
-    return f'<g transform="translate({x},{y}) scale({s})" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{body}</g>'
+    return f'<g transform="translate({x},{y}) scale({s})" fill="none" stroke="{c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{body}</g>'
 ICONS = {
  'user': '<circle cx="16" cy="10" r="6"/><path d="M4 30c0-7 5-11 12-11s12 4 12 11"/>',
  'laptop': '<rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2 26h28l-2-4H4z"/>',
@@ -46,29 +47,29 @@ def icon(name, x, y, c, size=32):
 # ---------- primitives ----------
 def svg(w, h, label, body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{E(label)}" {FONT}>'
-            '<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#455a64"/></marker>'
-            '<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#c62828"/></marker>'
-            '<marker id="arg" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2e7d32"/></marker>'
+            '<defs><marker id="ar" markerWidth="7" markerHeight="7" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#334155"/></marker>'
+            '<marker id="arr" markerWidth="7" markerHeight="7" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#c62828"/></marker>'
+            '<marker id="arg" markerWidth="7" markerHeight="7" refX="8" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2e7d32"/></marker>'
             '<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-opacity="0.18"/></filter></defs>'
             + ''.join(body) + '</svg>')
-def text(x, y, s, size=13, c='#263238', anchor='middle', weight='normal', mono=False, italic=False):
+def text(x, y, s, size=13, c='#0f172a', anchor='middle', weight='normal', mono=False, italic=False):
     fam = ' font-family="ui-monospace, Menlo, monospace"' if mono else ''
     st = ' font-style="italic"' if italic else ''
     dark_bg = c.lower() in ('#80cbc4', '#a5d6a7', '#eceff1', '#ffcc80', '#fff', '#ffffff', 'white')
-    halo = '' if dark_bg else ' stroke="#ffffff" stroke-width="3" stroke-opacity=".9" stroke-linejoin="round" paint-order="stroke"'
+    halo = '' if dark_bg else ' stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"'
     return f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}" fill="{c}" text-anchor="{anchor}" font-weight="{weight}"{fam}{st}{halo}>{E(s)}</text>'
-def box(x, y, w, h, c, rx=10, fill=None, dash=False, shadow=True):
+def box(x, y, w, h, c, rx=4, fill=None, dash=False, shadow=False):
     d = ' stroke-dasharray="6 4"' if dash else ''
-    f = ' filter="url(#sh)"' if shadow else ''
-    return f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{rx}" fill="{fill or LIGHT.get(c, "#fff")}" stroke="{c}" stroke-width="2"{d}{f}/>'
-def arrow(x1, y1, x2, y2, c='#455a64', label=None, dash=False, ly=-7, marker='ar', lsize=11.5):
+    f = ''
+    return f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{rx}" fill="{fill or LIGHT.get(c, "#fff")}" stroke="{c}" stroke-width="1.25"{d}{f}/>'
+def arrow(x1, y1, x2, y2, c='#334155', label=None, dash=False, ly=-7, marker='ar', lsize=11.5):
     d = ' stroke-dasharray="5 4"' if dash else ''
-    s = f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{c}" stroke-width="2"{d} marker-end="url(#{marker})"/>'
+    s = f'<line x1="{x1:.0f}" y1="{y1:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{c}" stroke-width="1.25"{d} marker-end="url(#{marker})"/>'
     if label: s += text((x1 + x2) / 2, (y1 + y2) / 2 + ly, label, lsize, c)
     return s
 def card(x, y, w, h, c, ic, title, sub=None):
     b = [box(x, y, w, h, c), icon(ic, x + w / 2 - 16, y + 12, c)]
-    b.append(text(x + w / 2, y + 62, title, 13, '#263238', weight='600'))
+    b.append(text(x + w / 2, y + 62, title, 13, '#0f172a', weight='600'))
     if sub: b.append(text(x + w / 2, y + 78, sub, 11, GREY))
     return ''.join(b)
 
@@ -91,15 +92,15 @@ def sequence(actors, msgs, label='', w=720):
     b = []
     for (ic, name, c), x in zip(actors, xs):
         b.append(icon(ic, x - 16, 6, c)); b.append(text(x, 56, name, 13, c, weight='700'))
-        b.append(f'<line x1="{x:.0f}" y1="{top:.0f}" x2="{x:.0f}" y2="{h - 8:.0f}" stroke="#b0bec5" stroke-width="2" stroke-dasharray="4 4"/>')
+        b.append(f'<line x1="{x:.0f}" y1="{top:.0f}" x2="{x:.0f}" y2="{h - 8:.0f}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>')
     for i, (a, z, t, st) in enumerate(msgs):
         y = top + 28 + i * step
         if st == 'note':
             x = min(max(xs[a], 100), w - 100); b.append(box(x - 95, y - 15, 190, 26, ORANGE, rx=6, shadow=False)); b.append(text(x, y + 3, t, 11.5, ORANGE)); continue
         x1, x2 = xs[a], xs[z]; dirn = 1 if x2 > x1 else -1
-        c = {'secure': GREEN, 'bad': RED}.get(st, '#455a64'); mk = {'secure': 'arg', 'bad': 'arr'}.get(st, 'ar')
+        c = {'secure': GREEN, 'bad': RED}.get(st, '#334155'); mk = {'secure': 'arg', 'bad': 'arr'}.get(st, 'ar')
         b.append(arrow(x1 + 6 * dirn, y, x2 - 8 * dirn, y, c, dash=(st == 'dash'), marker=mk))
-        b.append(text((x1 + x2) / 2, y - 9, ('🔒 ' if st == 'secure' else '') + t, 12, c, mono=True))
+        b.append(text((x1 + x2) / 2, y - 9, t, 12, c, mono=True))
     return svg(w, h, label, b)
 
 def hub(center, spokes, label='', w=720, h=330, clabel=None):
@@ -112,12 +113,12 @@ def hub(center, spokes, label='', w=720, h=330, clabel=None):
         a = -math.pi / 2 + i * 2 * math.pi / n
         pos.append((cx + rx * math.cos(a), cy + R * math.sin(a)))
     for (ic, t, sub, c, el), (x, y) in zip(spokes, pos):
-        b.append(f'<line x1="{cx:.0f}" y1="{cy:.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="{c}" stroke-width="2.5" stroke-dasharray="6 4"/>')
+        b.append(f'<line x1="{cx:.0f}" y1="{cy:.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="{c}" stroke-width="1.5" stroke-dasharray="6 4"/>')
         if el: b.append(text((cx + x) / 2, (cy + y) / 2 - 6, el, 10.5, c, weight='600'))
     b.append(card(cx - 75, cy - 48, 150, 96, center[3], center[0], center[1], center[2]))
     for (ic, t, sub, c, el), (x, y) in zip(spokes, pos):
         b.append(box(x - 62, y - 34, 124, 68, c)); b.append(icon(ic, x - 52, y - 12, c, 26))
-        b.append(text(x + 14, y - 2, t, 12.5, '#263238', weight='600')); b.append(text(x + 14, y + 14, sub or '', 10.5, GREY))
+        b.append(text(x + 14, y - 2, t, 12.5, '#0f172a', weight='600')); b.append(text(x + 14, y + 14, sub or '', 10.5, GREY))
     return svg(w, h, label, b)
 
 # ---------- article-specific diagrams ----------
@@ -157,7 +158,7 @@ def d_parameters():
         y = 50 + i * 70
         b += [f'<circle cx="60" cy="{y}" r="22" fill="{LIGHT[BLUE]}" stroke="{BLUE}" stroke-width="2"/>', text(60, y + 5, x, 15, BLUE, weight='700'),
               f'<line x1="84" y1="{y}" x2="298" y2="120" stroke="{ORANGE}" stroke-width="{1.5 + i}"/>', text(185, (y + 120) / 2 - 6 + (i - 1) * 4, w_, 12, ORANGE, weight='700', mono=True)]
-    b += [f'<circle cx="340" cy="120" r="42" fill="{LIGHT[PURPLE]}" stroke="{PURPLE}" stroke-width="2.5" filter="url(#sh)"/>', text(340, 116, 'Σ wᵢxᵢ', 15, PURPLE, weight='700'),
+    b += [f'<circle cx="340" cy="120" r="42" fill="{LIGHT[PURPLE]}" stroke="{PURPLE}" stroke-width="1.5"/>', text(340, 116, 'Σ wᵢxᵢ', 15, PURPLE, weight='700'),
           text(340, 136, '+ b', 14, PURPLE, weight='700'), text(340, 190, 'bias b = 0.1', 12, PURPLE, mono=True)]
     b += [arrow(384, 120, 444, 120), box(448, 70, 120, 100, GREEN), text(508, 90, 'ReLU', 12, GREEN, weight='700'),
           f'<path d="M462 150 L508 150 L552 100" fill="none" stroke="{GREEN}" stroke-width="3"/>', f'<line x1="462" y1="150" x2="556" y2="150" stroke="#90a4ae"/>']
@@ -212,7 +213,7 @@ def d_rag():
     return svg(720, 254, 'RAG: index documents into a vector database, then retrieve the best chunks for each question', b)
 
 def _scatter_axes(b, x0, y0, w, h):
-    b.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="8" fill="#fafafa" stroke="#cfd8dc"/>')
+    b.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="8" fill="#fafafa" stroke="#e2e8f0"/>')
     for i in range(1, 6):
         b.append(f'<line x1="{x0 + i * w / 6:.0f}" y1="{y0}" x2="{x0 + i * w / 6:.0f}" y2="{y0 + h}" stroke="#eceff1"/>')
         b.append(f'<line x1="{x0}" y1="{y0 + i * h / 6:.0f}" x2="{x0 + w}" y2="{y0 + i * h / 6:.0f}" stroke="#eceff1"/>')
@@ -242,7 +243,7 @@ def d_vector_db():
         c = GREEN if p in near else '#90a4ae'
         b.append(f'<circle cx="{p[0]}" cy="{p[1]}" r="6" fill="{c}"/>')
     b.append(f'<path d="M{q[0]} {q[1] - 11} l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="{ORANGE}" stroke="#fff"/>')
-    b.append(text(q[0], q[1] + 72, 'query ★ → k = 4 nearest', 12, GREEN, weight='600'))
+    b.append(text(q[0], q[1] + 72, 'query → k = 4 nearest', 12, GREEN, weight='600'))
     b += [box(480, 20, 230, 230, PURPLE), icon('db', 579, 32, PURPLE), text(595, 86, 'Vector database', 14, weight='700')]
     rows = [('id 17', '0.94'), ('id 3', '0.91'), ('id 42', '0.88'), ('id 8', '0.85')]
     b.append(text(595, 112, 'results (cosine similarity)', 11, GREY))
@@ -282,9 +283,9 @@ def d_vps():
         x = 30 + i * 226
         b += [box(x, 64, 206, 110, c, dash=not me), icon('terminal' if me else 'laptop', x + 14, 76, c), text(x + 56, 96, t, 14, c, anchor='start', weight='700'),
               text(x + 14, 130, s, 12, anchor='start'), text(x + 14, 152, '2 vCPU · 4 GB RAM · own kernel', 11, GREY, anchor='start')]
-        if me: b.append(text(x + 196, 82, '★ root', 11, GREEN, anchor='end', weight='700'))
+        if me: b.append(text(x + 196, 82, 'root', 11, GREEN, anchor='end', weight='700'))
     b += [f'<rect x="30" y="188" width="660" height="30" rx="6" fill="{LIGHT[PURPLE]}" stroke="{PURPLE}" stroke-width="2"/>', text(360, 208, 'Hypervisor (KVM) – isolates the virtual machines', 12.5, PURPLE, weight='700')]
-    b += [f'<rect x="30" y="224" width="660" height="26" rx="6" fill="#cfd8dc"/>', text(360, 242, 'CPU · RAM · SSD · network', 12, '#37474f')]
+    b += [f'<rect x="30" y="224" width="660" height="26" rx="6" fill="#e2e8f0"/>', text(360, 242, 'CPU · RAM · SSD · network', 12, '#37474f')]
     return svg(720, 270, 'Physical server split by a hypervisor into several VPS', b)
 
 def d_hosting():
@@ -300,17 +301,17 @@ def d_linux():
         b.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{LIGHT[c]}" stroke="{c}" stroke-width="2"/>')
     b += [text(cx, cy - 118, 'Applications', 12, BLUE, weight='700'), text(cx, cy - 83, 'Shell', 12, TEAL, weight='700'), text(cx, cy - 46, 'Kernel', 12, PURPLE, weight='700'), icon('chip', cx - 14, cy - 14, GREY, 28)]
     b.append(text(cx, cy + 58, 'system calls', 10.5, PURPLE, italic=True))
-    b += [box(440, 22, 270, 256, GREY, fill='#263238'), text(456, 48, '$ whoami', 13, '#80cbc4', anchor='start', mono=True), text(456, 68, 'ada', 13, '#eceff1', anchor='start', mono=True),
+    b += [box(440, 22, 270, 256, GREY, fill='#0f172a'), text(456, 48, '$ whoami', 13, '#80cbc4', anchor='start', mono=True), text(456, 68, 'ada', 13, '#eceff1', anchor='start', mono=True),
           text(456, 96, '$ ls -l /etc/ssh', 13, '#80cbc4', anchor='start', mono=True), text(456, 116, '-rw-r--r-- root sshd_config', 12, '#eceff1', anchor='start', mono=True),
           text(456, 144, '$ sudo systemctl restart nginx', 12, '#80cbc4', anchor='start', mono=True), text(456, 172, '$ tail -f /var/log/syslog', 12, '#80cbc4', anchor='start', mono=True),
-          text(456, 192, 'nginx: started ✓', 12, '#a5d6a7', anchor='start', mono=True), text(456, 230, 'everything is a file  /', 12, '#ffcc80', anchor='start', mono=True),
+          text(456, 192, 'nginx: started', 12, '#a5d6a7', anchor='start', mono=True), text(456, 230, 'everything is a file  /', 12, '#ffcc80', anchor='start', mono=True),
           text(456, 250, '├─ etc  ├─ home  ├─ var', 12, '#ffcc80', anchor='start', mono=True)]
     return svg(720, 300, 'Linux layers: hardware, kernel, shell, applications, plus a shell session', b)
 
 def d_ssh():
     return sequence([('laptop', 'Laptop (private key)', BLUE), ('server', 'Server :22', GREEN)], [
-        (0, 1, 'TCP connect :22', 'dash'), (1, 0, 'host key fingerprint', ''), (0, 0, 'known_hosts ✓', 'note'), (0, 1, 'key exchange → session keys', ''),
-        (1, 0, 'challenge', 'secure'), (0, 1, 'signed with private key', 'secure'), (1, 1, 'check authorized_keys ✓', 'note'), (1, 0, 'shell $', 'secure')],
+        (0, 1, 'TCP connect :22', 'dash'), (1, 0, 'host key fingerprint', ''), (0, 0, 'known_hosts match', 'note'), (0, 1, 'key exchange → session keys', ''),
+        (1, 0, 'challenge', 'secure'), (0, 1, 'signed with private key', 'secure'), (1, 1, 'check authorized_keys', 'note'), (1, 0, 'shell $', 'secure')],
         'SSH: connect, verify host key, key exchange, public-key login, encrypted shell')
 
 def d_docker():
@@ -318,16 +319,16 @@ def d_docker():
     for i in range(3):
         x = 20 + i * 108
         b += [box(x, 34, 98, 46, ORANGE, rx=6, shadow=False), text(x + 49, 62, f'App {"ABC"[i]}', 12, weight='600'),
-              box(x, 84, 98, 40, ORANGE, rx=6, fill='#ffe0b2', shadow=False), text(x + 49, 109, 'Guest OS', 11.5, ORANGE)]
+              box(x, 84, 98, 40, ORANGE, rx=6, fill='#f1f5f9', shadow=False), text(x + 49, 109, 'Guest OS', 11.5, ORANGE)]
     b += [f'<rect x="20" y="132" width="314" height="30" rx="6" fill="{LIGHT[PURPLE]}" stroke="{PURPLE}" stroke-width="2"/>', text(177, 152, 'Hypervisor', 12, PURPLE, weight='700'),
-          f'<rect x="20" y="168" width="314" height="30" rx="6" fill="#cfd8dc"/>', text(177, 188, 'Hardware', 12, '#37474f')]
+          f'<rect x="20" y="168" width="314" height="30" rx="6" fill="#e2e8f0"/>', text(177, 188, 'Hardware', 12, '#37474f')]
     for i in range(3):
         x = 384 + i * 108
         b += [box(x, 60, 98, 64, BLUE, rx=6, shadow=False), icon('container', x + 33, 64, BLUE, 32), text(x + 49, 114, f'App {"ABC"[i]}', 12, weight='600')]
     b += [f'<rect x="384" y="132" width="314" height="30" rx="6" fill="{LIGHT[TEAL]}" stroke="{TEAL}" stroke-width="2"/>', text(541, 152, 'Docker Engine', 12, TEAL, weight='700'),
           f'<rect x="384" y="168" width="314" height="30" rx="6" fill="{LIGHT[GREEN]}" stroke="{GREEN}" stroke-width="2"/>', text(541, 188, 'Host OS – one shared Linux kernel', 12, GREEN, weight='700')]
     b += [text(177, 222, 'heavy · boots in minutes · strong isolation', 11.5, ORANGE, italic=True), text(541, 222, 'light · starts in ms · shares the kernel', 11.5, BLUE, italic=True)]
-    b.append('<line x1="359" y1="30" x2="359" y2="210" stroke="#cfd8dc" stroke-width="2" stroke-dasharray="4 4"/>')
+    b.append('<line x1="359" y1="30" x2="359" y2="210" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 4"/>')
     return svg(720, 234, 'Virtual machines each run a guest OS; containers share one host kernel', b)
 
 def d_encryption():
@@ -347,7 +348,7 @@ def d_encryption():
 
 def d_authentication():
     return sequence([('user', 'User', BLUE), ('laptop', 'Browser', TEAL), ('server', 'Server', GREEN), ('db', 'Users DB', PURPLE)], [
-        (0, 1, 'password + 2FA code', ''), (1, 2, 'POST /login', 'secure'), (2, 3, 'load bcrypt hash', ''), (2, 2, 'hash(attempt) == stored? ✓', 'note'),
+        (0, 1, 'password + 2FA code', ''), (1, 2, 'POST /login', 'secure'), (2, 3, 'load bcrypt hash', ''), (2, 2, 'hash(attempt) == stored?', 'note'),
         (2, 1, 'access token (JWT, 1 h)', 'secure'), (1, 2, 'GET /orders  Bearer eyJ…', 'secure'), (2, 2, 'role = viewer → may read', 'note'), (2, 1, '200 OK', 'dash')],
         'Login with password and 2FA, password hash check, token issued, token used for authorized requests')
 
@@ -377,7 +378,7 @@ def d_python():
 
 def d_json():
     lines = ['{', '  "name": "Ada",', '  "active": true,', '  "roles": ["admin", "editor"],', '  "address": {', '    "city": "London"', '  }', '}']
-    b = [box(10, 10, 300, 230, GREY, fill='#263238'), icon('braces', 270, 18, '#ffcc80', 26)]
+    b = [box(10, 10, 300, 230, GREY, fill='#0f172a'), icon('braces', 270, 18, '#ffcc80', 26)]
     for i, l in enumerate(lines):
         b.append(text(26, 40 + i * 24, l, 13, '#eceff1', anchor='start', mono=True))
     b += [arrow(316, 125, 368, 125, label='parse', ly=-8)]
@@ -401,11 +402,11 @@ def d_sql():
         for i, r in enumerate(rows):
             for j, v in enumerate(r): b.append(text(x + cw * j + cw / 2, y + 70 + i * 24, v, 12, mono=True))
         return ''.join(b)
-    b = [tbl(10, 10, 'users', ['id 🔑', 'name'], [['1', 'Ada'], ['2', 'Linus']], BLUE, 180),
+    b = [tbl(10, 10, 'users', ['id (PK)', 'name'], [['1', 'Ada'], ['2', 'Linus']], BLUE, 180),
          tbl(10, 140, 'orders', ['id', 'user_id', 'total'], [['1', '1', '30.0'], ['2', '1', '12.5'], ['3', '2', '99.0']], ORANGE, 220)]
     b.append(f'<path d="M108 216 C 40 216, 30 100, 60 70" fill="none" stroke="{PURPLE}" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>')
     b.append(text(20, 132, 'foreign key', 10.5, PURPLE, anchor='start', weight='700'))
-    b += [box(250, 20, 240, 120, GREY, fill='#263238'), text(262, 44, 'SELECT u.name,', 12, '#80cbc4', anchor='start', mono=True), text(262, 62, '  SUM(o.total)', 12, '#80cbc4', anchor='start', mono=True),
+    b += [box(250, 20, 240, 120, GREY, fill='#0f172a'), text(262, 44, 'SELECT u.name,', 12, '#80cbc4', anchor='start', mono=True), text(262, 62, '  SUM(o.total)', 12, '#80cbc4', anchor='start', mono=True),
           text(262, 80, 'FROM users u JOIN orders o', 12, '#80cbc4', anchor='start', mono=True), text(262, 98, '  ON o.user_id = u.id', 12, '#80cbc4', anchor='start', mono=True),
           text(262, 116, 'GROUP BY u.name;', 12, '#80cbc4', anchor='start', mono=True)]
     b += [arrow(234, 200, 252, 140), arrow(196, 70, 246, 80)]
@@ -443,7 +444,7 @@ def d_neural():
     for (x, n, c, t), ps in zip(layers, pos):
         b.append(text(x, 40, t, 12, c, weight='700'))
         for (px, py) in ps:
-            b.append(f'<circle cx="{px}" cy="{py:.0f}" r="15" fill="{LIGHT[c]}" stroke="{c}" stroke-width="2.5"/>')
+            b.append(f'<circle cx="{px}" cy="{py:.0f}" r="15" fill="{LIGHT[c]}" stroke="{c}" stroke-width="1.5"/>')
     # inputs
     for (px, py), lab in zip(pos[0], ['pixel 1', 'pixel 2', 'pixel 3']):
         b.append(text(px - 22, py + 4, lab, 10.5, GREY, anchor='end'))
@@ -464,7 +465,7 @@ def d_neural():
     b.append(text(636, 34, 'one neuron', 12, PURPLE, weight='700'))
     b.append(text(636, 56, 'z = Σ wᵢ·xᵢ + b', 12, mono=True))
     b.append(f'<path d="M578 116 L620 116 L660 74 L700 74" fill="none" stroke="{PURPLE}" stroke-width="1.5" opacity=".3"/>')
-    b.append(f'<path d="M578 116 L630 116 L694 70" fill="none" stroke="{PURPLE}" stroke-width="2.5"/>')
+    b.append(f'<path d="M578 116 L630 116 L694 70" fill="none" stroke="{PURPLE}" stroke-width="1.5"/>')
     b.append(text(636, 128, 'activation (ReLU)', 10.5, PURPLE))
     # legend
     b.append(f'<line x1="566" y1="160" x2="596" y2="160" stroke="{GREEN}" stroke-width="3"/>'); b.append(text(602, 164, 'positive weight', 10.5, anchor='start'))
