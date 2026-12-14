@@ -56,7 +56,7 @@ def text(x, y, s, size=13, c='#0f172a', anchor='middle', weight='normal', mono=F
     fam = ' font-family="ui-monospace, Menlo, monospace"' if mono else ''
     st = ' font-style="italic"' if italic else ''
     dark_bg = c.lower() in ('#80cbc4', '#a5d6a7', '#eceff1', '#ffcc80', '#fff', '#ffffff', 'white')
-    halo = '' if dark_bg else ' stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"'
+    halo = ''
     return f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}" fill="{c}" text-anchor="{anchor}" font-weight="{weight}"{fam}{st}{halo}>{E(s)}</text>'
 def box(x, y, w, h, c, rx=4, fill=None, dash=False, shadow=False):
     d = ' stroke-dasharray="6 4"' if dash else ''
