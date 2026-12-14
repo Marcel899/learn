@@ -22,14 +22,14 @@ curl -s "https://api.example.com/v1/weather?city=Berlin" \\
        Q("What does status 429 mean?",["Created","Too many requests (rate limit)","Not found","Server error"],1,"429 means you hit the rate limit.")]),
  de=dict(title="APIs",term="API",aliases=["API","APIs","Programmierschnittstelle","Schnittstelle"],
  short="Ein festgelegter Weg, wie ein Programm Funktionen oder Daten eines anderen nutzt.",
- simple="<p>Eine API ist wie die Speisekarte im Restaurant: Sie zeigt, was du bestellen kannst und wie. Wie die Küche arbeitet, musst du nicht wissen – du schickst eine Anfrage im vereinbarten Format und bekommst eine Antwort.</p>",
- internals="""<p>Die meisten Web-APIs laufen über HTTP. Der Anbieter veröffentlicht Endpunkte (URLs wie <code>/v1/weather</code>), welche HTTP-Methoden sie annehmen, welche Parameter und Header nötig sind und wie die Antwort aussieht – meist JSON.</p>
-<p>Zugriff wird mit einem API-Schlüssel oder einem OAuth-Token im <code>Authorization</code>-Header geregelt. Anbieter setzen Rate-Limits (z. B. 60 Anfragen pro Minute) und antworten bei Überschreitung mit Statuscodes wie <code>429 Too Many Requests</code>.</p>
-<p>Ein verbreiteter Stil ist REST; andere sind GraphQL und gRPC.</p>""",
- example="<p>Eine Reise-App zeigt Wetter, Karten und Flugpreise – baut aber nichts davon selbst. Sie ruft eine Wetter-API, eine Karten-API und eine Airline-API auf und kombiniert die Ergebnisse. KI-Apps machen dasselbe mit LLM-APIs.</p>",
- mis=["<strong>„API = Website.“</strong> Eine Website ist für Menschen; eine API ist für Programme und liefert Rohdaten.",
-      "<strong>„Ein API-Schlüssel darf in den Frontend-Code.“</strong> Dort kann ihn jeder lesen – Schlüssel gehören auf den Server.",
-      "<strong>„Alle APIs sind REST.“</strong> REST ist verbreitet, aber es gibt GraphQL, gRPC und mehr."],
+ simple="<p>Eine API funktioniert wie die Speisekarte in einem Restaurant. Sie zeigt dir, was du bestellen kannst und wie. Wie die Küche arbeitet, musst du nicht wissen. Du gibst deine Bestellung im richtigen Format auf und bekommst dein Essen.</p><p>Bei Software ist es genauso: Ein Programm schickt eine Anfrage an ein anderes Programm und bekommt eine Antwort zurück.</p>",
+ internals="""<p>Die meisten Web-APIs nutzen HTTP. Der Anbieter beschreibt in seiner Dokumentation die Endpunkte, also Adressen wie <code>/v1/weather</code>. Dort steht auch, welche HTTP-Methoden erlaubt sind, welche Angaben du mitschicken musst und wie die Antwort aussieht. Die Antwort kommt meist als JSON.</p>
+<p>Damit nicht jeder die API nutzen kann, brauchst du meist einen API-Schlüssel oder ein OAuth-Token. Den schickst du im <code>Authorization</code>-Header mit. Viele Anbieter begrenzen außerdem, wie oft du fragen darfst, zum Beispiel 60 Anfragen pro Minute. Fragst du öfter, bekommst du den Fehler <code>429 Too Many Requests</code>.</p>
+<p>Der verbreitetste Stil für Web-APIs ist REST. Daneben gibt es zum Beispiel GraphQL und gRPC.</p>""",
+ example="<p>Eine Reise-App zeigt dir Wetter, Karten und Flugpreise. Nichts davon hat das Team selbst gebaut. Die App fragt eine Wetter-API, eine Karten-API und eine Airline-API und setzt die Ergebnisse zusammen. KI-Apps machen es genauso: Sie schicken deine Frage an die API eines Sprachmodells.</p>",
+ mis=["<strong>„Eine API ist dasselbe wie eine Website.“</strong> Eine Website ist für Menschen gemacht. Eine API ist für Programme gemacht und liefert reine Daten.",
+      "<strong>„Den API-Schlüssel kann ich in den Frontend-Code schreiben.“</strong> Dort kann ihn jeder Besucher auslesen. Schlüssel gehören auf den Server.",
+      "<strong>„Alle APIs sind REST-APIs.“</strong> REST ist sehr verbreitet, aber es gibt auch GraphQL, gRPC und andere Stile."],
  quiz=[Q("Wo sollte ein API-Schlüssel normalerweise liegen?",["In öffentlichem JavaScript","Auf dem Server / in Umgebungsvariablen","In einem geteilten Link","In einem öffentlichen GitHub-Repo"],1,"Schlüssel müssen geheim bleiben – auf dem Server oder in Umgebungsvariablen."),
        Q("Was bedeutet Statuscode 429?",["Erstellt","Zu viele Anfragen (Rate-Limit)","Nicht gefunden","Serverfehler"],1,"429 heißt: Rate-Limit erreicht.")]))
 
@@ -64,18 +64,18 @@ What is DNS?"""),
        Q("Where do you usually put the model’s role and rules?",["In the system prompt","In the DNS record","In the firewall","In the token ID"],0,"The system prompt sets role, rules and format.")]),
  de=dict(title="Prompting",term="Prompt",aliases=["Prompt","Prompts","Prompting","Prompt Engineering","Systemprompt","System-Prompt","Few-Shot"],
  short="Die Eingabe für ein LLM so formulieren, dass das gewünschte Ergebnis entsteht.",
- simple="<p>Ein Prompt ist die Anweisung an ein LLM. Klare Prompts bringen bessere Antworten – wie eine klare Aufgabenbeschreibung für eine neue Kollegin: wer du bist, was du brauchst, in welchem Format, mit Beispiel.</p>",
- internals="""<p>Das Modell sieht nur eine lange Folge von Tokens: Systemprompt + Gespräch + deine Nachricht. Es setzt diesen Text so plausibel wie möglich fort. Gute Prompts machen die gewünschte Antwort zur wahrscheinlichsten Fortsetzung:</p>
-<ul><li><strong>Rolle & Ziel</strong> im Systemprompt („Du bist Tutor …“).</li>
-<li><strong>Kontext</strong>: relevante Fakten oder Dokumente einfügen (genau das automatisiert RAG).</li>
-<li><strong>Few-Shot-Beispiele</strong>: Eingabe → gewünschte Ausgabe.</li>
-<li><strong>Format</strong>: „Antworte als JSON mit den Schlüsseln …“.</li>
-<li><strong>Raum zum Denken</strong>: Schritt-für-Schritt-Begründung verbessert mehrstufige Aufgaben.</li></ul>
-<p>Alles zählt gegen das Kontextfenster.</p>""",
- example="<p>„Fass das zusammen“ liefert etwas Vages. „Fass dieses Support-Ticket in 3 Stichpunkten für einen Techniker zusammen; nenne Produkt, Fehlercode und was der Kunde schon versucht hat“ liefert etwas Brauchbares.</p>",
- mis=["<strong>„Es gibt Zauberwörter.“</strong> Klarheit und Kontext zählen viel mehr als Tricks.",
-      "<strong>„Länger ist immer besser.“</strong> Irrelevanter Text lenkt ab und kostet Tokens.",
-      "<strong>„Ein guter Prompt verhindert alle Fehler.“</strong> Er senkt Halluzinationen (Halluzination), beseitigt sie aber nicht – Wichtiges prüfen."],
+ simple="<p>Ein Prompt ist die Anweisung, die du einem Sprachmodell gibst. Je klarer der Prompt, desto besser die Antwort.</p><p>Stell dir vor, du erklärst einer neuen Kollegin eine Aufgabe. Du sagst ihr, worum es geht, was du brauchst und in welcher Form. Vielleicht zeigst du ihr noch ein Beispiel. Genau so schreibst du auch einen guten Prompt.</p>",
+ internals="""<p>Das Modell sieht nur einen langen Text aus Tokens: den Systemprompt, den bisherigen Chat und deine neue Nachricht. Diesen Text setzt es so fort, wie es am wahrscheinlichsten passt. Ein guter Prompt sorgt dafür, dass die gewünschte Antwort die wahrscheinlichste Fortsetzung ist. Diese Bausteine helfen dabei:</p>
+<ul><li><strong>Rolle und Ziel:</strong> Im Systemprompt steht, wer das Modell sein soll, zum Beispiel „Du bist ein geduldiger Tutor“.</li>
+<li><strong>Kontext:</strong> Du fügst die Fakten oder Dokumente ein, die das Modell braucht. RAG macht genau das automatisch.</li>
+<li><strong>Beispiele:</strong> Du zeigst ein paar Paare aus Eingabe und gewünschter Ausgabe. Das nennt man Few-Shot-Prompting.</li>
+<li><strong>Format:</strong> Du sagst genau, wie die Antwort aussehen soll, zum Beispiel „Antworte als JSON mit den Feldern …“.</li>
+<li><strong>Zeit zum Nachdenken:</strong> Bei Aufgaben mit mehreren Schritten hilft es, wenn das Modell erst Schritt für Schritt überlegt.</li></ul>
+<p>Alles im Prompt zählt gegen das Kontextfenster, also gegen die maximale Textmenge.</p>""",
+ example="<p>„Fass das zusammen“ liefert eine vage Antwort. Besser ist: „Fass dieses Support-Ticket für einen Techniker in 3 Stichpunkten zusammen. Nenne das Produkt, den Fehlercode und was der Kunde schon ausprobiert hat.“ Damit bekommst du etwas, mit dem der Techniker sofort arbeiten kann.</p>",
+ mis=["<strong>„Es gibt geheime Zauberwörter.“</strong> Klare Anweisungen und guter Kontext bringen viel mehr als jeder Trick.",
+      "<strong>„Je länger der Prompt, desto besser.“</strong> Unwichtiger Text lenkt das Modell ab und kostet zusätzlich Tokens.",
+      "<strong>„Ein guter Prompt verhindert alle Fehler.“</strong> Er macht Halluzinationen seltener, aber nicht unmöglich. Wichtige Angaben solltest du immer prüfen."],
  quiz=[Q("Was sind Few-Shot-Beispiele?",["Kurze API-Schlüssel","Beispiel-Eingaben mit gewünschter Ausgabe im Prompt","Schnelle GPUs","Kleine Modelle"],1,"Few-Shot-Beispiele zeigen dem Modell das gewünschte Muster."),
        Q("Wohin gehören meist Rolle und Regeln des Modells?",["In den Systemprompt","In den DNS-Eintrag","In die Firewall","In die Token-ID"],0,"Der Systemprompt legt Rolle, Regeln und Format fest.")]))
 
@@ -113,15 +113,15 @@ art("function-calling","ai-development",("flow",["User question","LLM","tool cal
        Q("How are a tool’s arguments usually described to the model?",["With a JSON Schema","With an SQL table","With a TLS certificate","With a Dockerfile"],0,"Tools are described with name, description and a JSON Schema.")]),
  de=dict(title="Function Calling (Tool Use)",term="Function Calling",aliases=["Function Calling","Funktionsaufruf","Funktionsaufrufe","Tool Use","Tool-Aufruf","Tool-Aufrufe","Toolaufruf"],
  short="Ein LLM darf anfordern, dass dein Code eine bestimmte Funktion mit Argumenten ausführt.",
- simple="<p>Ein LLM kann nur Text schreiben. Mit Function Calling kann es sagen: „Bitte führe <code>get_weather</code> mit Stadt = Berlin aus.“ Dein Programm führt die Funktion aus, gibt das Ergebnis zurück, und das Modell nutzt es in der Antwort. Das Modell bekommt Hände – aber du bestimmst, was sie dürfen.</p>",
- internals="""<ol><li>Du schickst dem Modell eine Liste von Tools: Name, Beschreibung und ein JSON Schema für die Argumente.</li>
-<li>Das Modell entscheidet, ob ein Tool hilft. Wenn ja, gibt es statt Text einen strukturierten Tool-Aufruf in JSON aus.</li>
-<li>Dein Code prüft die Argumente, führt die echte Funktion aus (API-Aufruf, Datenbankabfrage …) und gibt das Ergebnis zurück.</li>
-<li>Das Modell liest das Ergebnis und schreibt die Antwort – oder ruft ein weiteres Tool. Diese Schleife macht einen KI-Agenten aus.</li></ol>
-<p>Das Modell führt nie selbst Code aus; deine Anwendung tut es – so kontrollierst du die Berechtigungen.</p>""",
- example="<p>„Reservier mir morgen um 19 Uhr einen Tisch für zwei“ → das Modell ruft <code>check_availability</code>, dann <code>create_reservation</code> auf und bestätigt in normaler Sprache. Das Buchungssystem selbst ist eine ganz normale REST-API.</p>",
- mis=["<strong>„Das Modell führt die Funktion aus.“</strong> Es <em>fordert</em> sie nur an; dein Code führt sie aus.",
-      "<strong>„Tool-Argumente sind immer gültig.“</strong> Immer prüfen – das Modell kann falsche oder bösartige Argumente erzeugen (Prompt-Injection).",
-      "<strong>„Dafür braucht man eine Spezial-API.“</strong> Es ist strukturiertes JSON auf normalen LLM-APIs; MCP standardisiert, wie Tools angeboten werden."],
+ simple="<p>Ein Sprachmodell kann von sich aus nur Text schreiben. Es kann nicht im Internet nachsehen oder in deinem Kalender einen Termin eintragen.</p><p>Mit Function Calling darf es aber um Hilfe bitten. Es sagt zum Beispiel: „Bitte führe <code>get_weather</code> für Berlin aus.“ Dein Programm führt die Funktion aus und gibt das Ergebnis zurück. Das Modell baut es dann in seine Antwort ein. Du entscheidest dabei, welche Funktionen das Modell überhaupt anfragen darf.</p>",
+ internals="""<ol><li>Du gibst dem Modell eine Liste von Tools mit. Für jedes Tool gibt es einen Namen, eine Beschreibung und ein JSON Schema. Das Schema legt fest, welche Angaben das Tool braucht.</li>
+<li>Das Modell überlegt, ob eines der Tools hilft. Wenn ja, antwortet es nicht mit Text, sondern mit einem Tool-Aufruf im JSON-Format.</li>
+<li>Dein Code prüft die Angaben und führt die echte Funktion aus, zum Beispiel einen API-Aufruf oder eine Datenbankabfrage. Das Ergebnis schickt er an das Modell zurück.</li>
+<li>Das Modell liest das Ergebnis und schreibt die Antwort. Oder es ruft noch ein weiteres Tool auf. Wenn ein Modell so selbstständig mehrere Schritte erledigt, spricht man von einem KI-Agenten.</li></ol>
+<p>Wichtig: Das Modell führt nie selbst Code aus. Das macht immer deine Anwendung. So behältst du die Kontrolle darüber, was erlaubt ist.</p>""",
+ example="<p>Du schreibst: „Reservier mir morgen um 19 Uhr einen Tisch für zwei.“ Das Modell ruft zuerst <code>check_availability</code> auf, um zu prüfen, ob ein Tisch frei ist. Danach ruft es <code>create_reservation</code> auf und bestätigt dir die Buchung in normaler Sprache. Das Buchungssystem dahinter ist eine ganz gewöhnliche REST-API.</p>",
+ mis=["<strong>„Das Modell führt die Funktion selbst aus.“</strong> Es bittet nur darum. Ausgeführt wird sie von deinem Code.",
+      "<strong>„Die Angaben vom Modell sind immer korrekt.“</strong> Prüf sie immer. Das Modell kann falsche Werte erzeugen. Über Prompt-Injection können Angreifer es sogar zu schädlichen Aufrufen bringen.",
+      "<strong>„Dafür braucht man eine spezielle API.“</strong> Es ist nur strukturiertes JSON über die normale API des Sprachmodells. MCP legt zusätzlich einen Standard fest, wie Tools angeboten werden."],
  quiz=[Q("Wer führt beim Function Calling die Funktion tatsächlich aus?",["Das LLM","Dein Anwendungscode","Der DNS-Server","Der Browser-Cache"],1,"Das Modell gibt nur eine strukturierte Anfrage aus; dein Code führt sie aus."),
        Q("Wie werden die Argumente eines Tools meist beschrieben?",["Mit einem JSON Schema","Mit einer SQL-Tabelle","Mit einem TLS-Zertifikat","Mit einem Dockerfile"],0,"Tools werden mit Name, Beschreibung und JSON Schema beschrieben.")]))

@@ -11,7 +11,7 @@
    "großes Sprachmodell"
   ],
   "definition": "Ein KI-Modell, das Text erzeugt, indem es den nächsten Token vorhersagt.",
-  "details": "<p>Ein LLM ist eine extrem gut trainierte Autovervollständigung. Es hat riesige Textmengen gelesen und gelernt, welches Wortstück meist als Nächstes kommt. Stellst du eine Frage, schreibt es die Antwort Stück für Stück – jedes Stück, weil es am besten zu allem davor passt.</p>",
+  "details": "<p>Stell dir die Autovervollständigung auf deinem Handy vor, nur tausendmal besser. Genau das ist ein LLM (Large Language Model, also ein großes Sprachmodell). Es hat beim Training riesige Mengen Text gelesen. Dabei hat es gelernt, welches Wortstück meistens als Nächstes kommt.</p><p>Wenn du eine Frage stellst, schreibt es die Antwort Stück für Stück. Jedes neue Stück wählt es so, dass es gut zu allem passt, was davor steht.</p>",
   "topicId": "llms"
  },
  {
@@ -26,7 +26,7 @@
    "neuronalen Netzen"
   ],
   "definition": "Ein Netz einfacher Recheneinheiten, deren Verbindungsstärken aus Daten gelernt werden.",
-  "details": "<p>Ein neuronales Netz ist ein großes Netz winziger Rechner (Neuronen). Jedes schaut auf seine Eingaben, entscheidet, wie wichtig jede ist, und gibt eine Zahl weiter. Training stellt diese „wie wichtig“-Werte ein, bis das ganze Netz die richtigen Antworten liefert.</p>",
+  "details": "<p>Ein neuronales Netz besteht aus sehr vielen winzigen Rechnern, den Neuronen. Jedes Neuron bekommt ein paar Zahlen, gewichtet sie und gibt eine neue Zahl weiter. Die Gewichte legen fest, wie wichtig jede Eingabe ist.</p><p>Beim Training werden diese Gewichte immer wieder ein kleines Stück angepasst. Irgendwann liefert das ganze Netz die richtigen Antworten.</p>",
   "topicId": "neural-networks"
  },
  {
@@ -39,7 +39,7 @@
    "Tokenisierung"
   ],
   "definition": "Ein kleines Textstück – oft ein Wortteil –, mit dem ein Sprachmodell arbeitet.",
-  "details": "<p>LLMs lesen keine Buchstaben oder ganzen Wörter, sondern Tokens – kleine Textstücke wie <code>un</code>, <code>glaub</code>, <code>lich</code>. Jedes Token hat eine Nummer. Das Modell sieht und erzeugt nur diese Nummern.</p>",
+  "details": "<p>Ein Sprachmodell liest keine einzelnen Buchstaben und auch keine ganzen Wörter. Es liest Tokens, also kleine Textstücke wie <code>un</code>, <code>glaub</code> und <code>lich</code>. Jedes Token hat eine feste Nummer. Das Modell sieht nur diese Nummern und gibt auch nur Nummern aus. Erst am Ende werden sie wieder in Text übersetzt.</p>",
   "topicId": "tokens"
  },
  {
@@ -51,7 +51,7 @@
    "Parameters"
   ],
   "definition": "Die gelernten Zahlen (Gewichte und Biases) in einem Modell.",
-  "details": "<p>Parameter sind die verstellbaren Regler des Modells. Vor dem Training sind sie zufällig; das Training dreht jeden Regler milliardenfach ein kleines Stück, bis das Modell gute Antworten gibt. „Ein 70B-Modell“ heißt: 70 Milliarden solcher Regler.</p>",
+  "details": "<p>Parameter sind die Stellschrauben eines Modells. Am Anfang stehen sie zufällig. Beim Training wird jede Schraube immer wieder ein winziges Stück gedreht, bis das Modell gute Antworten gibt.</p><p>Wenn von einem „70B-Modell“ die Rede ist, heißt das: Es hat 70 Milliarden solcher Stellschrauben.</p>",
   "topicId": "parameters"
  },
  {
@@ -64,7 +64,7 @@
    "Schnittstelle"
   ],
   "definition": "Ein festgelegter Weg, wie ein Programm Funktionen oder Daten eines anderen nutzt.",
-  "details": "<p>Eine API ist wie die Speisekarte im Restaurant: Sie zeigt, was du bestellen kannst und wie. Wie die Küche arbeitet, musst du nicht wissen – du schickst eine Anfrage im vereinbarten Format und bekommst eine Antwort.</p>",
+  "details": "<p>Eine API funktioniert wie die Speisekarte in einem Restaurant. Sie zeigt dir, was du bestellen kannst und wie. Wie die Küche arbeitet, musst du nicht wissen. Du gibst deine Bestellung im richtigen Format auf und bekommst dein Essen.</p><p>Bei Software ist es genauso: Ein Programm schickt eine Anfrage an ein anderes Programm und bekommt eine Antwort zurück.</p>",
   "topicId": "apis"
  },
  {
@@ -80,7 +80,7 @@
    "Few-Shot"
   ],
   "definition": "Die Eingabe für ein LLM so formulieren, dass das gewünschte Ergebnis entsteht.",
-  "details": "<p>Ein Prompt ist die Anweisung an ein LLM. Klare Prompts bringen bessere Antworten – wie eine klare Aufgabenbeschreibung für eine neue Kollegin: wer du bist, was du brauchst, in welchem Format, mit Beispiel.</p>",
+  "details": "<p>Ein Prompt ist die Anweisung, die du einem Sprachmodell gibst. Je klarer der Prompt, desto besser die Antwort.</p><p>Stell dir vor, du erklärst einer neuen Kollegin eine Aufgabe. Du sagst ihr, worum es geht, was du brauchst und in welcher Form. Vielleicht zeigst du ihr noch ein Beispiel. Genau so schreibst du auch einen guten Prompt.</p>",
   "topicId": "prompting"
  },
  {
@@ -96,7 +96,7 @@
    "Toolaufruf"
   ],
   "definition": "Ein LLM darf anfordern, dass dein Code eine bestimmte Funktion mit Argumenten ausführt.",
-  "details": "<p>Ein LLM kann nur Text schreiben. Mit Function Calling kann es sagen: „Bitte führe <code>get_weather</code> mit Stadt = Berlin aus.“ Dein Programm führt die Funktion aus, gibt das Ergebnis zurück, und das Modell nutzt es in der Antwort. Das Modell bekommt Hände – aber du bestimmst, was sie dürfen.</p>",
+  "details": "<p>Ein Sprachmodell kann von sich aus nur Text schreiben. Es kann nicht im Internet nachsehen oder in deinem Kalender einen Termin eintragen.</p><p>Mit Function Calling darf es aber um Hilfe bitten. Es sagt zum Beispiel: „Bitte führe <code>get_weather</code> für Berlin aus.“ Dein Programm führt die Funktion aus und gibt das Ergebnis zurück. Das Modell baut es dann in seine Antwort ein. Du entscheidest dabei, welche Funktionen das Modell überhaupt anfragen darf.</p>",
   "topicId": "function-calling"
  },
  {
@@ -109,7 +109,7 @@
    "MCP-Client"
   ],
   "definition": "Ein offener Standard, um KI-Apps mit Tools und Datenquellen zu verbinden.",
-  "details": "<p>MCP ist wie USB-C für KI: Statt dass jede KI-App für jeden Dienst einen eigenen Anschluss baut, bietet ein Dienst einen MCP-Server an, und jede MCP-fähige App kann sich einstecken.</p>",
+  "details": "<p>MCP (Model Context Protocol) ist so etwas wie USB-C für KI-Apps. Früher musste jede KI-App für jeden Dienst eine eigene Verbindung bauen. Mit MCP bietet ein Dienst einmal einen MCP-Server an. Danach kann sich jede App verbinden, die MCP versteht.</p>",
   "topicId": "mcp"
  },
  {
@@ -120,7 +120,7 @@
    "Retrieval-Augmented Generation"
   ],
   "definition": "Erst passende Dokumente suchen, dann das LLM damit antworten lassen.",
-  "details": "<p>RAG ist eine Prüfung mit offenem Buch für ein LLM. Vor der Antwort sucht das System in deinen Dokumenten die passendsten Abschnitte und legt sie in den Prompt. Das Modell antwortet dann aus diesen Abschnitten statt aus dem Gedächtnis.</p>",
+  "details": "<p>RAG (Retrieval-Augmented Generation) ist wie eine Prüfung, bei der das Buch erlaubt ist. Bevor das Sprachmodell antwortet, sucht das System in deinen Dokumenten die passenden Abschnitte heraus. Diese Abschnitte kommen mit in den Prompt. Das Modell antwortet dann auf Grundlage dieser Texte und nicht nur aus dem Gedächtnis.</p>",
   "topicId": "rag"
  },
  {
@@ -135,7 +135,7 @@
    "Einbettungen"
   ],
   "definition": "Eine Zahlenliste, die die Bedeutung von Text (oder Bildern) darstellt, sodass Ähnliches nah beieinander liegt.",
-  "details": "<p>Ein Embedding verwandelt Bedeutung in Koordinaten. Texte über Ähnliches bekommen ähnliche Koordinaten – „günstige Flüge“ landet direkt neben „billige Flugtickets“, obwohl kein Wort gleich ist. So kann der Computer Bedeutung als Abstand messen.</p>",
+  "details": "<p>Ein Embedding verwandelt die Bedeutung eines Textes in eine Liste von Zahlen. Man kann sich das wie Koordinaten auf einer Landkarte vorstellen. Texte mit ähnlicher Bedeutung liegen nah beieinander.</p><p>„Günstige Flüge“ landet zum Beispiel direkt neben „billige Flugtickets“, obwohl kein einziges Wort gleich ist. So kann ein Computer Bedeutung als Abstand messen.</p>",
   "topicId": "embeddings"
  },
  {
@@ -147,7 +147,7 @@
    "Vector Store"
   ],
   "definition": "Eine Datenbank, die Embeddings speichert und die ähnlichsten schnell findet.",
-  "details": "<p>Eine normale Datenbank beantwortet „gib mir die Zeile mit ID 7“. Eine Vektordatenbank beantwortet „gib mir die 5 Einträge, deren Bedeutung dem hier am nächsten ist“. Sie speichert Embeddings und findet sehr schnell die nächsten Nachbarn – unter Millionen.</p>",
+  "details": "<p>Eine normale Datenbank beantwortet Fragen wie „Gib mir den Eintrag mit der Nummer 7“. Eine Vektordatenbank beantwortet eine andere Frage: „Gib mir die 5 Einträge, die inhaltlich am besten hierzu passen.“</p><p>Dafür speichert sie Embeddings. Selbst unter Millionen Einträgen findet sie die ähnlichsten in Sekundenbruchteilen.</p>",
   "topicId": "vector-databases"
  },
  {
@@ -161,7 +161,7 @@
    "DNS-Server"
   ],
   "definition": "Das Telefonbuch des Internets: übersetzt Domainnamen in IP-Adressen.",
-  "details": "<p>Du merkst dir Namen wie <code>example.com</code>; Computer brauchen Zahlen wie <code>93.184.216.34</code>. DNS sucht zur Name die Nummer – wie die Kontaktliste im Handy, nur fürs ganze Internet.</p>",
+  "details": "<p>Du merkst dir Namen wie <code>example.com</code>. Computer brauchen aber Nummern wie <code>93.184.216.34</code>, die IP-Adresse. DNS sucht zu einem Namen die passende Nummer heraus. Das funktioniert wie die Kontaktliste in deinem Handy: Du tippst auf einen Namen, und das Handy wählt die Nummer.</p>",
   "topicId": "dns"
  },
  {
@@ -175,7 +175,7 @@
    "HTTP-Antwort"
   ],
   "definition": "Das Anfrage/Antwort-Protokoll, mit dem Browser und Server Webinhalte austauschen.",
-  "details": "<p>HTTP ist die Sprache des Webs. Dein Browser schickt eine kurze, strukturierte Anfrage („GET mir /index.html“), der Server antwortet mit einem Statuscode („200 OK“) und dem Inhalt. Jede Seite, jedes Bild und jeder API-Aufruf reist so.</p>",
+  "details": "<p>HTTP ist die Sprache, in der Browser und Server miteinander reden. Dein Browser schickt eine kurze Anfrage, zum Beispiel „Gib mir die Seite /index.html“. Der Server antwortet mit einem Statuscode wie „200 OK“ und schickt den Inhalt mit. So wird jede Webseite, jedes Bild und jeder API-Aufruf übertragen.</p>",
   "topicId": "http"
  },
  {
@@ -185,7 +185,7 @@
    "HTTPS"
   ],
   "definition": "HTTP, geschützt durch TLS-Verschlüsselung.",
-  "details": "<p>HTTPS ist HTTP in einem verschlossenen, fälschungssicheren Umschlag. Niemand unterwegs – das Café-WLAN, dein Provider – kann mitlesen oder etwas ändern, und ein Zertifikat beweist, dass du mit der echten Website sprichst. Das ist das Schloss im Browser.</p>",
+  "details": "<p>HTTPS ist HTTP in einem verschlossenen Umschlag. Niemand unterwegs kann mitlesen oder etwas verändern, weder das Café-WLAN noch dein Internetanbieter. Außerdem beweist ein Zertifikat, dass du wirklich mit der echten Website verbunden bist. Das erkennst du am Schloss-Symbol im Browser.</p>",
   "topicId": "https"
  },
  {
@@ -198,7 +198,7 @@
    "TCP-Verbindungen"
   ],
   "definition": "Ein zuverlässiges Transportprotokoll: alle Daten kommen an, in Reihenfolge, ohne Duplikate.",
-  "details": "<p>TCP ist ein Einschreiben-Dienst für Daten. Es prüft zuerst, ob die Gegenseite bereit ist, nummeriert jedes Stück, wartet auf Bestätigung und sendet Verlorenes erneut. Langsamer als UDP – aber nichts geht verloren.</p>",
+  "details": "<p>TCP funktioniert wie ein Einschreiben bei der Post. Bevor es losgeht, wird geprüft, ob der Empfänger bereit ist. Jedes Datenstück bekommt eine Nummer, und der Empfänger bestätigt, was angekommen ist. Fehlt etwas, wird es noch einmal geschickt.</p><p>Das ist etwas langsamer als UDP. Dafür geht nichts verloren, und alles kommt in der richtigen Reihenfolge an.</p>",
   "topicId": "tcp"
  },
  {
@@ -211,7 +211,7 @@
    "Datagramme"
   ],
   "definition": "Ein leichtgewichtiges Transportprotokoll, das Pakete ohne Garantien sendet.",
-  "details": "<p>UDP ist wie Postkarten in den Briefkasten werfen: schnell und einfach, kein Warten – aber eine Karte kann zu spät, in falscher Reihenfolge oder gar nicht ankommen. Perfekt, wenn Tempo wichtiger ist als Perfektion.</p>",
+  "details": "<p>UDP ist wie das Einwerfen von Postkarten. Es geht schnell und einfach, und du wartest auf keine Bestätigung. Dafür kann eine Karte zu spät, in falscher Reihenfolge oder gar nicht ankommen.</p><p>Das klingt schlecht, ist aber perfekt, wenn Tempo wichtiger ist als Vollständigkeit.</p>",
   "topicId": "udp"
  },
  {
@@ -224,7 +224,7 @@
    "virtuellen Server"
   ],
   "definition": "Eine gemietete virtuelle Maschine auf einem geteilten physischen Server, mit voller Kontrolle über das Betriebssystem.",
-  "details": "<p>Ein VPS ist wie eine Mietwohnung in einem großen Haus: Das Haus (der physische Server) wird geteilt, aber deine Wohnung ist privat, hat einen eigenen Schlüssel, und du richtest sie ein, wie du willst. Du bekommst Root-Zugriff auf dein eigenes Linux-System für ein paar Euro im Monat.</p>",
+  "details": "<p>Ein VPS (Virtual Private Server) ist wie eine Mietwohnung in einem großen Haus. Das Haus, also der echte Server, teilst du dir mit anderen. Deine Wohnung gehört aber nur dir. Du hast einen eigenen Schlüssel und richtest sie ein, wie du willst.</p><p>Für ein paar Euro im Monat bekommst du so dein eigenes Linux-System mit vollen Admin-Rechten.</p>",
   "topicId": "vps"
  },
  {
@@ -244,7 +244,7 @@
    "Content Delivery Network"
   ],
   "definition": "Deine Website oder App auf einem Server betreiben, der aus dem Internet erreichbar ist.",
-  "details": "<p>Um eine Website online zu bringen, brauchst du drei Dinge: eine <strong>Domain</strong> (den Namen, gemietet bei einem Registrar), <strong>DNS</strong> (den Wegweiser vom Namen zum Server) und <strong>Hosting</strong> (einen Rechner, der deine Dateien speichert und rund um die Uhr Anfragen beantwortet). Ein CDN kann Kopien nah an deine Besucher bringen.</p>",
+  "details": "<p>Damit deine Website im Internet erreichbar ist, brauchst du drei Dinge:</p><ul><li>eine <strong>Domain</strong>: den Namen, den du bei einem Registrar mietest,</li><li><strong>DNS</strong>: den Wegweiser, der vom Namen zum Server führt,</li><li><strong>Hosting</strong>: einen Rechner, der deine Dateien speichert und rund um die Uhr Anfragen beantwortet.</li></ul><p>Optional kommt ein CDN dazu. Es legt Kopien deiner Seite auf Server in der Nähe deiner Besucher.</p>",
   "topicId": "hosting"
  },
  {
@@ -258,7 +258,7 @@
    "Distributionen"
   ],
   "definition": "Das Open-Source-Betriebssystem, auf dem die meisten Server, Container und die Cloud laufen.",
-  "details": "<p>Linux ist das Betriebssystem hinter fast jedem Server im Internet. Statt Symbole anzuklicken, tippen Administratoren Befehle in eine Shell. Klingt altmodisch, ist aber schnell, automatisierbar und funktioniert per SSH von überall gleich.</p>",
+  "details": "<p>Linux ist das Betriebssystem, auf dem fast alle Server im Internet laufen. Statt mit der Maus auf Symbole zu klicken, tippen Admins Befehle in eine Shell, also in ein Textfenster.</p><p>Das wirkt altmodisch, hat aber große Vorteile. Es geht schnell, man kann alles automatisieren, und per SSH funktioniert es von überall aus genau gleich.</p>",
   "topicId": "linux"
  },
  {
@@ -270,7 +270,7 @@
    "SSH-Schlüssel"
   ],
   "definition": "Ein verschlüsseltes Protokoll, um sich auf entfernten Rechnern anzumelden und sie zu steuern.",
-  "details": "<p>SSH gibt dir ein Terminal auf einem weit entfernten Rechner, als säßest du davor – durch einen verschlüsselten Tunnel, den niemand lesen kann. Statt mit Passwort weist du dich meist mit einem Schlüsselpaar aus.</p>",
+  "details": "<p>Mit SSH bekommst du ein Terminal auf einem weit entfernten Rechner. Es fühlt sich an, als würdest du direkt davor sitzen. Die Verbindung läuft durch einen verschlüsselten Tunnel, den niemand mitlesen kann.</p><p>Statt mit einem Passwort meldest du dich meistens mit einem Schlüsselpaar an.</p>",
   "topicId": "ssh"
  },
  {
@@ -282,7 +282,7 @@
    "docker compose"
   ],
   "definition": "Ein Werkzeug, das eine App mit allem Nötigen in einen portablen Container packt.",
-  "details": "<p>Ein Container ist ein Schiffscontainer für Software: deine App plus genau die Bibliotheken und Einstellungen, die sie braucht, in einer versiegelten Kiste. Die Kiste läuft auf dem Laptop, einem VPS oder in der Cloud gleich – kein „bei mir funktioniert’s aber“ mehr.</p>",
+  "details": "<p>Ein Container ist wie ein Schiffscontainer für Software. Darin steckt deine App zusammen mit genau den Bibliotheken und Einstellungen, die sie braucht. Dieser Container läuft auf deinem Laptop, auf einem VPS und in der Cloud genau gleich.</p><p>Der Satz „Aber bei mir hat es funktioniert!“ fällt damit weg.</p>",
   "topicId": "docker"
  },
  {
@@ -302,7 +302,7 @@
    "AES"
   ],
   "definition": "Lesbare Daten in unlesbare verwandeln, die nur jemand mit dem richtigen Schlüssel zurückverwandeln kann.",
-  "details": "<p>Verschlüsselung ist ein Tresor für Daten. Jeder kann den Tresor sehen, aber nur wer den Schlüssel hat, kann ihn öffnen. Deine Nachrichten, Passwörter auf dem Weg zur Website und Dateien auf dem Handy sind so geschützt.</p>",
+  "details": "<p>Verschlüsselung ist wie ein Tresor für Daten. Jeder kann den Tresor sehen, aber nur wer den Schlüssel hat, kann ihn öffnen.</p><p>So sind zum Beispiel deine Chatnachrichten geschützt, dein Passwort auf dem Weg zur Website und die Dateien auf deinem Handy.</p>",
   "topicId": "encryption"
  },
  {
@@ -321,7 +321,7 @@
    "Zwei-Faktor-Authentifizierung"
   ],
   "definition": "Authentifizierung prüft, wer du bist; Autorisierung entscheidet, was du darfst.",
-  "details": "<p>Im Hotel ist das Vorzeigen des Ausweises an der Rezeption <strong>Authentifizierung</strong> („du bist Ada“). Die Schlüsselkarte, die nur Zimmer 214 öffnet, ist <strong>Autorisierung</strong> („Ada darf in 214“). Websites und APIs machen dasselbe mit Passwörtern, Tokens und Berechtigungen.</p>",
+  "details": "<p>Stell dir ein Hotel vor. An der Rezeption zeigst du deinen Ausweis. Das ist <strong>Authentifizierung</strong>: Du beweist, wer du bist. Danach bekommst du eine Schlüsselkarte, die nur Zimmer 214 öffnet. Das ist <strong>Autorisierung</strong>: Es wird festgelegt, was du darfst.</p><p>Websites und APIs machen dasselbe, nur mit Passwörtern, Tokens und Berechtigungen.</p>",
   "topicId": "authentication"
  },
  {
@@ -334,7 +334,7 @@
    "Portweiterleitung"
   ],
   "definition": "Ein Filter, der Netzwerkverkehr nach Regeln erlaubt oder blockiert.",
-  "details": "<p>Eine Firewall ist ein Türsteher vor einem Netzwerk oder Server. Sie prüft jede ein- (und aus-)gehende Verbindung gegen eine Liste: „HTTPS auf Port 443? Rein. Datenbank-Port aus dem Internet? Nicht auf der Liste – blockiert.“</p>",
+  "details": "<p>Eine Firewall ist wie ein Türsteher vor deinem Server. Sie prüft jede Verbindung anhand einer Liste.</p><p>Eine HTTPS-Verbindung auf Port 443? Darf rein. Jemand aus dem Internet will direkt auf die Datenbank? Steht nicht auf der Liste, wird abgewiesen.</p>",
   "topicId": "firewalls"
  },
  {
@@ -345,7 +345,7 @@
    "pip"
   ],
   "definition": "Eine gut lesbare Allzweck-Programmiersprache – die Hauptsprache für KI und Automatisierung.",
-  "details": "<p>Python liest sich fast wie Englisch, daher lernen Anfänger es schnell – trotzdem treibt es KI-Forschung, Webserver, Datenanalyse und unzählige Automatisierungsskripte an. Die meisten KI-Bibliotheken und LLM-SDKs gibt es zuerst für Python.</p>",
+  "details": "<p>Python liest sich fast wie normales Englisch. Deshalb lernen Anfänger es schnell. Trotzdem ist es keine Spielzeugsprache: Mit Python werden KI-Modelle trainiert, Webserver betrieben, Daten ausgewertet und unzählige Aufgaben automatisiert.</p><p>Fast alle KI-Bibliotheken erscheinen zuerst für Python.</p>",
   "topicId": "python"
  },
  {
@@ -357,7 +357,7 @@
    "JavaScript Object Notation"
   ],
   "definition": "Ein einfaches Textformat für strukturierte Daten – die gemeinsame Sprache von Web-APIs.",
-  "details": "<p>JSON schreibt Daten als verschachtelte Listen und benannte Werte in reinem Text. Für Menschen leicht lesbar und von jeder Programmiersprache verarbeitbar – daher nutzen es fast alle APIs, Konfigurationsdateien und LLM-Tool-Aufrufe.</p>",
+  "details": "<p>JSON ist ein Textformat, mit dem man Daten ordentlich aufschreibt. Es besteht aus Listen und benannten Werten, die man ineinander verschachteln kann.</p><p>Menschen können JSON gut lesen, und jede Programmiersprache kann es verarbeiten. Deshalb nutzen es fast alle APIs, viele Konfigurationsdateien und auch Sprachmodelle beim Aufrufen von Tools.</p>",
   "topicId": "json"
  },
  {
@@ -374,7 +374,7 @@
    "MySQL"
   ],
   "definition": "Die Standardsprache, um Daten in relationalen Datenbanken zu speichern und abzufragen.",
-  "details": "<p>Eine relationale Datenbank ist eine Sammlung sehr mächtiger Tabellen, die aufeinander verweisen können. Mit SQL stellst du Fragen: „Zeig alle Bestellungen von Kunden aus Berlin, sortiert nach Preis“ – in einem lesbaren Satz.</p>",
+  "details": "<p>Eine relationale Datenbank besteht aus Tabellen, ähnlich wie in Excel. Der Unterschied: Die Tabellen können aufeinander verweisen, und sie kommen mit Millionen Zeilen zurecht.</p><p>Mit SQL stellst du der Datenbank Fragen, zum Beispiel: „Zeig mir alle Bestellungen von Kunden aus Berlin, sortiert nach Preis.“ Das schreibst du in einem Befehl, der sich fast wie ein englischer Satz liest.</p>",
   "topicId": "sql"
  },
  {
@@ -389,7 +389,7 @@
    "Endpunkte"
   ],
   "definition": "Ein Designstil für Web-APIs, aufgebaut aus Ressourcen, URLs und HTTP-Methoden.",
-  "details": "<p>REST ordnet eine API wie einen Aktenschrank: Jedes Ding (Nutzer, Bestellung, Beitrag) hat eine eigene Adresse, und du nutzt wenige Verben – lesen, anlegen, ändern, löschen – auf diesen Adressen. Kennst du das Muster, wirken die meisten APIs vertraut.</p>",
+  "details": "<p>REST ist eine Art, eine API zu ordnen, ähnlich wie einen Aktenschrank. Jedes Ding, also ein Nutzer, eine Bestellung oder ein Beitrag, hat seine eigene Adresse. Mit diesen Adressen machst du immer nur wenige Dinge: lesen, anlegen, ändern oder löschen.</p><p>Wenn du dieses Muster einmal verstanden hast, kommen dir die meisten APIs sofort bekannt vor.</p>",
   "topicId": "rest-apis"
  },
  {

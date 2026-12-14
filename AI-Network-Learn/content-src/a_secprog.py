@@ -29,15 +29,15 @@ print(hashlib.sha256(b"meet at 7pm").hexdigest())"""),
        Q("Which key may you share publicly?",["The private key","The public key","The AES key","All keys"],1,"Only the public key is meant to be shared.")]),
  de=dict(title="Verschlüsselung",term="Verschlüsselung",aliases=["Verschlüsselung","verschlüsselt","verschlüsselte","verschlüsselten","verschlüsseln","entschlüsseln","Entschlüsselung","Chiffretext","symmetrische Verschlüsselung","asymmetrische Verschlüsselung","AES"],
  short="Lesbare Daten in unlesbare verwandeln, die nur jemand mit dem richtigen Schlüssel zurückverwandeln kann.",
- simple="<p>Verschlüsselung ist ein Tresor für Daten. Jeder kann den Tresor sehen, aber nur wer den Schlüssel hat, kann ihn öffnen. Deine Nachrichten, Passwörter auf dem Weg zur Website und Dateien auf dem Handy sind so geschützt.</p>",
- internals="""<p><strong>Symmetrische Verschlüsselung</strong> (z. B. AES): Derselbe Schlüssel schließt auf und zu. Sehr schnell – für den Großteil der Daten. Problem: Wie tauschen zwei Parteien den Schlüssel sicher aus?</p>
-<p><strong>Asymmetrische / Public-Key-Kryptografie</strong> (z. B. RSA, elliptische Kurven): ein Schlüsselpaar. Den öffentlichen Schlüssel darf jeder haben; nur der passende private Schlüssel kann entschlüsseln oder signieren. Langsamer, daher wird damit ein symmetrischer Schlüssel vereinbart – genau das tun TLS bei HTTPS und SSH.</p>
-<p><strong>Hashing</strong> (z. B. SHA-256) ist verwandt, aber anders: ein Einweg-Fingerabdruck, der nicht umkehrbar ist – für Integritätsprüfungen und zum Speichern von Passwörtern.</p>
-<p>Sicherheit beruht darauf, die Schlüssel geheim zu halten – nicht den Algorithmus.</p>""",
- example="<p>Messenger nutzen Ende-zu-Ende-Verschlüsselung: Dein Handy verschlüsselt jede Nachricht mit einem Schlüssel, den nur das Handy deiner Freundin hat. Selbst die Firma, die die Server betreibt, sieht nur Chiffretext.</p>",
- mis=["<strong>„Hashing ist Verschlüsselung.“</strong> Verschlüsselung lässt sich mit dem Schlüssel umkehren; ein Hash gar nicht.",
-      "<strong>„Ein selbst erfundener Algorithmus ist sicherer.“</strong> Bewährte Standards nutzen – Eigenbau-Krypto bricht fast immer.",
-      "<strong>„Verschlüsselt heißt anonym.“</strong> Metadaten (wer, wann, wie viel) sind oft trotzdem sichtbar."],
+ simple="<p>Verschlüsselung ist wie ein Tresor für Daten. Jeder kann den Tresor sehen, aber nur wer den Schlüssel hat, kann ihn öffnen.</p><p>So sind zum Beispiel deine Chatnachrichten geschützt, dein Passwort auf dem Weg zur Website und die Dateien auf deinem Handy.</p>",
+ internals="""<p><strong>Symmetrische Verschlüsselung</strong> (zum Beispiel AES): Derselbe Schlüssel verschließt und öffnet die Daten. Das ist sehr schnell, deshalb wird der Großteil aller Daten so verschlüsselt. Das Problem: Wie bekommen zwei Leute denselben Schlüssel, ohne dass ihn jemand abfängt?</p>
+<p><strong>Asymmetrische Verschlüsselung</strong> (Public-Key-Kryptografie, zum Beispiel RSA oder elliptische Kurven) löst dieses Problem mit einem Schlüsselpaar. Den öffentlichen Schlüssel darf jeder kennen. Nur der passende private Schlüssel kann die Daten wieder entschlüsseln oder etwas unterschreiben. Dieses Verfahren ist langsamer. Deshalb vereinbart man damit nur einen gemeinsamen symmetrischen Schlüssel. Genau so arbeiten HTTPS (mit TLS) und SSH.</p>
+<p><strong>Hashing</strong> (zum Beispiel SHA-256) ist etwas anderes. Ein Hash ist wie ein Fingerabdruck von Daten. Man kann ihn nicht zurückrechnen. Man nutzt ihn, um zu prüfen, ob Daten verändert wurden, und um Passwörter sicher zu speichern.</p>
+<p>Die Sicherheit hängt davon ab, dass die Schlüssel geheim bleiben. Das Verfahren selbst darf ruhig jeder kennen.</p>""",
+ example="<p>Messenger nutzen Ende-zu-Ende-Verschlüsselung. Dein Handy verschlüsselt jede Nachricht so, dass nur das Handy deiner Freundin sie wieder lesen kann. Selbst die Firma, der die Server gehören, sieht nur unlesbaren Zeichensalat.</p>",
+ mis=["<strong>„Hashing ist auch Verschlüsselung.“</strong> Verschlüsselte Daten kann man mit dem Schlüssel wieder lesbar machen. Einen Hash kann man nicht zurückrechnen.",
+      "<strong>„Ein selbst erfundenes Verfahren ist sicherer.“</strong> Nutze bewährte Standards. Selbst gebaute Verschlüsselung wird fast immer geknackt.",
+      "<strong>„Verschlüsselt heißt anonym.“</strong> Wer wann mit wem wie viel kommuniziert, ist oft trotzdem sichtbar. Diese Angaben nennt man Metadaten."],
  quiz=[Q("Bei symmetrischer Verschlüsselung …",["ver- und entschlüsselt derselbe Schlüssel","werden zwei verschiedene Schlüssel genutzt","braucht man keinen Schlüssel","werden Daten gehasht"],0,"Symmetrisch = ein gemeinsamer Schlüssel."),
        Q("Welchen Schlüssel darfst du öffentlich teilen?",["Den privaten","Den öffentlichen","Den AES-Schlüssel","Alle"],1,"Nur der öffentliche Schlüssel ist zum Teilen gedacht.")]))
 
@@ -73,16 +73,16 @@ print(login(b"123456"))                          # False
        Q("How should passwords be stored?",["In plain text","As slow, salted hashes","Base64-encoded","In the URL"],1,"Store only salted hashes (bcrypt/Argon2).")]),
  de=dict(title="Authentifizierung & Autorisierung",term="Authentifizierung",aliases=["Authentifizierung","authentifizieren","authentifiziert","Autorisierung","Login","Logins","Anmeldung","2FA","MFA","Zwei-Faktor-Authentifizierung"],
  short="Authentifizierung prüft, wer du bist; Autorisierung entscheidet, was du darfst.",
- simple="<p>Im Hotel ist das Vorzeigen des Ausweises an der Rezeption <strong>Authentifizierung</strong> („du bist Ada“). Die Schlüsselkarte, die nur Zimmer 214 öffnet, ist <strong>Autorisierung</strong> („Ada darf in 214“). Websites und APIs machen dasselbe mit Passwörtern, Tokens und Berechtigungen.</p>",
- internals="""<p><strong>Faktoren:</strong> etwas, das du weißt (Passwort), hast (Handy, Sicherheitsschlüssel) oder bist (Fingerabdruck). Zwei kombiniert = 2FA/MFA.</p>
-<p><strong>Passwörter</strong> werden nie im Klartext gespeichert – nur als langsamer, gesalzener Hash (bcrypt, Argon2). Beim Login wird der Versuch gehasht und verglichen.</p>
-<p><strong>Angemeldet bleiben:</strong> Weil HTTP zustandslos ist, gibt der Server ein Sitzungs-Cookie oder ein Zugriffstoken (oft ein JWT) aus, das der Client bei jeder Anfrage im <code>Authorization</code>-Header mitschickt.</p>
-<p><strong>Delegation:</strong> OAuth erlaubt, einer App begrenzten Zugriff zu geben („Kalender lesen“), ohne ihr das Passwort zu verraten – genutzt von „Anmelden mit …“-Buttons und MCP-Servern.</p>
-<p>Alles muss über HTTPS laufen, sonst können Tokens gestohlen werden.</p>""",
- example="<p>Du loggst dich mit Passwort + Code aus deiner Authenticator-App ein. Der Server gibt ein Zugriffstoken zurück, das 1 Stunde gilt. Der Browser hängt es an jeden API-Aufruf; der Server prüft es und deine Rolle („Betrachter“ darf lesen, „Admin“ darf löschen).</p>",
- mis=["<strong>„Authentifizierung und Autorisierung sind dasselbe.“</strong> Wer du bist ≠ was du darfst.",
-      "<strong>„Passwörter mit SHA-256 hashen reicht.“</strong> Langsame, gesalzene Passwort-Hashes wie bcrypt oder Argon2 nutzen.",
-      "<strong>„SMS-Codes sind absolut sicher.“</strong> Besser als nichts, aber Authenticator-Apps oder Hardware-Schlüssel sind stärker."],
+ simple="<p>Stell dir ein Hotel vor. An der Rezeption zeigst du deinen Ausweis. Das ist <strong>Authentifizierung</strong>: Du beweist, wer du bist. Danach bekommst du eine Schlüsselkarte, die nur Zimmer 214 öffnet. Das ist <strong>Autorisierung</strong>: Es wird festgelegt, was du darfst.</p><p>Websites und APIs machen dasselbe, nur mit Passwörtern, Tokens und Berechtigungen.</p>",
+ internals="""<p><strong>Anmeldefaktoren:</strong> Du kannst dich mit etwas ausweisen, das du <em>weißt</em> (Passwort), das du <em>hast</em> (Handy, Sicherheitsschlüssel) oder das du <em>bist</em> (Fingerabdruck). Kombiniert man zwei davon, spricht man von Zwei-Faktor-Authentifizierung (2FA).</p>
+<p><strong>Passwörter speichern:</strong> Ein Passwort wird nie im Klartext gespeichert. Gespeichert wird nur ein Hash, also ein Fingerabdruck. Dafür nutzt man absichtlich langsame Verfahren mit Salt, zum Beispiel bcrypt oder Argon2. Beim Login wird das eingegebene Passwort genauso gehasht und mit dem gespeicherten Hash verglichen.</p>
+<p><strong>Eingeloggt bleiben:</strong> HTTP vergisst dich nach jeder Anfrage. Deshalb gibt dir der Server nach dem Login ein Sitzungs-Cookie oder ein Zugriffstoken, oft ein JWT. Dein Browser schickt es bei jeder weiteren Anfrage mit, meist im <code>Authorization</code>-Header.</p>
+<p><strong>Zugriff weitergeben:</strong> Mit OAuth kannst du einer App erlauben, bestimmte Dinge für dich zu tun, zum Beispiel deinen Kalender zu lesen. Dein Passwort bekommt die App dabei nie. So funktionieren Buttons wie „Mit Google anmelden“ und auch die Anmeldung bei MCP-Servern.</p>
+<p>All das muss über HTTPS laufen. Sonst können Tokens unterwegs gestohlen werden.</p>""",
+ example="<p>Du meldest dich mit deinem Passwort und einem Code aus deiner Authenticator-App an. Der Server gibt dir ein Zugriffstoken, das eine Stunde gültig ist. Dein Browser schickt es bei jedem API-Aufruf mit. Der Server prüft jedes Mal das Token und deine Rolle. Als „Betrachter“ darfst du nur lesen, als „Admin“ auch löschen.</p>",
+ mis=["<strong>„Authentifizierung und Autorisierung sind dasselbe.“</strong> Das eine klärt, wer du bist. Das andere klärt, was du darfst.",
+      "<strong>„Passwörter mit SHA-256 zu hashen reicht.“</strong> SHA-256 ist zu schnell, Angreifer können damit Milliarden Passwörter pro Sekunde durchprobieren. Nutze langsame Verfahren wie bcrypt oder Argon2.",
+      "<strong>„SMS-Codes sind absolut sicher.“</strong> Sie sind besser als nichts. Authenticator-Apps und Hardware-Schlüssel sind aber deutlich sicherer."],
  quiz=[Q("Die Identität eines Nutzers prüfen heißt …",["Autorisierung","Authentifizierung","Verschlüsselung","Caching"],1,"Authentifizierung = Wer bist du?"),
        Q("Wie sollten Passwörter gespeichert werden?",["Im Klartext","Als langsame, gesalzene Hashes","Base64-kodiert","In der URL"],1,"Nur gesalzene Hashes speichern (bcrypt/Argon2).")]))
 
@@ -112,14 +112,17 @@ sudo ufw status numbered
        Q("What does a stateful firewall remember?",["Passwords","Connections that were started from inside","DNS records","Tokens"],1,"It tracks connection state so replies are allowed back in.")]),
  de=dict(title="Firewalls",term="Firewall",aliases=["Firewall","Firewalls","NAT","Portweiterleitung"],
  short="Ein Filter, der Netzwerkverkehr nach Regeln erlaubt oder blockiert.",
- simple="<p>Eine Firewall ist ein Türsteher vor einem Netzwerk oder Server. Sie prüft jede ein- (und aus-)gehende Verbindung gegen eine Liste: „HTTPS auf Port 443? Rein. Datenbank-Port aus dem Internet? Nicht auf der Liste – blockiert.“</p>",
- internals="""<p>Regeln prüfen Quell-/Ziel-IP-Adresse, Port und Protokoll (TCP oder UDP) und entscheiden <em>erlauben</em> oder <em>verweigern</em>. Regeln werden der Reihe nach geprüft; eine gute Grundeinstellung ist „alles Eingehende verweigern, dann nur Nötiges erlauben“.</p>
-<p><strong>Zustandsbehaftete</strong> Firewalls merken sich Verbindungen, die du gestartet hast – Antworten dürfen automatisch zurück. Heimrouter machen das zusammen mit NAT, das deine Geräte auch hinter einer öffentlichen IP versteckt.</p>
-<p>Arten: Host-Firewalls auf dem Server (<code>ufw</code>, <code>nftables</code>), Netzwerk-Firewalls und Cloud-Security-Groups sowie Web Application Firewalls (WAF), die HTTP-Inhalte prüfen.</p>""",
- example="<p>Ein VPS betreibt eine Website und eine Datenbank. Die Firewall erlaubt 443 von überall, 22 nur von der IP der Admin und sperrt den Datenbank-Port komplett – selbst wenn das Datenbank-Passwort leakt, erreicht sie niemand aus dem Internet.</p>",
- mis=["<strong>„Eine Firewall macht mich komplett sicher.“</strong> Sie blockt unerwünschte Verbindungen, aber keine Fehler in Apps, die du freigibst.",
-      "<strong>„Ping blockieren versteckt meinen Server.“</strong> Portscans finden offene Dienste trotzdem.",
-      "<strong>„Docker-Ports schützt ufw.“</strong> Docker kann ufw-Regeln umgehen – Ports an localhost binden oder sorgfältig konfigurieren."],
+ simple="<p>Eine Firewall ist wie ein Türsteher vor deinem Server. Sie prüft jede Verbindung anhand einer Liste.</p><p>Eine HTTPS-Verbindung auf Port 443? Darf rein. Jemand aus dem Internet will direkt auf die Datenbank? Steht nicht auf der Liste, wird abgewiesen.</p>",
+ internals="""<p>Jede Regel prüft die IP-Adresse von Absender und Ziel, den Port und das Protokoll (TCP oder UDP). Dann entscheidet sie: erlauben oder blockieren. Die Regeln werden der Reihe nach abgearbeitet. Eine gute Grundeinstellung lautet: Erst einmal alles Eingehende blockieren und dann nur gezielt freigeben, was wirklich nötig ist.</p>
+<p>Moderne Firewalls merken sich Verbindungen, die du selbst gestartet hast. Die Antworten darauf lassen sie automatisch durch. Man nennt sie zustandsbehaftet (stateful). Dein Router zu Hause macht genau das. Zusätzlich nutzt er NAT, damit alle deine Geräte sich eine einzige öffentliche IP-Adresse teilen.</p>
+<p>Es gibt verschiedene Arten von Firewalls:</p>
+<ul><li><strong>Host-Firewalls</strong> laufen direkt auf dem Server, zum Beispiel <code>ufw</code> oder <code>nftables</code>.</li>
+<li><strong>Netzwerk-Firewalls</strong> und Security Groups in der Cloud schützen ganze Netze.</li>
+<li><strong>Web Application Firewalls (WAF)</strong> schauen sich sogar den Inhalt von HTTP-Anfragen an.</li></ul>""",
+ example="<p>Auf einem VPS laufen eine Website und eine Datenbank. Die Firewall erlaubt Port 443 für alle Besucher. Port 22 für SSH ist nur von der IP-Adresse der Admin aus erreichbar. Der Port der Datenbank ist komplett gesperrt. Selbst wenn das Datenbank-Passwort irgendwann bekannt wird, kommt niemand aus dem Internet an die Datenbank heran.</p>",
+ mis=["<strong>„Mit einer Firewall bin ich komplett sicher.“</strong> Sie blockiert unerwünschte Verbindungen. Fehler in den Apps, die du freigibst, kann sie aber nicht verhindern.",
+      "<strong>„Wenn ich Ping blockiere, ist mein Server unsichtbar.“</strong> Ein Portscan findet offene Dienste trotzdem.",
+      "<strong>„ufw schützt auch meine Docker-Container.“</strong> Docker kann die Regeln von ufw umgehen. Binde Container-Ports an localhost oder konfiguriere die Firewall sehr sorgfältig."],
  quiz=[Q("Was ist eine gute Grundregel für eingehenden Verkehr?",["Alles erlauben","Alles verweigern, dann Nötiges erlauben","Nur UDP erlauben","Nur von DNS erlauben"],1,"Standardmäßig verweigern mit expliziten Ausnahmen ist am sichersten."),
        Q("Was merkt sich eine zustandsbehaftete Firewall?",["Passwörter","Von innen gestartete Verbindungen","DNS-Einträge","Tokens"],1,"Sie verfolgt Verbindungen, damit Antworten zurückdürfen.")]))
 
@@ -155,14 +158,15 @@ print(greet("Ada"))"""),
        Q("How are third-party packages usually installed?",["apt only","pip","ssh","curl into /etc"],1,"pip installs packages from PyPI.")]),
  de=dict(title="Python",term="Python",aliases=["Python","pip"],
  short="Eine gut lesbare Allzweck-Programmiersprache – die Hauptsprache für KI und Automatisierung.",
- simple="<p>Python liest sich fast wie Englisch, daher lernen Anfänger es schnell – trotzdem treibt es KI-Forschung, Webserver, Datenanalyse und unzählige Automatisierungsskripte an. Die meisten KI-Bibliotheken und LLM-SDKs gibt es zuerst für Python.</p>",
- internals="""<p>Python wird <strong>interpretiert</strong>: Der Interpreter übersetzt deine <code>.py</code>-Datei in Bytecode und führt ihn aus – kein separater Build-Schritt. Es ist <strong>dynamisch typisiert</strong> (Typen werden zur Laufzeit geprüft; optionale Type Hints helfen Werkzeugen, Fehler zu finden).</p>
-<p>Einrückung legt Codeblöcke fest. Wichtige Datentypen: <code>list</code>, <code>dict</code>, <code>str</code>, <code>int</code>. Pakete installiert man mit <code>pip</code> aus PyPI, am besten in einer virtuellen Umgebung.</p>
-<p>Reines Python ist relativ langsam, aber die schwere Arbeit läuft in Bibliotheken in C/C++/CUDA (NumPy, PyTorch) – deshalb kann Python neuronale Netze auf GPUs steuern.</p>""",
- example="<p>Ein 10-Zeilen-Python-Skript liest einen CSV-Export, ruft pro Zeile eine API auf und schreibt einen JSON-Bericht – eine Aufgabe von Stunden läuft jede Nacht in Sekunden.</p>",
- mis=["<strong>„Python ist zu langsam für KI.“</strong> Die schwere Mathematik läuft in optimierten C/CUDA-Bibliotheken, die Python aufruft.",
-      "<strong>„Python ist nur für Anfänger.“</strong> Es läuft in Industrie und Forschung in riesigem Maßstab.",
-      "<strong>„Einrückung ist nur Stil.“</strong> In Python bestimmt sie die Programmstruktur."],
+ simple="<p>Python liest sich fast wie normales Englisch. Deshalb lernen Anfänger es schnell. Trotzdem ist es keine Spielzeugsprache: Mit Python werden KI-Modelle trainiert, Webserver betrieben, Daten ausgewertet und unzählige Aufgaben automatisiert.</p><p>Fast alle KI-Bibliotheken erscheinen zuerst für Python.</p>",
+ internals="""<p>Python wird <strong>interpretiert</strong>. Du schreibst eine <code>.py</code>-Datei und startest sie direkt. Ein Programm namens Interpreter übersetzt sie dabei Schritt für Schritt. Einen eigenen Übersetzungsschritt vorher gibt es nicht.</p>
+<p>Python ist <strong>dynamisch typisiert</strong>. Du musst nicht angeben, ob eine Variable eine Zahl oder ein Text ist. Das wird erst beim Ausführen geprüft. Wer möchte, kann trotzdem Typen angeben (Type Hints). Dann finden Werkzeuge Fehler früher.</p>
+<p>Die Einrückung legt fest, welche Zeilen zusammengehören. Die wichtigsten Datentypen sind <code>list</code> (Liste), <code>dict</code> (Wörterbuch aus Schlüssel und Wert), <code>str</code> (Text) und <code>int</code> (ganze Zahl). Zusatzpakete installierst du mit <code>pip</code>, am besten in einer eigenen virtuellen Umgebung pro Projekt.</p>
+<p>Reines Python ist eher langsam. Die rechenintensive Arbeit erledigen aber Bibliotheken, die in C, C++ oder CUDA geschrieben sind, zum Beispiel NumPy oder PyTorch. Deshalb kann Python trotzdem neuronale Netze auf Grafikkarten steuern.</p>""",
+ example="<p>Ein Python-Skript mit zehn Zeilen liest eine CSV-Datei ein, ruft für jede Zeile eine API auf und speichert das Ergebnis als JSON-Bericht. Was früher Stunden Handarbeit war, läuft jetzt jede Nacht automatisch in wenigen Sekunden.</p>",
+ mis=["<strong>„Python ist zu langsam für KI.“</strong> Die schweren Berechnungen laufen in schnellen C- und CUDA-Bibliotheken. Python gibt nur die Befehle.",
+      "<strong>„Python ist nur was für Anfänger.“</strong> Große Firmen und Forschungslabore setzen Python in riesigem Umfang ein.",
+      "<strong>„Die Einrückung ist nur eine Stilfrage.“</strong> In Python bestimmt sie, wie das Programm aufgebaut ist. Falsch eingerückter Code funktioniert nicht."],
  quiz=[Q("Was legt in Python einen Codeblock fest?",["Geschweifte Klammern","Einrückung","Semikolons","Kommentare"],1,"Python nutzt Einrückung für Blöcke."),
        Q("Wie installiert man meist Fremdpakete?",["Nur mit apt","Mit pip","Mit ssh","Per curl nach /etc"],1,"pip installiert Pakete aus PyPI.")]))
 
@@ -190,14 +194,21 @@ art("json","programming",("flow",["text: {\"name\": \"Ada\"}","parse","object in
        Q("Turning JSON text into a data structure is called…",["Hashing","Parsing","Routing","Tokenizing"],1,"Parsing turns text into data.")]),
  de=dict(title="JSON",term="JSON",aliases=["JSON","JSON Schema","JavaScript Object Notation"],
  short="Ein einfaches Textformat für strukturierte Daten – die gemeinsame Sprache von Web-APIs.",
- simple="<p>JSON schreibt Daten als verschachtelte Listen und benannte Werte in reinem Text. Für Menschen leicht lesbar und von jeder Programmiersprache verarbeitbar – daher nutzen es fast alle APIs, Konfigurationsdateien und LLM-Tool-Aufrufe.</p>",
- internals="""<p>Sechs Bausteine: <strong>Objekte</strong> <code>{"key": value}</code>, <strong>Arrays</strong> <code>[1, 2]</code>, <strong>Strings</strong> in doppelten Anführungszeichen, <strong>Zahlen</strong>, <code>true/false</code> und <code>null</code>. Sie lassen sich beliebig verschachteln.</p>
-<p>Strenge Regeln: Schlüssel müssen Strings in doppelten Anführungszeichen sein, kein Komma am Ende, keine Kommentare. Text → Daten heißt <em>Parsen</em>; Daten → Text <em>Serialisieren</em>. Über HTTP wird es als <code>Content-Type: application/json</code> gekennzeichnet.</p>
-<p><strong>JSON Schema</strong> beschreibt, wie gültiges JSON aussehen muss (Pflichtfelder, Typen) – für API-Validierung und zur Beschreibung von Tools beim Function Calling.</p>""",
- example="<p>Eine Wetter-API liefert <code>{\"city\": \"Berlin\", \"temp_c\": 4.5}</code>. Dein Python-Code macht <code>json.loads(text)[\"temp_c\"]</code> und bekommt <code>4.5</code> als Zahl.</p>",
- mis=["<strong>„JSON ist JavaScript.“</strong> Es stammt aus der JavaScript-Syntax, ist aber sprachunabhängig.",
-      "<strong>„Einfache Anführungszeichen gehen auch.“</strong> JSON verlangt doppelte.",
-      "<strong>„JSON erlaubt Kommentare.“</strong> Standard-JSON nicht."],
+ simple="<p>JSON ist ein Textformat, mit dem man Daten ordentlich aufschreibt. Es besteht aus Listen und benannten Werten, die man ineinander verschachteln kann.</p><p>Menschen können JSON gut lesen, und jede Programmiersprache kann es verarbeiten. Deshalb nutzen es fast alle APIs, viele Konfigurationsdateien und auch Sprachmodelle beim Aufrufen von Tools.</p>",
+ internals="""<p>JSON kennt nur sechs Bausteine:</p>
+<ul><li><strong>Objekte</strong> mit benannten Werten: <code>{"key": value}</code></li>
+<li><strong>Arrays</strong>, also Listen: <code>[1, 2]</code></li>
+<li><strong>Strings</strong>, also Text in doppelten Anführungszeichen</li>
+<li><strong>Zahlen</strong></li>
+<li><code>true</code> und <code>false</code></li>
+<li><code>null</code> für „kein Wert“</li></ul>
+<p>Diese Bausteine lassen sich beliebig ineinander schachteln.</p>
+<p>Die Regeln sind streng. Namen müssen in doppelten Anführungszeichen stehen. Nach dem letzten Eintrag darf kein Komma folgen. Kommentare sind nicht erlaubt. Wenn ein Programm JSON-Text in Daten umwandelt, nennt man das <em>Parsen</em>. Den umgekehrten Weg nennt man <em>Serialisieren</em>. Bei HTTP erkennt man JSON am Header <code>Content-Type: application/json</code>.</p>
+<p>Mit <strong>JSON Schema</strong> beschreibt man, wie gültiges JSON aussehen muss, also welche Felder Pflicht sind und welchen Typ sie haben. Das nutzt man, um API-Eingaben zu prüfen und um Tools beim Function Calling zu beschreiben.</p>""",
+ example="<p>Eine Wetter-API antwortet mit <code>{\"city\": \"Berlin\", \"temp_c\": 4.5}</code>. In Python schreibst du <code>json.loads(text)[\"temp_c\"]</code> und bekommst die Zahl <code>4.5</code>, mit der du direkt weiterrechnen kannst.</p>",
+ mis=["<strong>„JSON ist JavaScript.“</strong> Die Schreibweise stammt aus JavaScript. JSON funktioniert aber mit jeder Programmiersprache.",
+      "<strong>„Einfache Anführungszeichen gehen auch.“</strong> Nein. JSON verlangt doppelte Anführungszeichen.",
+      "<strong>„In JSON kann man Kommentare schreiben.“</strong> Im normalen JSON geht das nicht."],
  quiz=[Q("Was ist gültiges JSON?",["{name: 'Ada'}","{\"name\": \"Ada\"}","{\"name\": \"Ada\",}","<name>Ada</name>"],1,"Schlüssel und Strings brauchen doppelte Anführungszeichen; kein Komma am Ende."),
        Q("JSON-Text in eine Datenstruktur umwandeln heißt …",["Hashen","Parsen","Routen","Tokenisieren"],1,"Parsen verwandelt Text in Daten.")]))
 
@@ -236,14 +247,15 @@ ORDER BY revenue DESC;"""),
        Q("What does a JOIN do?",["Deletes tables","Combines rows of related tables","Encrypts data","Creates a backup"],1,"JOIN combines rows from tables via matching keys.")]),
  de=dict(title="SQL & Datenbanken",term="SQL",aliases=["SQL","Datenbank","Datenbanken","relationale Datenbank","SQL-Injection","PostgreSQL","SQLite","MySQL"],
  short="Die Standardsprache, um Daten in relationalen Datenbanken zu speichern und abzufragen.",
- simple="<p>Eine relationale Datenbank ist eine Sammlung sehr mächtiger Tabellen, die aufeinander verweisen können. Mit SQL stellst du Fragen: „Zeig alle Bestellungen von Kunden aus Berlin, sortiert nach Preis“ – in einem lesbaren Satz.</p>",
- internals="""<p>Daten liegen in <strong>Tabellen</strong> aus Zeilen und Spalten. Jede Zeile hat einen <strong>Primärschlüssel</strong>; ein <strong>Fremdschlüssel</strong> verknüpft Zeilen über Tabellen hinweg (eine Bestellung gehört zu einem Nutzer). <code>JOIN</code> verbindet sie bei der Abfrage.</p>
-<p>SQL ist <em>deklarativ</em>: Du sagst, <em>was</em> du willst; der Query Planner der Datenbank entscheidet, <em>wie</em> – mit <strong>Indizes</strong> (wie ein Buchregister), um nicht jede Zeile zu durchsuchen. <strong>Transaktionen</strong> garantieren, dass zusammengehörige Änderungen ganz oder gar nicht passieren (ACID).</p>
-<p>Sicherheit: Nutzereingaben nie in SQL-Strings einfügen – parametrisierte Abfragen nutzen, sonst können Angreifer eigenes SQL ausführen (<em>SQL-Injection</em>).</p>""",
- example="<p>Hinter der REST-API eines Onlineshops wird <code>GET /users/7/orders</code> zu <code>SELECT * FROM orders WHERE user_id = ?</code> mit 7 als Parameter. Aus den Zeilen entsteht die JSON-Antwort.</p>",
- mis=["<strong>„SQL ist eine Datenbank.“</strong> SQL ist die Sprache; PostgreSQL, MySQL und SQLite sind Datenbanken.",
-      "<strong>„Abfragen per Stringverkettung bauen ist okay.“</strong> Das führt zu SQL-Injection – Parameter nutzen.",
-      "<strong>„NoSQL hat SQL ersetzt.“</strong> Beides ist verbreitet; relationale Datenbanken sind für die meisten Apps weiterhin Standard."],
+ simple="<p>Eine relationale Datenbank besteht aus Tabellen, ähnlich wie in Excel. Der Unterschied: Die Tabellen können aufeinander verweisen, und sie kommen mit Millionen Zeilen zurecht.</p><p>Mit SQL stellst du der Datenbank Fragen, zum Beispiel: „Zeig mir alle Bestellungen von Kunden aus Berlin, sortiert nach Preis.“ Das schreibst du in einem Befehl, der sich fast wie ein englischer Satz liest.</p>",
+ internals="""<p>Daten liegen in <strong>Tabellen</strong> mit Zeilen und Spalten. Jede Zeile hat einen <strong>Primärschlüssel</strong>, eine eindeutige Nummer. Ein <strong>Fremdschlüssel</strong> verweist auf eine Zeile in einer anderen Tabelle. So weiß die Datenbank zum Beispiel, zu welchem Nutzer eine Bestellung gehört. Mit <code>JOIN</code> verbindest du die Tabellen bei einer Abfrage.</p>
+<p>SQL ist <em>deklarativ</em>. Du beschreibst, <em>was</em> du haben willst. <em>Wie</em> die Datenbank das findet, entscheidet sie selbst. Dabei helfen ihr <strong>Indizes</strong>. Sie funktionieren wie das Stichwortverzeichnis in einem Buch, damit die Datenbank nicht jede Zeile einzeln durchsuchen muss.</p>
+<p><strong>Transaktionen</strong> sorgen dafür, dass zusammengehörige Änderungen entweder ganz oder gar nicht passieren. Bei einer Überweisung wird also nie Geld abgebucht, ohne auf dem anderen Konto anzukommen. Diese Garantien fasst man unter dem Begriff ACID zusammen.</p>
+<p>Ganz wichtig für die Sicherheit: Setz Nutzereingaben nie direkt in einen SQL-Befehl ein. Nutz stattdessen Parameter. Sonst können Angreifer eigene SQL-Befehle einschleusen. Diesen Angriff nennt man <em>SQL-Injection</em>.</p>""",
+ example="<p>Ein Onlineshop hat eine REST-API. Fragt das Frontend <code>GET /users/7/orders</code> an, macht der Server daraus die Abfrage <code>SELECT * FROM orders WHERE user_id = ?</code> und setzt die 7 als Parameter ein. Aus den gefundenen Zeilen baut er die JSON-Antwort.</p>",
+ mis=["<strong>„SQL ist eine Datenbank.“</strong> SQL ist die Sprache. PostgreSQL, MySQL und SQLite sind Datenbanken, die diese Sprache verstehen.",
+      "<strong>„Ich kann Abfragen einfach aus Text zusammenkleben.“</strong> Genau so entsteht SQL-Injection. Nutze immer Parameter.",
+      "<strong>„NoSQL hat SQL abgelöst.“</strong> Beides wird viel genutzt. Für die meisten Apps sind relationale Datenbanken weiterhin die erste Wahl."],
  quiz=[Q("Was schützt vor SQL-Injection?",["Längere Tabellennamen","Parametrisierte Abfragen","Mehr Indizes","UDP nutzen"],1,"Parameter trennen Nutzereingaben vom SQL-Code."),
        Q("Was macht ein JOIN?",["Löscht Tabellen","Verbindet Zeilen zusammengehöriger Tabellen","Verschlüsselt Daten","Erstellt ein Backup"],1,"JOIN verbindet Zeilen über passende Schlüssel.")]))
 
@@ -275,13 +287,17 @@ Authorization: Bearer <token>
        Q("Which status code fits a successful creation?",["200","201","404","500"],1,"201 Created.")]),
  de=dict(title="REST-APIs",term="REST",aliases=["REST","REST-API","REST-APIs","RESTful","Endpunkt","Endpunkte"],
  short="Ein Designstil für Web-APIs, aufgebaut aus Ressourcen, URLs und HTTP-Methoden.",
- simple="<p>REST ordnet eine API wie einen Aktenschrank: Jedes Ding (Nutzer, Bestellung, Beitrag) hat eine eigene Adresse, und du nutzt wenige Verben – lesen, anlegen, ändern, löschen – auf diesen Adressen. Kennst du das Muster, wirken die meisten APIs vertraut.</p>",
- internals="""<p><strong>Ressourcen</strong> sind Substantive in der URL: <code>/users</code> (Sammlung), <code>/users/7</code> (ein Element), <code>/users/7/orders</code> (verschachtelt). Jede URL ist ein <strong>Endpunkt</strong>.</p>
-<p><strong>HTTP-Methoden</strong> sind die Verben: GET lesen, POST anlegen, PUT ersetzen, PATCH ändern, DELETE löschen. <strong>Statuscodes</strong> melden das Ergebnis: 200, 201 Created, 204, 400, 401, 404, 500.</p>
-<p>REST ist zustandslos – jede Anfrage bringt ihre eigene Authentifizierung (Zugriffstoken) mit. Bodies sind meist JSON. Gute APIs bieten Seitenumbruch (<code>?page=2</code>), Filter (<code>?city=Berlin</code>) und Versionierung (<code>/v1/</code>).</p>""",
- example="<p>Das Frontend einer To-do-App ruft <code>GET /todos</code> für die Liste auf, <code>POST /todos</code> zum Hinzufügen, <code>PATCH /todos/3</code> mit <code>{\"done\": true}</code> zum Abhaken und <code>DELETE /todos/3</code> zum Löschen.</p>",
- mis=["<strong>„Jede HTTP-API ist REST.“</strong> REST heißt ressourcenorientierte URLs und korrekte Methoden – <code>/getUserById?id=7</code> ist eigentlich kein REST.",
-      "<strong>„Für alles POST nehmen.“</strong> Korrekte Methoden sorgen dafür, dass Caches, Browser und Werkzeuge richtig funktionieren.",
-      "<strong>„REST verlangt JSON.“</strong> JSON ist üblich, aber nicht Pflicht."],
+ simple="<p>REST ist eine Art, eine API zu ordnen, ähnlich wie einen Aktenschrank. Jedes Ding, also ein Nutzer, eine Bestellung oder ein Beitrag, hat seine eigene Adresse. Mit diesen Adressen machst du immer nur wenige Dinge: lesen, anlegen, ändern oder löschen.</p><p>Wenn du dieses Muster einmal verstanden hast, kommen dir die meisten APIs sofort bekannt vor.</p>",
+ internals="""<p><strong>Ressourcen</strong> sind die Dinge, um die es geht. Sie stehen als Substantive in der URL:</p>
+<ul><li><code>/users</code> steht für alle Nutzer.</li>
+<li><code>/users/7</code> steht für einen bestimmten Nutzer.</li>
+<li><code>/users/7/orders</code> steht für die Bestellungen dieses Nutzers.</li></ul>
+<p>Jede dieser URLs ist ein <strong>Endpunkt</strong>.</p>
+<p>Die <strong>HTTP-Methoden</strong> sind die Verben: GET liest, POST legt an, PUT ersetzt, PATCH ändert, DELETE löscht. Der <strong>Statuscode</strong> meldet, wie es ausgegangen ist. 200 heißt OK, 201 heißt „angelegt“, 404 heißt „nicht gefunden“, 500 heißt „Fehler auf dem Server“.</p>
+<p>REST ist zustandslos. Jede Anfrage muss also ihr eigenes Zugriffstoken mitbringen. Die Daten werden meist als JSON verschickt. Gute APIs bieten außerdem Seiten (<code>?page=2</code>), Filter (<code>?city=Berlin</code>) und eine Versionsnummer in der URL (<code>/v1/</code>).</p>""",
+ example="<p>Eine To-do-App nutzt eine REST-API. Mit <code>GET /todos</code> holt sie die Liste. Mit <code>POST /todos</code> fügt sie eine neue Aufgabe hinzu. Mit <code>PATCH /todos/3</code> und dem Inhalt <code>{\"done\": true}</code> hakt sie Aufgabe 3 ab. Mit <code>DELETE /todos/3</code> löscht sie die Aufgabe.</p>",
+ mis=["<strong>„Jede HTTP-API ist eine REST-API.“</strong> Zu REST gehören Adressen für Dinge und die passenden Methoden. Eine Adresse wie <code>/getUserById?id=7</code> ist eigentlich kein REST.",
+      "<strong>„Ich nehme einfach für alles POST.“</strong> Mit den richtigen Methoden funktionieren Caches, Browser und Werkzeuge so, wie sie sollen.",
+      "<strong>„REST funktioniert nur mit JSON.“</strong> JSON ist üblich, aber nicht vorgeschrieben."],
  quiz=[Q("Welche Anfrage legt einen neuen Nutzer an?",["GET /users","POST /users","DELETE /users/7","GET /users/new"],1,"POST an die Sammlung legt eine Ressource an."),
        Q("Welcher Statuscode passt zu erfolgreichem Anlegen?",["200","201","404","500"],1,"201 Created.")]))

@@ -25,17 +25,17 @@ dig example.com MX +short         # → 10 mail.example.com.
        Q("Which server does the resolver ask first?",["Authoritative","TLD","Root","Web server"],2,"Root → TLD → authoritative.")]),
  de=dict(title="DNS (Domain Name System)",term="DNS",aliases=["DNS","Domain Name System","DNS-Abfrage","DNS-Abfragen","DNS-Server"],
  short="Das Telefonbuch des Internets: übersetzt Domainnamen in IP-Adressen.",
- simple="<p>Du merkst dir Namen wie <code>example.com</code>; Computer brauchen Zahlen wie <code>93.184.216.34</code>. DNS sucht zur Name die Nummer – wie die Kontaktliste im Handy, nur fürs ganze Internet.</p>",
- internals="""<ol><li>Dein Gerät fragt einen rekursiven Resolver (vom Provider oder z. B. 1.1.1.1).</li>
-<li>Der Resolver fragt einen <strong>Root-Server</strong>, der auf die <code>.com</code>-Server verweist.</li>
-<li>Der <strong>TLD-Server</strong> verweist auf den autoritativen Server der Domain.</li>
-<li>Der <strong>autoritative Server</strong> liefert den Eintrag.</li>
-<li>Der Resolver speichert die Antwort für ihre TTL und gibt sie zurück.</li></ol>
-<p>Eintragstypen: A-Record (IPv4), AAAA (IPv6), CNAME (Alias), MX (Mail), NS (Nameserver), TXT (Text). Abfragen laufen normalerweise über UDP auf Port 53.</p>""",
- example="<p>Du ziehst deine Website zu einem neuen Hosting-Anbieter um: Du änderst den A-Record auf die neue IP. Besucher wechseln, sobald gecachte Antworten ablaufen – spätestens nach der TTL (z. B. 300 Sekunden).</p>",
- mis=["<strong>„DNS speichert Websites.“</strong> Es speichert nur Verweise (Einträge); die Seite liegt auf einem Server.",
-      "<strong>„Änderungen gelten sofort überall.“</strong> Caches behalten alte Antworten bis die TTL abläuft.",
-      "<strong>„DNS ist verschlüsselt.“</strong> Klassisches DNS ist Klartext; DNS over HTTPS (DoH) ergänzt TLS."],
+ simple="<p>Du merkst dir Namen wie <code>example.com</code>. Computer brauchen aber Nummern wie <code>93.184.216.34</code>, die IP-Adresse. DNS sucht zu einem Namen die passende Nummer heraus. Das funktioniert wie die Kontaktliste in deinem Handy: Du tippst auf einen Namen, und das Handy wählt die Nummer.</p>",
+ internals="""<ol><li>Dein Gerät fragt einen Resolver. Das ist ein Server, der die Suche für dich übernimmt. Meist gehört er deinem Internetanbieter, oder du nutzt einen öffentlichen wie 1.1.1.1.</li>
+<li>Der Resolver fragt einen <strong>Root-Server</strong>. Der kennt die Antwort nicht, weiß aber, wer für <code>.com</code> zuständig ist.</li>
+<li>Der <strong>TLD-Server</strong> für <code>.com</code> weiß, welcher Server für <code>example.com</code> zuständig ist.</li>
+<li>Dieser <strong>autoritative Server</strong> kennt die Antwort und schickt den passenden Eintrag.</li>
+<li>Der Resolver merkt sich die Antwort für eine bestimmte Zeit, die TTL (Time to Live). Dann gibt er sie an dein Gerät weiter.</li></ol>
+<p>Es gibt verschiedene Eintragstypen: A (IPv4-Adresse), AAAA (IPv6-Adresse), CNAME (Verweis auf einen anderen Namen), MX (Mailserver), NS (zuständiger Nameserver) und TXT (freier Text). DNS-Anfragen laufen meist über UDP auf Port 53.</p>""",
+ example="<p>Du ziehst deine Website zu einem neuen Hosting-Anbieter um. Dafür trägst du im A-Record die neue IP-Adresse ein. Manche Besucher landen trotzdem noch kurz auf dem alten Server, weil ihr Resolver die alte Antwort gespeichert hat. Spätestens nach Ablauf der TTL, zum Beispiel 300 Sekunden, kommen alle beim neuen Server an.</p>",
+ mis=["<strong>„DNS speichert Websites.“</strong> DNS speichert nur, wo eine Website zu finden ist. Die Website selbst liegt auf einem Server.",
+      "<strong>„Änderungen gelten sofort überall.“</strong> Resolver behalten die alte Antwort, bis die TTL abgelaufen ist.",
+      "<strong>„DNS ist verschlüsselt.“</strong> Klassisches DNS ist unverschlüsselt. Erst Varianten wie DNS over HTTPS (DoH) verschlüsseln die Anfragen."],
  quiz=[Q("Welcher Eintrag ordnet einem Namen eine IPv4-Adresse zu?",["MX","A","CNAME","TXT"],1,"Ein A-Record enthält eine IPv4-Adresse."),
        Q("Welchen Server fragt der Resolver zuerst?",["Autoritativ","TLD","Root","Webserver"],2,"Root → TLD → autoritativ.")]))
 
@@ -64,14 +64,16 @@ Cache-Control: max-age=60
        Q("What does a 5xx status code mean?",["Client error","Redirect","Server error","Success"],2,"5xx = the server failed.")]),
  de=dict(title="HTTP",term="HTTP",aliases=["HTTP","Hypertext Transfer Protocol","HTTP-Anfrage","HTTP-Anfragen","HTTP-Antwort"],
  short="Das Anfrage/Antwort-Protokoll, mit dem Browser und Server Webinhalte austauschen.",
- simple="<p>HTTP ist die Sprache des Webs. Dein Browser schickt eine kurze, strukturierte Anfrage („GET mir /index.html“), der Server antwortet mit einem Statuscode („200 OK“) und dem Inhalt. Jede Seite, jedes Bild und jeder API-Aufruf reist so.</p>",
- internals="""<p>Eine Anfrage hat eine Methode (GET, POST, PUT, PATCH, DELETE), einen Pfad, Header und optional einen Body. Eine Antwort hat einen Statuscode, Header und einen Body.</p>
-<p>HTTP ist zustandslos: Jede Anfrage steht für sich, deshalb nutzen Logins Cookies oder Zugriffstoken. Es läuft auf TCP (HTTP/1.1 und HTTP/2) oder QUIC über UDP (HTTP/3). HTTP/1.1 nutzt Verbindungen mehrfach; HTTP/2 schickt viele Anfragen parallel über eine Verbindung.</p>
-<p>Statuscodes: 2xx Erfolg, 3xx Weiterleitung, 4xx Client-Fehler (404), 5xx Server-Fehler.</p>""",
- example="<p>Das Öffnen einer Nachrichtenseite löst Dutzende HTTP-Anfragen aus: eine für das HTML, dann je eine pro Bild, Stylesheet und Skript. Die Entwicklertools des Browsers (Tab „Netzwerk“) zeigen jede mit Methode, Statuscode und Dauer.</p>",
- mis=["<strong>„HTTP ist sicher.“</strong> Reines HTTP kann jeder auf dem Weg mitlesen – HTTPS verwenden.",
-      "<strong>„GET darf Daten ändern.“</strong> GET sollte nie Daten ändern; Caches und Crawler wiederholen es.",
-      "<strong>„404 heißt, der Server ist aus.“</strong> Der Server läuft – nur die Ressource existiert nicht."],
+ simple="<p>HTTP ist die Sprache, in der Browser und Server miteinander reden. Dein Browser schickt eine kurze Anfrage, zum Beispiel „Gib mir die Seite /index.html“. Der Server antwortet mit einem Statuscode wie „200 OK“ und schickt den Inhalt mit. So wird jede Webseite, jedes Bild und jeder API-Aufruf übertragen.</p>",
+ internals="""<p>Eine <strong>Anfrage</strong> besteht aus einer Methode, einem Pfad, Headern und manchmal einem Body. Die Methode sagt, was du willst: GET (lesen), POST (anlegen), PUT (ersetzen), PATCH (ändern) oder DELETE (löschen). Header sind Zusatzinfos, zum Beispiel welches Format du dir wünschst. Im Body stehen die Daten, die du mitschickst.</p>
+<p>Eine <strong>Antwort</strong> besteht aus einem Statuscode, Headern und einem Body mit dem eigentlichen Inhalt.</p>
+<p>HTTP ist zustandslos. Das heißt: Der Server vergisst dich nach jeder Anfrage. Damit du trotzdem eingeloggt bleibst, schickt der Browser bei jeder Anfrage ein Cookie oder ein Zugriffstoken mit.</p>
+<p>HTTP/1.1 und HTTP/2 laufen über TCP, HTTP/3 läuft über QUIC auf Basis von UDP. Mit HTTP/2 können viele Anfragen gleichzeitig über eine einzige Verbindung laufen.</p>
+<p>Die Statuscodes sind in Gruppen eingeteilt: 2xx heißt Erfolg, 3xx Weiterleitung, 4xx Fehler auf deiner Seite (zum Beispiel 404, nicht gefunden) und 5xx Fehler auf dem Server.</p>""",
+ example="<p>Wenn du eine Nachrichtenseite öffnest, schickt dein Browser Dutzende HTTP-Anfragen. Eine holt das HTML, dann folgt je eine Anfrage für jedes Bild, jedes Stylesheet und jedes Skript. In den Entwicklertools deines Browsers siehst du im Tab „Netzwerk“ jede einzelne davon, mit Methode, Statuscode und Ladezeit.</p>",
+ mis=["<strong>„HTTP ist sicher.“</strong> Bei reinem HTTP kann jeder auf dem Weg mitlesen. Dafür gibt es HTTPS.",
+      "<strong>„Mit GET kann man Daten ändern.“</strong> GET sollte nie etwas ändern. Caches und Suchmaschinen rufen GET-Adressen oft mehrfach auf.",
+      "<strong>„404 heißt, der Server ist ausgefallen.“</strong> Der Server läuft ganz normal. Nur die angefragte Seite gibt es nicht."],
  quiz=[Q("Welche Methode liest Daten?",["POST","GET","DELETE","PATCH"],1,"GET liest Daten ohne Nebenwirkungen."),
        Q("Was bedeutet ein 5xx-Statuscode?",["Client-Fehler","Weiterleitung","Server-Fehler","Erfolg"],2,"5xx = der Server hat versagt.")]))
 
@@ -99,16 +101,16 @@ sudo certbot --nginx -d mysite.example"""),
        Q("What does the certificate prove?",["The site is honest","The server owns the domain","The site is fast","The user is logged in"],1,"A valid certificate proves the server is authorised for that domain.")]),
  de=dict(title="HTTPS",term="HTTPS",aliases=["HTTPS"],
  short="HTTP, geschützt durch TLS-Verschlüsselung.",
- simple="<p>HTTPS ist HTTP in einem verschlossenen, fälschungssicheren Umschlag. Niemand unterwegs – das Café-WLAN, dein Provider – kann mitlesen oder etwas ändern, und ein Zertifikat beweist, dass du mit der echten Website sprichst. Das ist das Schloss im Browser.</p>",
- internals="""<ol><li>Der Browser öffnet eine TCP-Verbindung zu Port 443.</li>
-<li><strong>TLS-Handshake:</strong> Der Server schickt sein Zertifikat; der Browser prüft, ob eine vertrauenswürdige Zertifizierungsstelle es signiert hat und ob es zur Domain passt.</li>
-<li>Beide Seiten führen einen Schlüsselaustausch (Diffie-Hellman, mit Public-Key-Kryptografie) durch und einigen sich auf ein gemeinsames Geheimnis, ohne es je zu senden.</li>
-<li>Der gesamte HTTP-Verkehr wird dann mit schneller symmetrischer Verschlüsselung (z. B. AES) verschlüsselt und gegen Manipulation geschützt.</li></ol>
-<p>TLS bietet Vertraulichkeit, Integrität und Server-Authentifizierung.</p>""",
- example="<p>Im öffentlichen WLAN loggst du dich bei deiner Bank ein. Ohne HTTPS könnte jeder im Netz dein Passwort lesen. Mit HTTPS sieht man nur, dass du dich mit der Domain der Bank verbunden hast – nicht, was du gesendet hast.</p>",
- mis=["<strong>„Das Schloss heißt, die Seite ist vertrauenswürdig.“</strong> Es beweist nur die verschlüsselte Verbindung zu dieser Domain – auch Betrüger haben Zertifikate.",
-      "<strong>„HTTPS verbirgt, welche Seite ich besuche.“</strong> Der Domainname ist meist trotzdem sichtbar (DNS und TLS-Handshake).",
-      "<strong>„HTTPS ist langsam.“</strong> Modernes TLS 1.3 kostet nur einen zusätzlichen Hin- und Rückweg."],
+ simple="<p>HTTPS ist HTTP in einem verschlossenen Umschlag. Niemand unterwegs kann mitlesen oder etwas verändern, weder das Café-WLAN noch dein Internetanbieter. Außerdem beweist ein Zertifikat, dass du wirklich mit der echten Website verbunden bist. Das erkennst du am Schloss-Symbol im Browser.</p>",
+ internals="""<ol><li>Der Browser baut eine TCP-Verbindung zum Server auf, und zwar auf Port 443.</li>
+<li>Dann folgt der <strong>TLS-Handshake</strong>. Der Server schickt sein Zertifikat. Der Browser prüft, ob eine vertrauenswürdige Zertifizierungsstelle es ausgestellt hat und ob es zur Domain passt.</li>
+<li>Beide Seiten vereinbaren einen gemeinsamen geheimen Schlüssel. Das Besondere: Der Schlüssel selbst wird dabei nie verschickt. Das Verfahren heißt Diffie-Hellman und nutzt Public-Key-Kryptografie.</li>
+<li>Ab jetzt wird der gesamte HTTP-Verkehr mit diesem Schlüssel verschlüsselt. Dafür nutzt man ein schnelles symmetrisches Verfahren wie AES. Jede Veränderung unterwegs würde sofort auffallen.</li></ol>
+<p>TLS sorgt also für drei Dinge: Niemand kann mitlesen, niemand kann etwas verändern, und du weißt, mit welchem Server du sprichst.</p>""",
+ example="<p>Du loggst dich im öffentlichen WLAN bei deiner Bank ein. Ohne HTTPS könnte jeder im selben Netz dein Passwort mitlesen. Mit HTTPS sieht ein Lauscher nur, dass du mit der Bank verbunden bist. Was du schickst, bleibt geheim.</p>",
+ mis=["<strong>„Das Schloss heißt, die Seite ist vertrauenswürdig.“</strong> Es zeigt nur, dass die Verbindung zu dieser Domain verschlüsselt ist. Auch Betrüger können Zertifikate bekommen.",
+      "<strong>„HTTPS verbirgt, welche Seite ich besuche.“</strong> Der Domainname ist meist trotzdem sichtbar, zum Beispiel über DNS.",
+      "<strong>„HTTPS macht Seiten langsam.“</strong> Das moderne TLS 1.3 braucht beim Verbindungsaufbau nur einen zusätzlichen Hin- und Rückweg. Das merkst du kaum."],
  quiz=[Q("Welchen Standardport nutzt HTTPS?",["80","22","443","53"],2,"HTTPS nutzt Port 443."),
        Q("Was beweist das Zertifikat?",["Die Seite ist ehrlich","Der Server ist für die Domain berechtigt","Die Seite ist schnell","Der Nutzer ist eingeloggt"],1,"Ein gültiges Zertifikat beweist, dass der Server für diese Domain berechtigt ist.")]))
 
@@ -145,15 +147,15 @@ with socket.create_connection(("127.0.0.1", 5050)) as c:          # SYN → SYN-
        Q("What does TCP do with lost data?",["Ignores it","Re-sends it","Encrypts it","Sends it to DNS"],1,"Unacknowledged data is retransmitted.")]),
  de=dict(title="TCP",term="TCP",aliases=["TCP","Transmission Control Protocol","TCP-Verbindung","TCP-Verbindungen"],
  short="Ein zuverlässiges Transportprotokoll: alle Daten kommen an, in Reihenfolge, ohne Duplikate.",
- simple="<p>TCP ist ein Einschreiben-Dienst für Daten. Es prüft zuerst, ob die Gegenseite bereit ist, nummeriert jedes Stück, wartet auf Bestätigung und sendet Verlorenes erneut. Langsamer als UDP – aber nichts geht verloren.</p>",
- internals="""<p><strong>Verbindungsaufbau:</strong> ein Drei-Wege-Handshake – <code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>.</p>
-<p><strong>Zuverlässigkeit:</strong> Jedes Byte hat eine Sequenznummer; der Empfänger schickt Bestätigungen (ACKs). Fehlende Daten werden nach einem Timeout neu gesendet, vertauschte neu sortiert.</p>
-<p><strong>Fluss- und Staukontrolle:</strong> Der Sender passt sein Tempo an den Puffer des Empfängers und die Netzlast an – darum werden Downloads allmählich schneller.</p>
-<p>Eine Verbindung wird durch Quell-IP-Adresse + Port und Ziel-IP + Port bestimmt. HTTP/1.1, HTTP/2, SSH und E-Mail nutzen TCP.</p>""",
- example="<p>Download einer 1-GB-Datei: Unterwegs gehen Pakete verloren, aber TCP sendet sie still neu – die Datei auf deiner Festplatte ist Byte für Byte identisch mit dem Original.</p>",
- mis=["<strong>„TCP ist immer besser als UDP.“</strong> Bei Live-Video oder Spielen verursacht das Warten auf neu gesendete Daten Ruckler.",
-      "<strong>„TCP sendet Nachrichten.“</strong> Es sendet einen Bytestrom; Anwendungen müssen Nachrichtengrenzen selbst markieren.",
-      "<strong>„Der Handshake verschlüsselt die Verbindung.“</strong> Nein – Verschlüsselung kommt von TLS obendrauf."],
+ simple="<p>TCP funktioniert wie ein Einschreiben bei der Post. Bevor es losgeht, wird geprüft, ob der Empfänger bereit ist. Jedes Datenstück bekommt eine Nummer, und der Empfänger bestätigt, was angekommen ist. Fehlt etwas, wird es noch einmal geschickt.</p><p>Das ist etwas langsamer als UDP. Dafür geht nichts verloren, und alles kommt in der richtigen Reihenfolge an.</p>",
+ internals="""<p><strong>Verbindungsaufbau:</strong> Zuerst gibt es einen Drei-Wege-Handshake. Der Client schickt <code>SYN</code> („Können wir reden?“), der Server antwortet mit <code>SYN-ACK</code> („Ja, bereit“), und der Client bestätigt mit <code>ACK</code>.</p>
+<p><strong>Zuverlässigkeit:</strong> Jedes Byte hat eine Nummer, die Sequenznummer. Der Empfänger schickt Bestätigungen zurück, sogenannte ACKs. Kommt nach einer gewissen Zeit keine Bestätigung, schickt der Sender die Daten erneut. Kommen Daten in der falschen Reihenfolge an, sortiert der Empfänger sie wieder richtig.</p>
+<p><strong>Tempo anpassen:</strong> Der Sender richtet sich danach, wie viel der Empfänger verarbeiten kann und wie voll das Netz ist. Deshalb wird ein Download am Anfang oft erst nach und nach schneller.</p>
+<p>Eine Verbindung ist eindeutig durch vier Angaben bestimmt: IP-Adresse und Port des Absenders sowie IP-Adresse und Port des Empfängers. HTTP/1.1, HTTP/2, SSH und E-Mail nutzen TCP.</p>""",
+ example="<p>Du lädst eine 1 GB große Datei herunter. Unterwegs gehen immer wieder Pakete verloren. Davon merkst du nichts, denn TCP schickt sie einfach noch einmal. Am Ende ist die Datei auf deiner Festplatte Byte für Byte identisch mit dem Original.</p>",
+ mis=["<strong>„TCP ist immer besser als UDP.“</strong> Bei Videoanrufen oder Onlinespielen führt das Warten auf verlorene Daten zu Rucklern. Dort ist UDP oft besser.",
+      "<strong>„TCP verschickt einzelne Nachrichten.“</strong> TCP verschickt einen fortlaufenden Strom von Bytes. Wo eine Nachricht aufhört und die nächste anfängt, muss die Anwendung selbst festlegen.",
+      "<strong>„Der Handshake verschlüsselt die Verbindung.“</strong> Nein. Für die Verschlüsselung sorgt erst TLS, das auf TCP aufsetzt."],
  quiz=[Q("Welche Reihenfolge hat der TCP-Handshake?",["ACK, SYN, SYN-ACK","SYN, SYN-ACK, ACK","SYN, ACK, FIN","HALLO, OK, LOS"],1,"SYN → SYN-ACK → ACK."),
        Q("Was macht TCP mit verlorenen Daten?",["Ignoriert sie","Sendet sie erneut","Verschlüsselt sie","Schickt sie an DNS"],1,"Unbestätigte Daten werden erneut gesendet.")]))
 
@@ -184,13 +186,13 @@ print(data, sender)"""),
        Q("Which modern protocol builds on UDP?",["QUIC / HTTP/3","SSH","SMTP","FTP"],0,"QUIC (used by HTTP/3) runs on top of UDP.")]),
  de=dict(title="UDP",term="UDP",aliases=["UDP","User Datagram Protocol","Datagramm","Datagramme"],
  short="Ein leichtgewichtiges Transportprotokoll, das Pakete ohne Garantien sendet.",
- simple="<p>UDP ist wie Postkarten in den Briefkasten werfen: schnell und einfach, kein Warten – aber eine Karte kann zu spät, in falscher Reihenfolge oder gar nicht ankommen. Perfekt, wenn Tempo wichtiger ist als Perfektion.</p>",
- internals="""<p>Ein UDP-Datagramm hat nur einen 8-Byte-Header: Quellport, Zielport, Länge und Prüfsumme. Kein Handshake, keine Bestätigungen, kein erneutes Senden, keine Reihenfolge, keine Staukontrolle.</p>
-<p>Anwendungen, die etwas Zuverlässigkeit brauchen, bauen genau das obendrauf. Bekanntestes Beispiel ist QUIC, die Basis von HTTP/3: Es ergänzt Verschlüsselung, Reihenfolge pro Stream und schnelle Fehlerbehebung auf UDP.</p>
-<p>Typische Nutzer: DNS (eine kleine Frage, eine kleine Antwort), Videoanrufe, Onlinespiele, Livestreams, VPN-Tunnel.</p>""",
- example="<p>Im Videoanruf bedeutet ein verlorenes Paket einen winzigen Aussetzer von 20 ms. Mit TCP würde der ganze Stream einfrieren, bis das Paket neu gesendet ist – viel schlimmer im Live-Gespräch.</p>",
- mis=["<strong>„UDP ist unzuverlässig, also schlecht.“</strong> Es ist eine bewusste Abwägung; viele Echtzeit-Apps bevorzugen es.",
-      "<strong>„UDP ist immer schneller.“</strong> Es hat weniger Overhead, aber das Netz selbst ist gleich schnell.",
-      "<strong>„Moderner Webverkehr ist nur TCP.“</strong> HTTP/3 läuft über QUIC auf UDP."],
+ simple="<p>UDP ist wie das Einwerfen von Postkarten. Es geht schnell und einfach, und du wartest auf keine Bestätigung. Dafür kann eine Karte zu spät, in falscher Reihenfolge oder gar nicht ankommen.</p><p>Das klingt schlecht, ist aber perfekt, wenn Tempo wichtiger ist als Vollständigkeit.</p>",
+ internals="""<p>Ein UDP-Paket heißt Datagramm. Sein Kopf (Header) ist nur 8 Byte groß und enthält vier Angaben: Absender-Port, Ziel-Port, Länge und eine Prüfsumme. Es gibt keinen Handshake, keine Bestätigungen, kein erneutes Senden und keine feste Reihenfolge.</p>
+<p>Braucht eine Anwendung doch etwas Zuverlässigkeit, baut sie diese selbst auf UDP auf. Das bekannteste Beispiel ist QUIC, die Grundlage von HTTP/3. QUIC ergänzt Verschlüsselung, die richtige Reihenfolge und schnelles Nachsenden.</p>
+<p>Typische Einsatzgebiete sind DNS (eine kurze Frage, eine kurze Antwort), Videoanrufe, Onlinespiele, Livestreams und VPN-Verbindungen.</p>""",
+ example="<p>In einem Videoanruf geht ein Paket verloren. Mit UDP gibt es nur einen winzigen Aussetzer von etwa 20 Millisekunden, den du kaum bemerkst. Mit TCP würde das ganze Bild einfrieren, bis das fehlende Paket neu angekommen ist. In einem Live-Gespräch wäre das viel störender.</p>",
+ mis=["<strong>„UDP ist unzuverlässig, also schlecht.“</strong> Es ist eine bewusste Entscheidung. Viele Echtzeit-Anwendungen wollen genau dieses Verhalten.",
+      "<strong>„UDP ist immer schneller.“</strong> UDP hat weniger Verwaltungsaufwand. Das Netz selbst ist aber nicht schneller.",
+      "<strong>„Das Web läuft nur über TCP.“</strong> HTTP/3 läuft über QUIC und damit über UDP."],
  quiz=[Q("Was ist typisch für UDP?",["Drei-Wege-Handshake","Keine Zustellgarantie","Garantierte Reihenfolge","Pflicht-Verschlüsselung"],1,"UDP sendet ohne Garantien."),
        Q("Welches moderne Protokoll baut auf UDP auf?",["QUIC / HTTP/3","SSH","SMTP","FTP"],0,"QUIC (genutzt von HTTP/3) läuft auf UDP.")]))

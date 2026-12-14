@@ -31,16 +31,16 @@ print(resp.json()["content"])"""),
        Q("What happens to the parameters during inference?",["They are retrained","They stay fixed","They are deleted","They double"],1,"Parameters change only during training; inference just uses them.")]),
  de=dict(title="Große Sprachmodelle (LLMs)",term="LLM",aliases=["LLM","LLMs","Sprachmodell","Sprachmodelle","Sprachmodells","großes Sprachmodell"],
  short="Ein KI-Modell, das Text erzeugt, indem es den nächsten Token vorhersagt.",
- simple="<p>Ein LLM ist eine extrem gut trainierte Autovervollständigung. Es hat riesige Textmengen gelesen und gelernt, welches Wortstück meist als Nächstes kommt. Stellst du eine Frage, schreibt es die Antwort Stück für Stück – jedes Stück, weil es am besten zu allem davor passt.</p>",
- internals="""<ol><li>Dein Text wird in Tokens zerlegt, jeder Token wird zu einem Embedding-Vektor.</li>
-<li>Die Vektoren laufen durch Dutzende Transformer-Schichten. In jeder lässt Self-Attention jeden Token auf jeden anderen schauen, um den Kontext zu verstehen.</li>
-<li>Die letzte Schicht gibt für jeden möglichen nächsten Token eine Wahrscheinlichkeit aus.</li>
-<li>Ein Token wird gezogen (gesteuert durch die Temperatur), angehängt, und alles wiederholt sich – das nennt man autoregressive Erzeugung.</li></ol>
-<p>Das gesamte Wissen steckt in den Parametern – Milliarden Zahlen, die beim Training festgelegt werden. Bei der Inferenz bleiben sie unverändert.</p>""",
- example="<p>Ein Support-Chatbot bekommt „Meine Bestellung ist nicht angekommen“. Das LLM wurde nie auf genau diesen Satz programmiert – es erkennt das Muster aus dem Training, antwortet verständnisvoll und fragt nach der Bestellnummer. Mit Function Calling kann es die Bestellung dann in einem echten System nachschlagen.</p>",
- mis=["<strong>„Das LLM schlägt Antworten in einer Datenbank nach.“</strong> Nein – es erzeugt Text aus Mustern in seinen Parametern. Ohne RAG oder Tools hat es keine aktuellen Daten.",
-      "<strong>„Es versteht wie ein Mensch.“</strong> Es ist hervorragend bei Mustern, kann aber trotzdem überzeugt halluzinieren (Halluzination).",
-      "<strong>„Größer ist immer besser.“</strong> Kleinere Modelle sind schneller und billiger und mit gutem Prompting oft ausreichend."],
+ simple="<p>Stell dir die Autovervollständigung auf deinem Handy vor, nur tausendmal besser. Genau das ist ein LLM (Large Language Model, also ein großes Sprachmodell). Es hat beim Training riesige Mengen Text gelesen. Dabei hat es gelernt, welches Wortstück meistens als Nächstes kommt.</p><p>Wenn du eine Frage stellst, schreibt es die Antwort Stück für Stück. Jedes neue Stück wählt es so, dass es gut zu allem passt, was davor steht.</p>",
+ internals="""<ol><li>Dein Text wird in Tokens zerlegt, also in kleine Wortstücke. Jedes Token wird in ein Embedding umgewandelt, eine Liste von Zahlen.</li>
+<li>Diese Zahlen laufen durch viele Transformer-Schichten. In jeder Schicht schaut jedes Token auf alle anderen Tokens. Diesen Mechanismus nennt man Self-Attention. So versteht das Modell, wie die Wörter zusammenhängen.</li>
+<li>Am Ende berechnet das Modell für jedes mögliche nächste Token eine Wahrscheinlichkeit.</li>
+<li>Es wählt ein Token aus, hängt es an den Text an und beginnt von vorn. Die Temperatur steuert dabei, wie zufällig die Auswahl ist. Dieses Schritt-für-Schritt-Schreiben heißt autoregressive Erzeugung.</li></ol>
+<p>Alles, was das Modell weiß, steckt in seinen Parametern. Das sind Milliarden Zahlen, die beim Training eingestellt wurden. Wenn du das Modell benutzt, ändern sie sich nicht mehr.</p>""",
+ example="<p>Ein Kunde schreibt dem Support-Chatbot: „Meine Bestellung ist nicht angekommen.“ Niemand hat dem Modell genau diesen Satz beigebracht. Es kennt aber ähnliche Situationen aus dem Training. Also antwortet es freundlich und fragt nach der Bestellnummer. Mit Function Calling kann es die Bestellung danach sogar im echten Shop-System nachschlagen.</p>",
+ mis=["<strong>„Das LLM sucht die Antwort in einer Datenbank.“</strong> Nein. Es erzeugt den Text aus Mustern, die in seinen Parametern stecken. Aktuelle Daten kennt es nur, wenn man ihm welche gibt, zum Beispiel über RAG oder Tools.",
+      "<strong>„Es versteht alles wie ein Mensch.“</strong> Es erkennt Muster sehr gut. Trotzdem kann es Dinge erfinden und dabei völlig überzeugt klingen. Das nennt man Halluzination.",
+      "<strong>„Ein größeres Modell ist immer besser.“</strong> Kleinere Modelle sind schneller und günstiger. Mit einem guten Prompt reichen sie oft völlig aus."],
  quiz=[Q("Was sagt ein LLM grundsätzlich vorher?",["Den nächsten Token","Den Wahrheitswert des nächsten Satzes","Datenbankzeilen","Pixel"],0,"Ein LLM sagt immer den nächsten Token vorher; lange Antworten sind viele solcher Vorhersagen hintereinander."),
        Q("Was passiert mit den Parametern bei der Inferenz?",["Sie werden neu trainiert","Sie bleiben unverändert","Sie werden gelöscht","Sie verdoppeln sich"],1,"Parameter ändern sich nur beim Training; Inferenz nutzt sie nur.")]))
 
@@ -72,15 +72,20 @@ print(hidden)"""),
        Q("Why are activation functions needed?",["To speed up downloads","Without them all layers collapse into one linear function","To store data","To encrypt weights"],1,"Linear steps stacked together are still linear; non-linear activation functions let the network learn complex patterns.")]),
  de=dict(title="Neuronale Netze",term="Neuronales Netz",aliases=["neuronales Netz","neuronale Netz","neuronale Netze","neuronalen Netze","neuronalen Netzes","neuronalen Netzen"],
  short="Ein Netz einfacher Recheneinheiten, deren Verbindungsstärken aus Daten gelernt werden.",
- simple="<p>Ein neuronales Netz ist ein großes Netz winziger Rechner (Neuronen). Jedes schaut auf seine Eingaben, entscheidet, wie wichtig jede ist, und gibt eine Zahl weiter. Training stellt diese „wie wichtig“-Werte ein, bis das ganze Netz die richtigen Antworten liefert.</p>",
- internals="""<p>Neuronen sind in Schichten angeordnet: Eingabeschicht, mehrere versteckte Schichten und Ausgabeschicht. Jede Linie im Diagramm ist ein Gewicht. Jedes Neuron berechnet</p>
+ simple="<p>Ein neuronales Netz besteht aus sehr vielen winzigen Rechnern, den Neuronen. Jedes Neuron bekommt ein paar Zahlen, gewichtet sie und gibt eine neue Zahl weiter. Die Gewichte legen fest, wie wichtig jede Eingabe ist.</p><p>Beim Training werden diese Gewichte immer wieder ein kleines Stück angepasst. Irgendwann liefert das ganze Netz die richtigen Antworten.</p>",
+ internals="""<p>Die Neuronen sind in Schichten angeordnet. Vorne liegt die Eingabeschicht, hinten die Ausgabeschicht, dazwischen mehrere versteckte Schichten. Jede Linie im Diagramm steht für ein Gewicht. Ein einzelnes Neuron rechnet so:</p>
 <p><code>Ausgabe = Aktivierung(w₁·x₁ + w₂·x₂ + … + b)</code></p>
-<p>mit einem Bias <code>b</code> und einer Aktivierungsfunktion wie ReLU. Eine ganze Schicht ist eine Matrixmultiplikation – deshalb sind GPUs so nützlich.</p>
-<p>Lernen: Ein Vorwärtsdurchlauf macht eine Vorhersage, eine Verlustfunktion misst den Fehler, Backpropagation berechnet den Beitrag jedes Gewichts, und Gradientenabstieg verschiebt jedes Gewicht ein wenig. Millionenfach wiederholen.</p>""",
- example="<p>Handschrift-Ziffernerkennung: 784 Eingabeneuronen bekommen die Pixel eines 28×28-Bildes, versteckte Schichten erkennen Striche und Schleifen, und 10 Ausgabeneuronen liefern eine Wahrscheinlichkeit für jede Ziffer 0–9.</p>",
- mis=["<strong>„Es funktioniert wie ein Gehirn.“</strong> Es ist nur lose vom Gehirn inspiriert – eigentlich sind es sehr viele Multiplikationen und Additionen.",
-      "<strong>„Mehr Schichten helfen immer.“</strong> Tiefere Netze brauchen mehr Daten und Rechenleistung und können überanpassen.",
-      "<strong>„Man kann ablesen, was jedes Neuron tut.“</strong> Meist nicht – Wissen ist über viele Gewichte verteilt."],
+<p>Dabei ist <code>b</code> der Bias, ein zusätzlicher Verschiebewert. Die Aktivierungsfunktion, zum Beispiel ReLU, entscheidet, wie stark das Neuron „feuert“. Eine ganze Schicht zu berechnen ist mathematisch eine Matrixmultiplikation. Genau darin sind Grafikkarten (GPUs) besonders schnell.</p>
+<p>So lernt das Netz:</p>
+<ol><li><strong>Vorwärtsdurchlauf:</strong> Das Netz macht eine Vorhersage.</li>
+<li><strong>Verlustfunktion:</strong> Sie misst, wie falsch die Vorhersage war.</li>
+<li><strong>Backpropagation:</strong> Für jedes Gewicht wird berechnet, wie viel es zum Fehler beigetragen hat.</li>
+<li><strong>Gradientenabstieg:</strong> Jedes Gewicht wird ein kleines Stück in die bessere Richtung verschoben.</li></ol>
+<p>Das wiederholt sich millionenfach.</p>""",
+ example="<p>Ein klassisches Beispiel ist das Erkennen handgeschriebener Ziffern. Das Bild ist 28 × 28 Pixel groß, also gibt es 784 Eingabeneuronen, eines pro Pixel. Die versteckten Schichten erkennen nach und nach Striche, Bögen und Schleifen. Die 10 Ausgabeneuronen geben an, wie wahrscheinlich das Bild eine 0, 1, 2 … oder 9 zeigt.</p>",
+ mis=["<strong>„Es funktioniert wie ein Gehirn.“</strong> Das Gehirn war nur die grobe Inspiration. In Wirklichkeit sind es sehr viele Multiplikationen und Additionen.",
+      "<strong>„Mehr Schichten helfen immer.“</strong> Tiefere Netze brauchen mehr Daten und mehr Rechenleistung. Außerdem lernen sie leichter die Trainingsdaten auswendig, statt zu verallgemeinern.",
+      "<strong>„Man kann nachsehen, was jedes Neuron macht.“</strong> Meistens nicht. Das Wissen ist über sehr viele Gewichte verteilt."],
  quiz=[Q("Eine vollständig verbundene Schicht hat 4 Eingaben und 3 Neuronen. Wie viele Gewichte?",["7","12","3","64"],1,"Jedes der 3 Neuronen hat 4 Gewichte: 3 × 4 = 12 (plus 3 Biases)."),
        Q("Warum braucht man Aktivierungsfunktionen?",["Um Downloads zu beschleunigen","Ohne sie fallen alle Schichten zu einer linearen Funktion zusammen","Um Daten zu speichern","Um Gewichte zu verschlüsseln"],1,"Lineare Schritte hintereinander bleiben linear; nichtlineare Aktivierungsfunktionen erlauben komplexe Muster.")]))
 
@@ -115,14 +120,14 @@ print(tokenize("unbelievable"))   # [403, 7891, 481]"""),
        Q("Roughly how many tokens is 300 English words?",["About 40","About 400","About 3,000","Exactly 300"],1,"1 token ≈ ¾ word, so 300 words ≈ 400 tokens.")]),
  de=dict(title="Tokens",term="Token",aliases=["Token","Tokens","Tokenizer","Tokenisierung"],
  short="Ein kleines Textstück – oft ein Wortteil –, mit dem ein Sprachmodell arbeitet.",
- simple="<p>LLMs lesen keine Buchstaben oder ganzen Wörter, sondern Tokens – kleine Textstücke wie <code>un</code>, <code>glaub</code>, <code>lich</code>. Jedes Token hat eine Nummer. Das Modell sieht und erzeugt nur diese Nummern.</p>",
- internals="""<p>Ein Tokenizer wird vor dem Training gebaut, meist mit Byte-Pair-Encoding (BPE): Man startet mit einzelnen Zeichen und verschmilzt immer wieder das häufigste benachbarte Paar zu einem neuen Token, bis das Vokabular z. B. 50.000–200.000 Einträge hat.</p>
-<p>Häufige Wörter werden ein Token, seltene in mehrere zerlegt. Jede Token-ID wird dann in einer Embedding-Tabelle nachgeschlagen, um ihren Vektor zu bekommen.</p>
-<p>Faustregel: 1 Token ≈ ¾ englisches Wort. Deutsch und Code brauchen meist mehr Tokens pro Wort.</p>""",
- example="<p>API-Preise und das Kontextfenster werden in Tokens gezählt. Ein englischer Aufsatz mit 1.500 Wörtern hat etwa 2.000 Tokens – liegt das Limit bei 8.000 Tokens, müssen Prompt und Antwort darunter bleiben.</p>",
- mis=["<strong>„Ein Token = ein Wort.“</strong> Oft wird ein Wort in mehrere Tokens zerlegt; Leerzeichen und Satzzeichen zählen mit.",
-      "<strong>„Das Modell sieht Buchstaben.“</strong> Es sieht Token-IDs – deshalb ist Buchstabenzählen für LLMs überraschend schwer.",
-      "<strong>„Alle Sprachen kosten gleich viel.“</strong> Im Tokenizer unterrepräsentierte Sprachen brauchen mehr Tokens für dieselbe Bedeutung."],
+ simple="<p>Ein Sprachmodell liest keine einzelnen Buchstaben und auch keine ganzen Wörter. Es liest Tokens, also kleine Textstücke wie <code>un</code>, <code>glaub</code> und <code>lich</code>. Jedes Token hat eine feste Nummer. Das Modell sieht nur diese Nummern und gibt auch nur Nummern aus. Erst am Ende werden sie wieder in Text übersetzt.</p>",
+ internals="""<p>Bevor ein Modell trainiert wird, baut man einen Tokenizer. Meist nutzt man dafür Byte-Pair-Encoding (BPE). Man beginnt mit einzelnen Zeichen. Dann sucht man das Zeichenpaar, das am häufigsten nebeneinander steht, und macht daraus ein neues Token. Das wiederholt man, bis das Vokabular groß genug ist, oft 50.000 bis 200.000 Einträge.</p>
+<p>Deshalb sind häufige Wörter meist ein einziges Token. Seltene Wörter werden in mehrere Stücke zerlegt. Zu jeder Token-Nummer gehört ein Embedding, eine Liste von Zahlen, mit der das Modell weiterrechnet.</p>
+<p>Als Faustregel gilt: Ein Token ist etwa ein Dreiviertel eines englischen Wortes. Deutsche Texte und Programmcode brauchen meist mehr Tokens pro Wort.</p>""",
+ example="<p>Wenn du eine KI-API nutzt, zahlst du pro Token. Auch das Kontextfenster, also wie viel Text das Modell auf einmal sehen kann, wird in Tokens gemessen. Ein englischer Aufsatz mit 1.500 Wörtern hat ungefähr 2.000 Tokens. Liegt das Limit bei 8.000 Tokens, müssen deine Frage und die Antwort zusammen darunter bleiben.</p>",
+ mis=["<strong>„Ein Token ist ein Wort.“</strong> Oft wird ein Wort in mehrere Tokens zerlegt. Auch Leerzeichen und Satzzeichen zählen mit.",
+      "<strong>„Das Modell sieht Buchstaben.“</strong> Es sieht nur Token-Nummern. Deshalb fällt es Sprachmodellen überraschend schwer, Buchstaben in einem Wort zu zählen.",
+      "<strong>„Jede Sprache kostet gleich viel.“</strong> Sprachen, die beim Bau des Tokenizers selten vorkamen, brauchen mehr Tokens für denselben Inhalt. Sie sind also teurer."],
  quiz=[Q("Was gibt ein Tokenizer aus?",["Bilder","Eine Liste von Token-IDs","SQL-Abfragen","IP-Adressen"],1,"Ein Tokenizer verwandelt Text in eine Liste ganzzahliger Token-IDs."),
        Q("Etwa wie viele Tokens sind 300 englische Wörter?",["Etwa 40","Etwa 400","Etwa 3.000","Genau 300"],1,"1 Token ≈ ¾ Wort, also 300 Wörter ≈ 400 Tokens.")]))
 
@@ -152,12 +157,13 @@ print("total parameters:", total)   # 101,770"""),
        Q("About how much memory do a 7B model’s weights need in 16-bit?",["14 MB","14 GB","1.4 TB","7 KB"],1,"7 billion × 2 bytes ≈ 14 GB.")]),
  de=dict(title="Parameter",term="Parameter",aliases=["Parameter","Parametern","Parameters"],
  short="Die gelernten Zahlen (Gewichte und Biases) in einem Modell.",
- simple="<p>Parameter sind die verstellbaren Regler des Modells. Vor dem Training sind sie zufällig; das Training dreht jeden Regler milliardenfach ein kleines Stück, bis das Modell gute Antworten gibt. „Ein 70B-Modell“ heißt: 70 Milliarden solcher Regler.</p>",
- internals="""<p>In einem neuronalen Netz sind die Parameter die Gewichte aller Verbindungen und die Biases aller Neuronen. Bei einem LLM gehören auch die Embedding-Tabelle und die Attention-Matrizen des Transformers dazu.</p>
-<p>Training misst den Fehler mit einer Verlustfunktion und aktualisiert jeden Parameter per Backpropagation und Gradientenabstieg. Jeder Parameter ist eine Gleitkommazahl – 2 Byte bei 16 Bit, ein 7B-Modell braucht also etwa 14 GB nur für die Gewichte.</p>""",
- example="<p>Ein 7-Milliarden-Parameter-Modell auf dem Laptop: In 16 Bit braucht es ~14 GB Speicher. „Quantisiert“ auf 4 Bit schrumpft es auf ~4 GB und passt auf eine normale GPU – bei leichtem Qualitätsverlust.</p>",
- mis=["<strong>„Parameter speichern die Trainingstexte.“</strong> Sie speichern Muster, keine Kopien von Dokumenten.",
-      "<strong>„Parameter = Einstellungen wie die Temperatur.“</strong> Die Temperatur wählst du bei der Inferenz; Parameter werden gelernt.",
-      "<strong>„Mehr Parameter heißt immer klüger.“</strong> Datenqualität und Training zählen genauso."],
+ simple="<p>Parameter sind die Stellschrauben eines Modells. Am Anfang stehen sie zufällig. Beim Training wird jede Schraube immer wieder ein winziges Stück gedreht, bis das Modell gute Antworten gibt.</p><p>Wenn von einem „70B-Modell“ die Rede ist, heißt das: Es hat 70 Milliarden solcher Stellschrauben.</p>",
+ internals="""<p>In einem neuronalen Netz sind die Parameter die Gewichte aller Verbindungen und die Biases aller Neuronen. Bei einem LLM kommen noch die Embedding-Tabelle und die Attention-Matrizen des Transformers dazu.</p>
+<p>Beim Training misst eine Verlustfunktion, wie falsch das Modell liegt. Mit Backpropagation und Gradientenabstieg wird dann jeder Parameter ein kleines Stück verbessert.</p>
+<p>Jeder Parameter ist eine Kommazahl. Speichert man sie mit 16 Bit, braucht jede Zahl 2 Byte. Ein Modell mit 7 Milliarden Parametern braucht also allein für die Gewichte etwa 14 GB Speicher.</p>""",
+ example="<p>Du willst ein Modell mit 7 Milliarden Parametern auf deinem Laptop laufen lassen. In 16 Bit braucht es rund 14 GB Speicher, das ist für die meisten Grafikkarten zu viel. Man kann die Zahlen aber auf 4 Bit verkleinern. Das nennt man Quantisierung. Dann braucht das Modell nur noch rund 4 GB und läuft auf einer normalen Grafikkarte. Die Antworten werden dabei nur etwas schlechter.</p>",
+ mis=["<strong>„In den Parametern stehen die Trainingstexte.“</strong> Sie speichern Muster, keine Kopien der Dokumente.",
+      "<strong>„Parameter sind Einstellungen wie die Temperatur.“</strong> Die Temperatur stellst du beim Benutzen ein. Parameter werden beim Training gelernt.",
+      "<strong>„Mehr Parameter bedeuten automatisch ein klügeres Modell.“</strong> Gute Trainingsdaten und ein gutes Training sind genauso wichtig."],
  quiz=[Q("Was sind Parameter?",["Nutzereinstellungen","Gelernte Gewichte und Biases","Anzahl der Nutzer","API-Schlüssel"],1,"Parameter sind die gelernten Gewichte und Biases."),
        Q("Wie viel Speicher brauchen die Gewichte eines 7B-Modells in 16 Bit ungefähr?",["14 MB","14 GB","1,4 TB","7 KB"],1,"7 Milliarden × 2 Byte ≈ 14 GB.")]))

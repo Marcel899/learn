@@ -20,13 +20,14 @@ apt install -y docker.io                   # run apps in containers"""),
        Q("Who usually installs security updates on an unmanaged VPS?",["The provider","You","Nobody, it’s automatic","The DNS resolver"],1,"On an unmanaged VPS you are the administrator.")]),
  de=dict(title="VPS (Virtual Private Server)",term="VPS",aliases=["VPS","Virtual Private Server","virtueller privater Server","virtuellen Server"],
  short="Eine gemietete virtuelle Maschine auf einem geteilten physischen Server, mit voller Kontrolle über das Betriebssystem.",
- simple="<p>Ein VPS ist wie eine Mietwohnung in einem großen Haus: Das Haus (der physische Server) wird geteilt, aber deine Wohnung ist privat, hat einen eigenen Schlüssel, und du richtest sie ein, wie du willst. Du bekommst Root-Zugriff auf dein eigenes Linux-System für ein paar Euro im Monat.</p>",
- internals="""<p>Ein <strong>Hypervisor</strong> (z. B. KVM) teilt eine physische Maschine in mehrere virtuelle Maschinen. Jede VM bekommt einen festen Anteil an CPU, RAM und Festplatte und hat einen eigenen Kernel und ein eigenes Betriebssystem, isoliert von den Nachbarn.</p>
-<p>Du bekommst eine öffentliche IP-Adresse und verbindest dich per SSH. Ab dann bist du Administrator: Software installieren, Firewall einrichten, Updates und Backups. Im Vergleich zu Containern sind VMs schwerer, aber stärker isoliert.</p>""",
- example="<p>Ein Student mietet einen VPS mit 2 CPUs / 4 GB, zeigt seine Domain per A-Record im DNS darauf und betreibt seine Web-App in Docker hinter HTTPS – ein komplettes Produktiv-Setup für den Preis eines Kaffees im Monat.</p>",
- mis=["<strong>„Ein VPS wird für mich verwaltet.“</strong> Meist nicht – Updates, Sicherheit und Backups sind deine Aufgabe.",
-      "<strong>„Ein VPS ist ein eigener physischer Server.“</strong> Er teilt sich die Hardware mit anderen Kunden.",
-      "<strong>„Root-Login mit Passwort ist okay.“</strong> SSH-Schlüssel und einen Nicht-Root-Benutzer verwenden."],
+ simple="<p>Ein VPS (Virtual Private Server) ist wie eine Mietwohnung in einem großen Haus. Das Haus, also der echte Server, teilst du dir mit anderen. Deine Wohnung gehört aber nur dir. Du hast einen eigenen Schlüssel und richtest sie ein, wie du willst.</p><p>Für ein paar Euro im Monat bekommst du so dein eigenes Linux-System mit vollen Admin-Rechten.</p>",
+ internals="""<p>Ein Programm namens <strong>Hypervisor</strong> (zum Beispiel KVM) teilt einen echten Server in mehrere virtuelle Maschinen auf. Jede bekommt einen festen Anteil an Prozessor, Arbeitsspeicher und Festplatte. Jede hat ihr eigenes Betriebssystem und ist von den Nachbarn abgeschottet.</p>
+<p>Du bekommst eine öffentliche IP-Adresse und verbindest dich per SSH. Ab dann bist du der Administrator. Du installierst Software, richtest die Firewall ein und kümmerst dich um Updates und Backups.</p>
+<p>Im Vergleich zu Containern sind virtuelle Maschinen schwerer und starten langsamer. Dafür sind sie stärker voneinander getrennt.</p>""",
+ example="<p>Ein Student mietet einen VPS mit 2 Prozessorkernen und 4 GB Arbeitsspeicher. Im DNS lässt er seine Domain per A-Record auf den Server zeigen. Dort lässt er seine Web-App in Docker laufen, abgesichert mit HTTPS. Das ist ein komplettes, echtes Setup, und es kostet im Monat ungefähr so viel wie ein Kaffee.</p>",
+ mis=["<strong>„Der Anbieter kümmert sich um alles.“</strong> Meistens nicht. Updates, Sicherheit und Backups sind deine Aufgabe.",
+      "<strong>„Ein VPS ist ein eigener echter Server.“</strong> Du teilst dir die Hardware mit anderen Kunden.",
+      "<strong>„Als root mit Passwort einloggen ist okay.“</strong> Nutz lieber SSH-Schlüssel und einen normalen Benutzer ohne Admin-Rechte."],
  quiz=[Q("Was trennt VPS auf einer physischen Maschine?",["DNS","Ein Hypervisor","Ein CDN","JSON"],1,"Der Hypervisor erzeugt und isoliert die virtuellen Maschinen."),
        Q("Wer spielt bei einem unverwalteten VPS meist Sicherheitsupdates ein?",["Der Anbieter","Du","Niemand, das geht automatisch","Der DNS-Resolver"],1,"Bei einem unverwalteten VPS bist du der Administrator.")]))
 
@@ -63,14 +64,19 @@ server {                           # redirect plain HTTP to HTTPS
        Q("What is the main purpose of a CDN?",["Store passwords","Serve cached copies close to users","Compile code","Assign domains"],1,"CDNs reduce latency by serving from nearby edge servers.")]),
  de=dict(title="Hosting & Domains",term="Hosting",aliases=["Hosting","Webhosting","Hosting-Anbieter","Hoster","Domain","Domains","Domainname","Domainnamen","CDN","CDNs","Content Delivery Network"],
  short="Deine Website oder App auf einem Server betreiben, der aus dem Internet erreichbar ist.",
- simple="<p>Um eine Website online zu bringen, brauchst du drei Dinge: eine <strong>Domain</strong> (den Namen, gemietet bei einem Registrar), <strong>DNS</strong> (den Wegweiser vom Namen zum Server) und <strong>Hosting</strong> (einen Rechner, der deine Dateien speichert und rund um die Uhr Anfragen beantwortet). Ein CDN kann Kopien nah an deine Besucher bringen.</p>",
- internals="""<p><strong>Hosting-Arten:</strong> statisches Hosting (nur Dateien, z. B. GitHub Pages), Shared Hosting (viele Seiten auf einem Server), ein VPS (eigener virtueller Server), verwaltete Plattformen, die deinen Code ausführen, und Serverless-Funktionen.</p>
-<p><strong>Der Weg einer Anfrage:</strong> Besucher → DNS-Abfrage → (CDN-Edge) → Webserver wie nginx → deine App. Der Webserver beendet HTTPS mit einem TLS-Zertifikat.</p>
-<p><strong>CDN:</strong> Ein Content Delivery Network hält zwischengespeicherte Kopien auf Servern weltweit, senkt die Latenz und schützt den Ursprungsserver vor Lastspitzen.</p>""",
- example="<p>Diese Lern-App liegt auf GitHub Pages: statische Dateien, per HTTPS aus GitHubs CDN ausgeliefert, unter <code>marcel899.github.io</code>. Für eine eigene Domain braucht es nur einen DNS-Eintrag.</p>",
- mis=["<strong>„Mit einer Domain habe ich eine Website.“</strong> Eine Domain ist nur ein Name; Hosting brauchst du trotzdem.",
-      "<strong>„Statische Seiten können nicht interaktiv sein.“</strong> Sie können viel JavaScript ausführen – nur keinen Servercode.",
-      "<strong>„Ein CDN ist nur für große Firmen.“</strong> Viele Hoster bieten eines gratis an."],
+ simple="<p>Damit deine Website im Internet erreichbar ist, brauchst du drei Dinge:</p><ul><li>eine <strong>Domain</strong>: den Namen, den du bei einem Registrar mietest,</li><li><strong>DNS</strong>: den Wegweiser, der vom Namen zum Server führt,</li><li><strong>Hosting</strong>: einen Rechner, der deine Dateien speichert und rund um die Uhr Anfragen beantwortet.</li></ul><p>Optional kommt ein CDN dazu. Es legt Kopien deiner Seite auf Server in der Nähe deiner Besucher.</p>",
+ internals="""<p><strong>Arten von Hosting:</strong></p>
+<ul><li><strong>Statisches Hosting:</strong> Es werden nur fertige Dateien ausgeliefert, zum Beispiel bei GitHub Pages.</li>
+<li><strong>Shared Hosting:</strong> Viele Websites teilen sich einen Server.</li>
+<li><strong>VPS:</strong> Du bekommst einen eigenen virtuellen Server.</li>
+<li><strong>Verwaltete Plattformen:</strong> Du lädst deinen Code hoch, um den Rest kümmert sich der Anbieter.</li>
+<li><strong>Serverless:</strong> Einzelne Funktionen laufen nur dann, wenn sie aufgerufen werden.</li></ul>
+<p><strong>Weg einer Anfrage:</strong> Ein Besucher ruft deine Domain auf. DNS liefert die Adresse. Eventuell antwortet schon ein CDN-Server in der Nähe. Sonst geht die Anfrage an einen Webserver wie nginx und von dort an deine App. Der Webserver kümmert sich auch um HTTPS und das TLS-Zertifikat.</p>
+<p><strong>CDN:</strong> Ein Content Delivery Network speichert Kopien deiner Inhalte auf Servern auf der ganzen Welt. Dadurch laden Seiten schneller, und dein eigener Server bricht bei vielen Besuchern nicht zusammen.</p>""",
+ example="<p>Diese Lern-App liegt auf GitHub Pages. Es sind nur statische Dateien, die GitHub über sein CDN per HTTPS ausliefert, unter <code>marcel899.github.io</code>. Für eine eigene Domain bräuchte es nur einen zusätzlichen DNS-Eintrag.</p>",
+ mis=["<strong>„Wenn ich eine Domain habe, habe ich eine Website.“</strong> Die Domain ist nur der Name. Du brauchst trotzdem Hosting.",
+      "<strong>„Statische Seiten können nicht interaktiv sein.“</strong> Sie können viel JavaScript im Browser ausführen. Nur Code auf dem Server geht nicht.",
+      "<strong>„Ein CDN ist nur etwas für große Firmen.“</strong> Viele Hosting-Anbieter haben eines kostenlos dabei."],
  quiz=[Q("Was verbindet deine Domain mit deinem Server?",["Eine Firewall","Ein DNS-Eintrag","Eine JSON-Datei","Ein Docker-Image"],1,"DNS-Einträge (z. B. ein A-Record) zeigen von der Domain auf den Server."),
        Q("Wofür ist ein CDN hauptsächlich da?",["Passwörter speichern","Zwischengespeicherte Kopien nah bei Nutzern ausliefern","Code kompilieren","Domains vergeben"],1,"CDNs senken die Latenz durch nahe Edge-Server.")]))
 
@@ -97,13 +103,18 @@ df -h && free -h         # disk and memory usage"""),
        Q("What does sudo do?",["Deletes files","Runs one command with admin rights","Starts the GUI","Encrypts the disk"],1,"sudo runs a single command as root.")]),
  de=dict(title="Linux-Grundlagen",term="Linux",aliases=["Linux","Ubuntu","Debian","Distribution","Distributionen"],
  short="Das Open-Source-Betriebssystem, auf dem die meisten Server, Container und die Cloud laufen.",
- simple="<p>Linux ist das Betriebssystem hinter fast jedem Server im Internet. Statt Symbole anzuklicken, tippen Administratoren Befehle in eine Shell. Klingt altmodisch, ist aber schnell, automatisierbar und funktioniert per SSH von überall gleich.</p>",
- internals="""<p>Der <strong>Kernel</strong> verwaltet Hardware, Prozesse, Speicher, Dateien und das Netzwerk. Alles andere – Shell, Werkzeuge, Server – läuft darüber im User Space. Eine <strong>Distribution</strong> (Ubuntu, Debian, Fedora …) bündelt Kernel, Werkzeuge und einen Paketmanager (<code>apt</code>, <code>dnf</code>).</p>
-<p>Kernideen: <strong>Alles ist eine Datei</strong> in einem Baum ab <code>/</code>; jede Datei hat <strong>Rechte</strong> für Besitzer, Gruppe und andere (Lesen/Schreiben/Ausführen); der Benutzer <code>root</code> darf alles, darum nutzt man <code>sudo</code> für einzelne Admin-Befehle; Dienste verwaltet <code>systemd</code>; Logs liegen in <code>/var/log</code>.</p>""",
- example="<p>Eine Website ist down. Du verbindest dich per SSH mit dem Server, startest <code>systemctl status nginx</code>, siehst den Absturz, liest den Grund in <code>/var/log/nginx/error.log</code> (ein Tippfehler in der Konfiguration), korrigierst ihn und startest neu – in zwei Minuten vom Laptop aus.</p>",
- mis=["<strong>„Linux ist nur für Experten.“</strong> Ein Dutzend Befehle deckt die meiste Serverarbeit ab.",
-      "<strong>„Immer als root arbeiten.“</strong> Ein falscher Befehl kann das System löschen – normalen Benutzer und sudo nutzen.",
-      "<strong>„Docker-Container sind kein Linux.“</strong> Sie nutzen den Linux-Kernel des Hosts."],
+ simple="<p>Linux ist das Betriebssystem, auf dem fast alle Server im Internet laufen. Statt mit der Maus auf Symbole zu klicken, tippen Admins Befehle in eine Shell, also in ein Textfenster.</p><p>Das wirkt altmodisch, hat aber große Vorteile. Es geht schnell, man kann alles automatisieren, und per SSH funktioniert es von überall aus genau gleich.</p>",
+ internals="""<p>Das Herz von Linux ist der <strong>Kernel</strong>. Er verwaltet die Hardware, laufende Programme, den Speicher, Dateien und das Netzwerk. Alles andere, also Shell, Werkzeuge und Server-Programme, läuft darüber.</p>
+<p>Eine <strong>Distribution</strong> wie Ubuntu, Debian oder Fedora bündelt den Kernel mit Werkzeugen und einem Paketmanager. Mit dem Paketmanager (<code>apt</code> oder <code>dnf</code>) installierst du Software.</p>
+<p>Ein paar Grundideen solltest du kennen:</p>
+<ul><li><strong>Alles ist eine Datei.</strong> Alles liegt in einem einzigen Verzeichnisbaum, der bei <code>/</code> beginnt.</li>
+<li><strong>Rechte:</strong> Für jede Datei ist festgelegt, wer sie lesen, ändern oder ausführen darf.</li>
+<li><strong>root</strong> ist der Admin und darf alles. Deshalb arbeitet man als normaler Benutzer und setzt nur bei Bedarf <code>sudo</code> vor einen Befehl.</li>
+<li><code>systemd</code> startet und überwacht Dienste. Protokolle (Logs) findest du in <code>/var/log</code>.</li></ul>""",
+ example="<p>Deine Website ist plötzlich nicht erreichbar. Du verbindest dich per SSH mit dem Server und tippst <code>systemctl status nginx</code>. Du siehst, dass der Webserver abgestürzt ist. In <code>/var/log/nginx/error.log</code> findest du den Grund: ein Tippfehler in der Konfiguration. Du korrigierst ihn und startest nginx neu. Nach zwei Minuten läuft alles wieder, und du hast dafür nur deinen Laptop gebraucht.</p>",
+ mis=["<strong>„Linux ist nur was für Profis.“</strong> Mit etwa einem Dutzend Befehlen erledigst du schon den Großteil der Serverarbeit.",
+      "<strong>„Ich arbeite einfach immer als root.“</strong> Ein einziger falscher Befehl kann dann das ganze System löschen. Arbeite als normaler Benutzer und nutze sudo.",
+      "<strong>„Docker-Container haben nichts mit Linux zu tun.“</strong> Container nutzen den Linux-Kernel des Rechners, auf dem sie laufen."],
  quiz=[Q("Welcher Befehl listet Dateien mit Rechten?",["ls -la","cd ..","pwd","ping"],0,"ls -la zeigt alle Dateien mit Details."),
        Q("Was macht sudo?",["Löscht Dateien","Führt einen Befehl mit Admin-Rechten aus","Startet die Oberfläche","Verschlüsselt die Festplatte"],1,"sudo führt einen einzelnen Befehl als root aus.")]))
 
@@ -137,16 +148,16 @@ ssh -L 8080:localhost:80 myvps              # tunnel: local 8080 → server's po
        Q("Which port does SSH use by default?",["22","80","443","53"],0,"SSH uses TCP port 22.")]),
  de=dict(title="SSH (Secure Shell)",term="SSH",aliases=["SSH","Secure Shell","SSH-Schlüssel"],
  short="Ein verschlüsseltes Protokoll, um sich auf entfernten Rechnern anzumelden und sie zu steuern.",
- simple="<p>SSH gibt dir ein Terminal auf einem weit entfernten Rechner, als säßest du davor – durch einen verschlüsselten Tunnel, den niemand lesen kann. Statt mit Passwort weist du dich meist mit einem Schlüsselpaar aus.</p>",
- internals="""<ol><li>Der Client öffnet eine TCP-Verbindung zu Port 22.</li>
-<li>Der Server weist sich mit seinem Host-Schlüssel aus (du bestätigst den Fingerabdruck einmal; er landet in <code>known_hosts</code>).</li>
-<li>Beide Seiten führen einen Schlüsselaustausch durch und erzeugen Sitzungsschlüssel – alles danach ist verschlüsselt.</li>
-<li>Du authentifizierst dich: Der Server hat deinen <strong>öffentlichen Schlüssel</strong> in <code>~/.ssh/authorized_keys</code> und lässt dich eine Aufgabe mit deinem <strong>privaten Schlüssel</strong> signieren, der deinen Laptop nie verlässt (Public-Key-Kryptografie).</li></ol>
-<p>SSH kann auch Dateien kopieren (<code>scp</code>, <code>sftp</code>) und Ports weiterleiten (Tunnel).</p>""",
- example="<p>Du spielst ein Update auf deinen VPS: <code>ssh myvps</code>, <code>git pull</code>, <code>docker compose up -d</code>. Danach schaltest du Passwort-Logins in <code>/etc/ssh/sshd_config</code> ab – Bots, die Passwörter raten, kommen nicht weiter.</p>",
- mis=["<strong>„Meinen privaten Schlüssel kann ich teilen.“</strong> Niemals – wer ihn hat, kann sich als du anmelden. Nur den öffentlichen teilen.",
-      "<strong>„Passwörter sind so gut wie Schlüssel.“</strong> Schlüssel sind viel schwerer zu erraten oder abzufischen.",
-      "<strong>„Ein anderer Port macht SSH sicher.“</strong> Er reduziert Log-Rauschen, ist aber kein echter Schutz – Schlüssel und Firewall sind es."],
+ simple="<p>Mit SSH bekommst du ein Terminal auf einem weit entfernten Rechner. Es fühlt sich an, als würdest du direkt davor sitzen. Die Verbindung läuft durch einen verschlüsselten Tunnel, den niemand mitlesen kann.</p><p>Statt mit einem Passwort meldest du dich meistens mit einem Schlüsselpaar an.</p>",
+ internals="""<ol><li>Dein Rechner baut eine TCP-Verbindung zum Server auf Port 22 auf.</li>
+<li>Der Server weist sich mit seinem Host-Schlüssel aus. Beim ersten Mal bestätigst du dessen Fingerabdruck. Danach steht er in der Datei <code>known_hosts</code> und wird jedes Mal automatisch geprüft.</li>
+<li>Beide Seiten vereinbaren geheime Sitzungsschlüssel. Ab jetzt ist alles verschlüsselt.</li>
+<li>Jetzt meldest du dich an. Auf dem Server liegt dein <strong>öffentlicher Schlüssel</strong> in <code>~/.ssh/authorized_keys</code>. Der Server stellt dir eine Aufgabe, die du nur mit deinem <strong>privaten Schlüssel</strong> lösen kannst. Der private Schlüssel verlässt dabei nie deinen Laptop.</li></ol>
+<p>SSH kann noch mehr. Mit <code>scp</code> und <code>sftp</code> kopierst du Dateien. Außerdem kannst du Ports durch den Tunnel weiterleiten.</p>""",
+ example="<p>Du willst ein Update auf deinen VPS spielen. Du tippst <code>ssh myvps</code>, dann <code>git pull</code> und <code>docker compose up -d</code>. Danach schaltest du in <code>/etc/ssh/sshd_config</code> die Anmeldung per Passwort ab. Bots, die im Internet ständig Passwörter durchprobieren, haben dann keine Chance mehr.</p>",
+ mis=["<strong>„Meinen privaten Schlüssel kann ich weitergeben.“</strong> Niemals. Wer ihn hat, kann sich als du anmelden. Weitergeben darfst du nur den öffentlichen Schlüssel.",
+      "<strong>„Ein Passwort ist genauso gut wie ein Schlüssel.“</strong> Schlüssel sind viel schwerer zu erraten oder zu stehlen.",
+      "<strong>„Ein anderer Port macht SSH sicher.“</strong> Dann tauchen weniger Angriffsversuche in den Logs auf. Echten Schutz bieten aber nur Schlüssel und eine Firewall."],
  quiz=[Q("Welcher Schlüssel kommt auf den Server?",["Privater Schlüssel","Öffentlicher Schlüssel","Beide","Keiner"],1,"Der öffentliche kommt in authorized_keys; der private bleibt bei dir."),
        Q("Welchen Port nutzt SSH standardmäßig?",["22","80","443","53"],0,"SSH nutzt TCP-Port 22.")]))
 
@@ -178,13 +189,16 @@ CMD ["python", "-m", "http.server", "8000"]
        Q("What is an image?",["A running container","The blueprint a container is started from","A screenshot","A firewall rule"],1,"An image is the packaged template; a container is a running instance.")]),
  de=dict(title="Docker & Container",term="Docker",aliases=["Docker","Dockerfile","docker compose"],
  short="Ein Werkzeug, das eine App mit allem Nötigen in einen portablen Container packt.",
- simple="<p>Ein Container ist ein Schiffscontainer für Software: deine App plus genau die Bibliotheken und Einstellungen, die sie braucht, in einer versiegelten Kiste. Die Kiste läuft auf dem Laptop, einem VPS oder in der Cloud gleich – kein „bei mir funktioniert’s aber“ mehr.</p>",
- internals="""<p>Ein <strong>Dockerfile</strong> beschreibt, wie ein <strong>Image</strong> gebaut wird: Basissystem, installierte Pakete, dein Code, der Startbefehl. Jeder Schritt ist eine zwischengespeicherte Schicht.</p>
-<p>Ein <strong>Container</strong> ist eine laufende Instanz eines Images. Anders als eine VM bootet er keinen eigenen Kernel – er teilt sich den Linux-Kernel des Hosts. Die Isolation kommt von Kernel-Funktionen: <em>Namespaces</em> (eigene Prozessliste, eigenes Netzwerk, eigene Dateisicht) und <em>cgroups</em> (Grenzen für CPU und RAM). Deshalb starten Container in Millisekunden und brauchen wenig Speicher.</p>
-<p>Images werden über Registries geteilt; <code>docker compose</code> startet mehrere Container (App + Datenbank) zusammen.</p>""",
- example="<p>Die App eines Teams braucht Python 3.12, PostgreSQL und Redis. Mit einer <code>compose.yaml</code> startet jeder Entwickler <code>docker compose up</code> und hat in Sekunden den identischen Stack – und dieselben Images laufen produktiv auf dem VPS.</p>",
- mis=["<strong>„Ein Container ist eine kleine VM.“</strong> Er teilt den Host-Kernel; eine VM hat einen eigenen.",
-      "<strong>„Daten im Container bleiben erhalten.“</strong> Sie verschwinden mit dem Container, außer du nutzt ein Volume.",
-      "<strong>„Container sind automatisch sicher.“</strong> Die Isolation ist schwächer als bei VMs; nicht als root laufen lassen, Images aktuell halten."],
+ simple="<p>Ein Container ist wie ein Schiffscontainer für Software. Darin steckt deine App zusammen mit genau den Bibliotheken und Einstellungen, die sie braucht. Dieser Container läuft auf deinem Laptop, auf einem VPS und in der Cloud genau gleich.</p><p>Der Satz „Aber bei mir hat es funktioniert!“ fällt damit weg.</p>",
+ internals="""<p>Ein <strong>Dockerfile</strong> ist eine Bauanleitung. Darin steht, welches Grundsystem genutzt wird, welche Pakete installiert werden, wo dein Code hinkommt und mit welchem Befehl die App startet. Daraus baut Docker ein <strong>Image</strong>. Jeder Schritt wird als eigene Schicht gespeichert. Ändert sich nur ein Schritt, muss Docker nur diesen neu bauen.</p>
+<p>Ein <strong>Container</strong> ist ein laufendes Image. Anders als eine virtuelle Maschine startet er kein eigenes Betriebssystem. Er nutzt den Linux-Kernel des Rechners mit. Abgeschottet wird er durch zwei Funktionen des Kernels:</p>
+<ul><li><em>Namespaces</em> sorgen dafür, dass der Container nur seine eigenen Prozesse, sein eigenes Netzwerk und seine eigenen Dateien sieht.</li>
+<li><em>cgroups</em> begrenzen, wie viel Prozessor und Arbeitsspeicher er nutzen darf.</li></ul>
+<p>Deshalb startet ein Container in Sekundenbruchteilen und braucht wenig Speicher.</p>
+<p>Fertige Images teilt man über eine Registry, eine Art App-Store für Images. Mit <code>docker compose</code> startest du mehrere Container gemeinsam, zum Beispiel deine App und eine Datenbank.</p>""",
+ example="<p>Die App eines Teams braucht Python 3.12, eine PostgreSQL-Datenbank und Redis. Alles ist in einer Datei namens <code>compose.yaml</code> beschrieben. Jede Entwicklerin tippt <code>docker compose up</code> und hat nach wenigen Sekunden genau dieselbe Umgebung. Später laufen dieselben Images auch auf dem echten Server.</p>",
+ mis=["<strong>„Ein Container ist eine kleine virtuelle Maschine.“</strong> Ein Container nutzt den Kernel des Rechners mit. Eine virtuelle Maschine hat ihr eigenes Betriebssystem.",
+      "<strong>„Daten im Container bleiben erhalten.“</strong> Sie verschwinden, wenn der Container gelöscht wird. Wichtige Daten gehören in ein Volume.",
+      "<strong>„Container sind automatisch sicher.“</strong> Sie sind weniger stark abgeschottet als virtuelle Maschinen. Lass sie nicht als root laufen und halte die Images aktuell."],
  quiz=[Q("Was teilt ein Container mit dem Host?",["Nichts","Den Kernel","Den Monitor","Die DNS-Einträge"],1,"Container teilen sich den Linux-Kernel des Hosts."),
        Q("Was ist ein Image?",["Ein laufender Container","Die Vorlage, aus der ein Container gestartet wird","Ein Screenshot","Eine Firewall-Regel"],1,"Ein Image ist die gepackte Vorlage; ein Container ist eine laufende Instanz.")]))

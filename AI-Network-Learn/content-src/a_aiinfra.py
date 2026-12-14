@@ -31,17 +31,21 @@ art("mcp","ai-infrastructure",("flow",["AI app (MCP client)","MCP protocol (JSON
        Q("Which message lists a server’s tools?",["tools/list","GET /index.html","SYN-ACK","SELECT * FROM tools"],0,"The client calls tools/list to discover available tools.")]),
  de=dict(title="MCP (Model Context Protocol)",term="MCP",aliases=["MCP","Model Context Protocol","MCP-Server","MCP-Client"],
  short="Ein offener Standard, um KI-Apps mit Tools und Datenquellen zu verbinden.",
- simple="<p>MCP ist wie USB-C für KI: Statt dass jede KI-App für jeden Dienst einen eigenen Anschluss baut, bietet ein Dienst einen MCP-Server an, und jede MCP-fähige App kann sich einstecken.</p>",
- internals="""<p>MCP hat drei Rollen: den <strong>Host</strong> (die KI-App, z. B. Chat oder IDE), den <strong>Client</strong> im Host und <strong>Server</strong>, die Fähigkeiten anbieten. Sie tauschen JSON-RPC-Nachrichten über stdio (lokaler Prozess) oder HTTP (entfernt) aus.</p>
-<p>Ein Server kann anbieten:</p>
-<ul><li><strong>Tools</strong> – Funktionen, die das Modell aufrufen darf (Function Calling).</li>
-<li><strong>Resources</strong> – Daten, die die App lesen kann (Dateien, Datenbankzeilen).</li>
-<li><strong>Prompts</strong> – wiederverwendbare Prompt-Vorlagen.</li></ul>
-<p>Beim Verbinden fragt der Client, was der Server anbietet (<code>tools/list</code>), und gibt die Tool-Beschreibungen an das LLM. Ruft das Modell ein Tool auf, sendet der Client <code>tools/call</code> an den Server und gibt das Ergebnis zurück. Entfernte Server nutzen OAuth zur Authentifizierung.</p>""",
- example="<p>Eine Entwicklerin verbindet ihren KI-Assistenten mit einem GitHub-MCP-Server und einem Datenbank-MCP-Server. Nun fragt sie: „Welche offenen Issues erwähnen den Checkout-Fehler, und wie viele Bestellungen sind gestern fehlgeschlagen?“ – der Assistent ruft beide Server auf und kombiniert die Antworten.</p>",
- mis=["<strong>„MCP ist ein KI-Modell.“</strong> Es ist ein Protokoll – die Verkabelung zwischen Apps und Tools.",
-      "<strong>„MCP ersetzt APIs.“</strong> MCP-Server verpacken meist bestehende APIs.",
-      "<strong>„Jeder MCP-Server ist sicher.“</strong> Ein Server führt Code aus und bekommt Zugriff auf deine Daten – nur vertrauenswürdige nutzen."],
+ simple="<p>MCP (Model Context Protocol) ist so etwas wie USB-C für KI-Apps. Früher musste jede KI-App für jeden Dienst eine eigene Verbindung bauen. Mit MCP bietet ein Dienst einmal einen MCP-Server an. Danach kann sich jede App verbinden, die MCP versteht.</p>",
+ internals="""<p>Bei MCP gibt es drei Rollen:</p>
+<ul><li>Der <strong>Host</strong> ist die KI-App selbst, zum Beispiel ein Chatprogramm oder ein Code-Editor.</li>
+<li>Der <strong>Client</strong> läuft im Host und kümmert sich um die Verbindung.</li>
+<li>Die <strong>Server</strong> stellen Fähigkeiten bereit.</li></ul>
+<p>Client und Server schicken sich JSON-RPC-Nachrichten. Läuft der Server auf demselben Rechner, geht das über stdio. Läuft er woanders, geht es über HTTP.</p>
+<p>Ein Server kann drei Dinge anbieten:</p>
+<ul><li><strong>Tools:</strong> Funktionen, die das Modell aufrufen darf (siehe Function Calling).</li>
+<li><strong>Resources:</strong> Daten, die die App lesen kann, etwa Dateien oder Datenbankeinträge.</li>
+<li><strong>Prompts:</strong> fertige Vorlagen für häufige Aufgaben.</li></ul>
+<p>Beim Verbinden fragt der Client den Server, welche Tools es gibt (<code>tools/list</code>). Die Beschreibungen gibt er an das Sprachmodell weiter. Will das Modell ein Tool nutzen, schickt der Client <code>tools/call</code> an den Server und reicht das Ergebnis zurück. Server im Internet nutzen zur Anmeldung meist OAuth.</p>""",
+ example="<p>Eine Entwicklerin verbindet ihren KI-Assistenten mit einem GitHub-Server und einem Datenbank-Server. Dann fragt sie: „Welche offenen Issues erwähnen den Fehler beim Bezahlen, und wie viele Bestellungen sind gestern fehlgeschlagen?“ Der Assistent fragt beide Server ab und fasst die Ergebnisse in einer Antwort zusammen.</p>",
+ mis=["<strong>„MCP ist ein KI-Modell.“</strong> MCP ist ein Protokoll, also eine Vereinbarung, wie Apps und Tools miteinander reden.",
+      "<strong>„MCP ersetzt normale APIs.“</strong> Die meisten MCP-Server sind nur eine Hülle um eine bestehende API.",
+      "<strong>„Jeder MCP-Server ist sicher.“</strong> Ein Server führt Code aus und bekommt Zugriff auf deine Daten. Nutze nur Server, denen du vertraust."],
  quiz=[Q("Womit lässt sich MCP am besten vergleichen?",["Mit einer GPU","Mit einem universellen Anschluss (wie USB-C) für KI-Tools","Mit einer Firewall-Regel","Mit einem DNS-Eintrag"],1,"MCP standardisiert, wie KI-Apps sich mit Tools und Daten verbinden."),
        Q("Welche Nachricht listet die Tools eines Servers?",["tools/list","GET /index.html","SYN-ACK","SELECT * FROM tools"],0,"Der Client ruft tools/list auf, um verfügbare Tools zu finden.")]))
 
@@ -80,18 +84,18 @@ print(answer, [h.source for h in hits])                  # 4. show sources"""),
        Q("How are relevant chunks usually found?",["Random choice","Comparing embedding vectors","Alphabetical order","By file size"],1,"The question’s embedding is compared with chunk embeddings in a vector database.")]),
  de=dict(title="RAG (Retrieval-Augmented Generation)",term="RAG",aliases=["RAG","Retrieval-Augmented Generation"],
  short="Erst passende Dokumente suchen, dann das LLM damit antworten lassen.",
- simple="<p>RAG ist eine Prüfung mit offenem Buch für ein LLM. Vor der Antwort sucht das System in deinen Dokumenten die passendsten Abschnitte und legt sie in den Prompt. Das Modell antwortet dann aus diesen Abschnitten statt aus dem Gedächtnis.</p>",
- internals="""<p><strong>Vorbereitung (Indexierung):</strong> Dokumente werden in Abschnitte (Chunks) von einigen hundert Tokens zerlegt, jeder wird zu einem Embedding und in einer Vektordatenbank gespeichert.</p>
-<p><strong>Bei der Frage:</strong></p>
-<ol><li>Die Frage wird mit demselben Modell eingebettet.</li>
-<li>Die Vektordatenbank liefert die Abschnitte mit den ähnlichsten Vektoren (Kosinus-Ähnlichkeit), oft kombiniert mit Stichwortsuche.</li>
-<li>Die Abschnitte kommen in den Prompt, mit einer Anweisung wie „antworte nur aus diesem Kontext“.</li>
-<li>Das LLM schreibt die Antwort und nennt idealerweise die Quellen.</li></ol>
-<p>Die Qualität hängt stark von Chunk-Größe, Embedding-Modell und der Anzahl der Treffer (Top-k) im Kontextfenster ab.</p>""",
- example="<p>Ein Firmen-Chatbot beantwortet „Wie viele Urlaubstage habe ich?“, indem er den richtigen Absatz des Personalhandbuchs findet – und verlinkt. Ändert sich das Handbuch, wird nur neu indexiert; kein neues Training nötig.</p>",
- mis=["<strong>„RAG trainiert das Modell mit meinen Daten.“</strong> Nein – die Parameter ändern sich nicht; Dokumente landen nur im Prompt.",
-      "<strong>„RAG beseitigt Halluzinationen.“</strong> Es senkt sie stark, aber schlechte Suche führt trotzdem zu falschen Antworten (Halluzination).",
-      "<strong>„Einfach alle Dokumente in den Prompt.“</strong> Sie passen selten ins Kontextfenster, und Irrelevantes verschlechtert die Qualität."],
+ simple="<p>RAG (Retrieval-Augmented Generation) ist wie eine Prüfung, bei der das Buch erlaubt ist. Bevor das Sprachmodell antwortet, sucht das System in deinen Dokumenten die passenden Abschnitte heraus. Diese Abschnitte kommen mit in den Prompt. Das Modell antwortet dann auf Grundlage dieser Texte und nicht nur aus dem Gedächtnis.</p>",
+ internals="""<p><strong>Vorbereitung (einmalig):</strong> Die Dokumente werden in Abschnitte zerlegt, sogenannte Chunks. Jeder Chunk ist einige hundert Tokens lang. Für jeden Chunk wird ein Embedding berechnet und in einer Vektordatenbank gespeichert.</p>
+<p><strong>Bei jeder Frage:</strong></p>
+<ol><li>Auch die Frage wird in ein Embedding umgewandelt, mit demselben Modell wie die Dokumente.</li>
+<li>Die Vektordatenbank sucht die Chunks, deren Embeddings der Frage am ähnlichsten sind. Gemessen wird das meist mit der Kosinus-Ähnlichkeit. Oft kombiniert man das mit einer normalen Stichwortsuche.</li>
+<li>Die gefundenen Chunks kommen in den Prompt, zusammen mit einer Anweisung wie „Antworte nur mit Hilfe dieser Texte“.</li>
+<li>Das Sprachmodell schreibt die Antwort. Im besten Fall nennt es auch die Quellen.</li></ol>
+<p>Wie gut das klappt, hängt vor allem von drei Dingen ab: wie groß die Chunks sind, welches Embedding-Modell man nutzt und wie viele Treffer (Top-k) in das Kontextfenster kommen.</p>""",
+ example="<p>Ein Firmen-Chatbot bekommt die Frage: „Wie viele Urlaubstage habe ich?“ Er findet den passenden Absatz im Personalhandbuch, antwortet damit und verlinkt die Stelle. Wenn sich das Handbuch ändert, muss man es nur neu einlesen. Das Modell muss nicht neu trainiert werden.</p>",
+ mis=["<strong>„RAG trainiert das Modell mit meinen Daten.“</strong> Nein. Die Parameter bleiben gleich. Die Dokumente landen nur im Prompt.",
+      "<strong>„Mit RAG gibt es keine Halluzinationen mehr.“</strong> Es gibt deutlich weniger. Findet die Suche aber die falschen Abschnitte, kann die Antwort trotzdem falsch sein.",
+      "<strong>„Ich packe einfach alle Dokumente in den Prompt.“</strong> Das passt fast nie ins Kontextfenster. Außerdem machen unpassende Texte die Antworten schlechter."],
  quiz=[Q("Was ändert RAG am Modell?",["Seine Parameter","Nichts – es fügt gefundenen Text in den Prompt ein","Seinen Tokenizer","Seine GPU"],1,"RAG wirkt beim Prompt; das Modell selbst bleibt unverändert."),
        Q("Wie werden passende Abschnitte meist gefunden?",["Zufällig","Durch Vergleich von Embedding-Vektoren","Alphabetisch","Nach Dateigröße"],1,"Das Embedding der Frage wird in einer Vektordatenbank mit den Abschnitts-Embeddings verglichen.")]))
 
@@ -123,14 +127,14 @@ print(cosine(king, banana))   # ≈ 0.20 → unrelated"""),
        Q("Can you compare embeddings from two different models?",["Yes, always","No, only vectors from the same model are comparable","Only on Linux","Only in JSON"],1,"Different models create different vector spaces.")]),
  de=dict(title="Embeddings",term="Embedding",aliases=["Embedding","Embeddings","Embedding-Vektor","Embedding-Vektoren","Einbettung","Einbettungen"],
  short="Eine Zahlenliste, die die Bedeutung von Text (oder Bildern) darstellt, sodass Ähnliches nah beieinander liegt.",
- simple="<p>Ein Embedding verwandelt Bedeutung in Koordinaten. Texte über Ähnliches bekommen ähnliche Koordinaten – „günstige Flüge“ landet direkt neben „billige Flugtickets“, obwohl kein Wort gleich ist. So kann der Computer Bedeutung als Abstand messen.</p>",
- internals="""<p>Ein Embedding-Modell (ein neuronales Netz) bildet eine Eingabe auf einen Vektor mit z. B. 384–3.072 Zahlen ab. Es wird so trainiert, dass zusammengehörige Paare (Frage/Antwort, Bildunterschrift/Bild) nah und Unzusammenhängendes weit entfernt landet.</p>
-<p>Nähe misst man meist mit Kosinus-Ähnlichkeit: 1 = gleiche Richtung, 0 = unabhängig. In LLMs beginnt auch jeder Token als Embedding, das der Transformer mit Kontext verfeinert.</p>
-<p>Embeddings werden in Vektordatenbanken gespeichert und durchsucht – der Kern von RAG und semantischer Suche.</p>""",
- example="<p>Die Suche eines Onlineshops findet „wasserdichte Wanderschuhe“, wenn jemand „Schuhe für Bergtouren im Regen“ tippt – Stichwortsuche scheitert, Embedding-Suche klappt.</p>",
- mis=["<strong>„Jede Zahl bedeutet etwas Bestimmtes.“</strong> Einzelne Dimensionen sind selten deutbar; die Bedeutung steckt im ganzen Vektor.",
-      "<strong>„Embeddings verschiedener Modelle passen zusammen.“</strong> Nie mischen – nur Vektoren desselben Modells vergleichen.",
-      "<strong>„Embeddings sind dasselbe wie Tokens.“</strong> Tokens sind IDs; Embeddings sind die Vektoren, auf die diese IDs (oder ganze Texte) abgebildet werden."],
+ simple="<p>Ein Embedding verwandelt die Bedeutung eines Textes in eine Liste von Zahlen. Man kann sich das wie Koordinaten auf einer Landkarte vorstellen. Texte mit ähnlicher Bedeutung liegen nah beieinander.</p><p>„Günstige Flüge“ landet zum Beispiel direkt neben „billige Flugtickets“, obwohl kein einziges Wort gleich ist. So kann ein Computer Bedeutung als Abstand messen.</p>",
+ internals="""<p>Ein Embedding-Modell ist ein neuronales Netz. Es macht aus einem Text eine Liste mit zum Beispiel 384 bis 3.072 Zahlen, einen sogenannten Vektor. Beim Training lernt es, zusammengehörige Paare nah zusammenzulegen, etwa eine Frage und ihre Antwort. Texte ohne Zusammenhang legt es weit auseinander.</p>
+<p>Wie nah zwei Vektoren sind, misst man meist mit der Kosinus-Ähnlichkeit. Ein Wert von 1 heißt: Sie zeigen in dieselbe Richtung, die Bedeutung ist sehr ähnlich. Ein Wert von 0 heißt: Sie haben nichts miteinander zu tun. Auch in Sprachmodellen beginnt jedes Token als Embedding. Der Transformer reichert es dann mit dem Kontext an.</p>
+<p>Gespeichert und durchsucht werden Embeddings in Vektordatenbanken. Darauf bauen RAG und die semantische Suche auf, also die Suche nach Bedeutung statt nach Wörtern.</p>""",
+ example="<p>Jemand tippt in einem Onlineshop „Schuhe für Bergtouren im Regen“. Eine normale Stichwortsuche findet nichts, weil kein Produkt genau so heißt. Die Suche mit Embeddings findet trotzdem die „wasserdichten Wanderschuhe“, weil die Bedeutung passt.</p>",
+ mis=["<strong>„Jede Zahl im Vektor bedeutet etwas Bestimmtes.“</strong> Einzelne Zahlen kann man selten deuten. Die Bedeutung steckt im ganzen Vektor.",
+      "<strong>„Embeddings aus verschiedenen Modellen kann man vergleichen.“</strong> Nein. Vergleich nur Vektoren, die vom selben Modell stammen.",
+      "<strong>„Embeddings und Tokens sind dasselbe.“</strong> Ein Token ist nur eine Nummer. Ein Embedding ist der Zahlenvektor, der zu dieser Nummer oder zu einem ganzen Text gehört."],
  quiz=[Q("Was bedeutet eine Kosinus-Ähnlichkeit nahe 1?",["Sehr ähnliche Bedeutung","Unabhängig","Ein Fehler","Verschlüsselter Text"],0,"Nahe 1 = Vektoren zeigen in dieselbe Richtung = ähnliche Bedeutung."),
        Q("Kann man Embeddings zweier verschiedener Modelle vergleichen?",["Ja, immer","Nein, nur Vektoren desselben Modells sind vergleichbar","Nur unter Linux","Nur in JSON"],1,"Verschiedene Modelle erzeugen verschiedene Vektorräume.")]))
 
@@ -165,12 +169,13 @@ LIMIT 5;"""),
        Q("What does ANN stand for here?",["Approximate nearest neighbour","Automatic neural network","API name normaliser","Advanced network node"],0,"ANN indexes find approximately nearest vectors very quickly.")]),
  de=dict(title="Vektordatenbanken",term="Vektordatenbank",aliases=["Vektordatenbank","Vektordatenbanken","Vector Store"],
  short="Eine Datenbank, die Embeddings speichert und die ähnlichsten schnell findet.",
- simple="<p>Eine normale Datenbank beantwortet „gib mir die Zeile mit ID 7“. Eine Vektordatenbank beantwortet „gib mir die 5 Einträge, deren Bedeutung dem hier am nächsten ist“. Sie speichert Embeddings und findet sehr schnell die nächsten Nachbarn – unter Millionen.</p>",
- internals="""<p>Eine Anfrage mit jedem gespeicherten Vektor zu vergleichen ist bei großen Mengen zu langsam. Vektordatenbanken bauen einen <strong>Approximate-Nearest-Neighbour-Index (ANN)</strong> wie HNSW – einen geschichteten Graphen, in dem man von groben zu feinen Nachbarschaften springt – und finden fast perfekte Ergebnisse in Millisekunden.</p>
-<p>Jeder Vektor wird mit Metadaten (Quelle, Datum, Nutzer) gespeichert, damit man filtern kann („nur Dokumente aus 2026“). Ähnlichkeit ist Kosinus-Ähnlichkeit oder Skalarprodukt. Es gibt eigene Systeme und Erweiterungen wie pgvector für normale SQL-Datenbanken.</p>""",
- example="<p>Ein RAG-Chatbot über 200.000 Support-Artikel: Jeder Abschnitt ist ein Vektor. Pro Frage liefert die Datenbank in ~10 ms die 5 nächsten Abschnitte, gefiltert auf das Produkt des Kunden.</p>",
- mis=["<strong>„Sie ersetzt meine normale Datenbank.“</strong> Meist ergänzt sie sie – oder ist nur eine Erweiterung davon.",
-      "<strong>„Ergebnisse sind immer exakt die nächsten.“</strong> ANN tauscht ein wenig Genauigkeit gegen enorme Geschwindigkeit.",
-      "<strong>„Sie versteht Text.“</strong> Sie vergleicht nur Zahlen; das Verstehen kommt vom Embedding-Modell."],
+ simple="<p>Eine normale Datenbank beantwortet Fragen wie „Gib mir den Eintrag mit der Nummer 7“. Eine Vektordatenbank beantwortet eine andere Frage: „Gib mir die 5 Einträge, die inhaltlich am besten hierzu passen.“</p><p>Dafür speichert sie Embeddings. Selbst unter Millionen Einträgen findet sie die ähnlichsten in Sekundenbruchteilen.</p>",
+ internals="""<p>Man könnte eine Anfrage einfach mit jedem gespeicherten Vektor vergleichen. Bei großen Datenmengen dauert das aber viel zu lange. Vektordatenbanken bauen deshalb einen speziellen Suchindex, einen sogenannten ANN-Index (Approximate Nearest Neighbour). Ein verbreitetes Verfahren heißt HNSW. Es funktioniert wie eine Landkarte mit mehreren Zoomstufen: Man springt erst grob in die richtige Gegend und sucht dann immer genauer. So findet die Datenbank in Millisekunden fast perfekte Treffer.</p>
+<p>Zu jedem Vektor werden Zusatzinfos gespeichert, zum Beispiel Quelle, Datum oder Nutzer. Damit kann man filtern, etwa „nur Dokumente aus 2026“. Die Ähnlichkeit misst man mit der Kosinus-Ähnlichkeit oder dem Skalarprodukt.</p>
+<p>Es gibt eigenständige Vektordatenbanken. Es gibt aber auch Erweiterungen für normale SQL-Datenbanken, zum Beispiel pgvector für PostgreSQL.</p>""",
+ example="<p>Ein RAG-Chatbot soll 200.000 Support-Artikel kennen. Jeder Abschnitt dieser Artikel ist als Vektor gespeichert. Bei jeder Frage liefert die Datenbank in etwa 10 Millisekunden die 5 passendsten Abschnitte. Dabei filtert sie gleich auf das Produkt, das der Kunde besitzt.</p>",
+ mis=["<strong>„Sie ersetzt meine normale Datenbank.“</strong> Meistens ergänzt sie sie. Oft ist sie sogar nur eine Erweiterung der normalen Datenbank.",
+      "<strong>„Die Treffer sind immer exakt die ähnlichsten.“</strong> Ein ANN-Index ist minimal ungenau. Dafür ist er um ein Vielfaches schneller.",
+      "<strong>„Die Datenbank versteht Text.“</strong> Sie vergleicht nur Zahlen. Das Verstehen steckt im Embedding-Modell."],
  quiz=[Q("Was macht eine Vektordatenbank hauptsächlich?",["Passwörter speichern","Ähnlichste Embeddings schnell finden","Domainnamen auflösen","Python kompilieren"],1,"Ihre Aufgabe ist schnelle Ähnlichkeitssuche über Embeddings."),
        Q("Wofür steht ANN hier?",["Approximate Nearest Neighbour","Automatisches neuronales Netz","API-Namens-Normalisierer","Erweiterter Netzknoten"],0,"ANN-Indizes finden ungefähr nächste Vektoren sehr schnell.")]))
