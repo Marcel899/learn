@@ -107,6 +107,35 @@
   "content": "<p class=\"tip\">💡 <strong>In one sentence:</strong> [[dns|DNS]] is the Internet’s phone book – you know the name (<code>example.com</code>), DNS finds the number ([[ip-address|IP address]]).</p>\n<p>Computers connect using IP addresses like <code>93.184.216.34</code>; humans prefer names. DNS translates between them – in milliseconds, billions of times a day.</p>\n<h3>The lookup, step by step</h3>\n<ol>\n<li>Your device asks a [[resolver|recursive resolver]]: “IP of example.com?”</li>\n<li>The resolver asks a <strong>root server</strong> → “ask the <code>.com</code> servers”.</li>\n<li>It asks the <strong>TLD server</strong> for <code>.com</code> → “ask example.com’s name server”.</li>\n<li>The <strong>authoritative server</strong> answers with the record.</li>\n<li>The resolver returns it to you and caches it for its [[ttl|TTL]].</li>\n</ol>\n<h3>Record types</h3>\n<pre><code>A      → IPv4 address\nAAAA   → IPv6 address\nCNAME  → alias to another name\nMX     → mail server\nNS     → name server\nTXT    → free text</code></pre>\n<p>Reading a record: <code>example.com. 300 IN A 93.184.216.34</code> = name, TTL in seconds, class, type, value. See [[a-record|A record]] and [[cname|CNAME]].</p>"
  },
  {
+  "id": "neural-networks",
+  "title": "Neural Networks",
+  "image": "/images/neural-network.svg",
+  "keywords": [
+   "neural",
+   "network",
+   "neuron",
+   "layer",
+   "weight",
+   "bias",
+   "activation",
+   "backpropagation",
+   "deep learning"
+  ],
+  "related": [
+   "llm-basics"
+  ],
+  "glossary": [
+   "neuron",
+   "layer",
+   "weight",
+   "bias",
+   "activation",
+   "backpropagation",
+   "parameter"
+  ],
+  "content": "<p class=\"tip\">💡 <strong>In one sentence:</strong> a neural network is a huge web of tiny calculators – each one weighs its inputs, and training tunes those weights until the whole web gives the right answers.</p>\n<p>Neural networks are the foundation of modern AI – the [[transformer|transformer]] inside every [[llm|LLM]] is a special kind of neural network. The diagram shows the classic structure: data flows from left to right through [[layer|layers]] of [[neuron|neurons]].</p>\n<h3>The three kinds of layers</h3>\n<ul>\n<li><strong>Input nodes</strong> – receive the data, e.g. the 784 pixels of a 28×28 image.</li>\n<li><strong>Hidden nodes</strong> – several layers that turn raw data into ever more useful features.</li>\n<li><strong>Output nodes</strong> – the answer, e.g. 10 probabilities for the digits 0–9.</li>\n</ul>\n<h3>What one neuron computes</h3>\n<p>Each line in the diagram is a [[weight|weight]]. A neuron multiplies every input by its weight, adds them up, adds a [[bias|bias]] and applies an [[activation|activation function]]:</p>\n<pre><code>z = w₁·x₁ + w₂·x₂ + … + wₙ·xₙ + b\noutput = ReLU(z) = max(0, z)</code></pre>\n<p>A whole layer does this for all neurons at once as one matrix multiplication: <code>y = f(W·x + b)</code> – which is why GPUs, built for matrix maths, are perfect for AI.</p>\n<h3>How it learns</h3>\n<ol>\n<li><strong>Forward pass:</strong> feed an example in, get a prediction.</li>\n<li><strong>Loss:</strong> compare with the correct answer – how wrong was it?</li>\n<li>[[backpropagation|Backpropagation]]<strong>:</strong> compute how each weight contributed to the error.</li>\n<li><strong>Gradient descent:</strong> nudge all weights slightly to reduce the error. Repeat.</li>\n</ol>\n<p>The weights and biases are the network’s [[parameter|parameters]] – its entire “knowledge” is stored in these numbers.</p>"
+ },
+ {
   "id": "llm-basics",
   "title": "LLM Basics",
   "image": "/images/llm.svg",
@@ -123,6 +152,7 @@
    "temperature"
   ],
   "related": [
+   "neural-networks",
    "http"
   ],
   "glossary": [

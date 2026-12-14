@@ -238,5 +238,74 @@
    "Höhere Temperatur glättet die Verteilung, unwahrscheinliche Tokens werden öfter gewählt.",
    "Niedrige Temperatur bevorzugt den wahrscheinlichsten Token (konservativer)."
   ]
+ },
+ {
+  "id": "mc-nn-hidden",
+  "title": "Versteckte Schichten",
+  "topicId": "neural-networks",
+  "difficulty": "easy",
+  "description": "Aufbau eines neuronalen Netzes.",
+  "type": "multiple-choice",
+  "question": "Was machen die versteckten Schichten eines neuronalen Netzes?",
+  "options": [
+   "Die Trainingsdaten speichern",
+   "Die Eingabe Schritt für Schritt in nützlichere Merkmale umwandeln",
+   "Das Ergebnis anzeigen",
+   "Die Daten verschlüsseln"
+  ],
+  "answer": 1,
+  "hints": [
+   "Sie liegen zwischen Eingabe und Ausgabe."
+  ],
+  "solution": [
+   "Versteckte Schichten wandeln Rohdaten in immer abstraktere Merkmale um (z. B. Kanten → Formen → Objekte).",
+   "Die Ausgabeschicht nutzt diese Merkmale für die Antwort."
+  ]
+ },
+ {
+  "id": "mc-nn-weights",
+  "title": "Gewichte zählen",
+  "topicId": "neural-networks",
+  "difficulty": "medium",
+  "description": "Vollständig verbundene Schichten.",
+  "type": "multiple-choice",
+  "question": "Eine vollständig verbundene Schicht hat 4 Eingaben und 3 Neuronen. Wie viele Gewichte hat sie (ohne Biases)?",
+  "options": [
+   "7",
+   "12",
+   "3",
+   "64"
+  ],
+  "answer": 1,
+  "hints": [
+   "Jede Eingabe ist mit jedem Neuron verbunden."
+  ],
+  "solution": [
+   "Jedes der 3 Neuronen hat ein Gewicht pro Eingabe: 4 Gewichte.",
+   "3 × 4 = 12 Gewichte. Plus 3 Biases = 15 Parameter insgesamt."
+  ]
+ },
+ {
+  "id": "mc-nn-activation",
+  "title": "Warum Aktivierungsfunktionen?",
+  "topicId": "neural-networks",
+  "difficulty": "hard",
+  "description": "Nichtlinearität.",
+  "type": "multiple-choice",
+  "question": "Warum braucht ein neuronales Netz nichtlineare Aktivierungsfunktionen wie ReLU?",
+  "options": [
+   "Damit Training auf CPUs schneller ist",
+   "Ohne sie wären alle Schichten zusammen nur eine einzige lineare Funktion",
+   "Um die Zahl der Gewichte zu senken",
+   "Um die Gewichte zu verschlüsseln"
+  ],
+  "answer": 1,
+  "hints": [
+   "Was passiert, wenn man mehrere lineare Funktionen hintereinander schaltet?"
+  ],
+  "solution": [
+   "Eine Kette linearer Funktionen bleibt linear: W₂(W₁x) = (W₂W₁)x.",
+   "Nichtlineare Aktivierungen erlauben Kurven und komplexe Muster."
+  ]
  }
 ]

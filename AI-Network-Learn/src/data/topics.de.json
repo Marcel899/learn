@@ -122,6 +122,38 @@
   "content": "<p class=\"tip\">💡 <strong>In einem Satz:</strong> [[dns|DNS]] ist das Telefonbuch des Internets – du kennst den Namen (<code>example.com</code>), DNS findet die Nummer ([[ip-address|IP-Adresse]]).</p>\n<p>Computer verbinden sich über IP-Adressen wie <code>93.184.216.34</code>; Menschen bevorzugen Namen. DNS übersetzt dazwischen – in Millisekunden, milliardenfach am Tag.</p>\n<h3>Die Abfrage Schritt für Schritt</h3>\n<ol>\n<li>Dein Gerät fragt einen [[resolver|rekursiven Resolver]]: „IP von example.com?“</li>\n<li>Der Resolver fragt einen <strong>Root-Server</strong> → „frag die <code>.com</code>-Server“.</li>\n<li>Er fragt den <strong>TLD-Server</strong> für <code>.com</code> → „frag den Nameserver von example.com“.</li>\n<li>Der <strong>autoritative Server</strong> antwortet mit dem Eintrag.</li>\n<li>Der Resolver gibt ihn dir und speichert ihn für seine [[ttl|TTL]].</li>\n</ol>\n<h3>Eintragstypen</h3>\n<pre><code>A      → IPv4-Adresse\nAAAA   → IPv6-Adresse\nCNAME  → Alias auf anderen Namen\nMX     → Mailserver\nNS     → Nameserver\nTXT    → freier Text</code></pre>\n<p>Einen Eintrag lesen: <code>example.com. 300 IN A 93.184.216.34</code> = Name, TTL in Sekunden, Klasse, Typ, Wert. Siehe [[a-record|A-Record]] und [[cname|CNAME]].</p>"
  },
  {
+  "id": "neural-networks",
+  "title": "Neuronale Netze",
+  "image": "/images/neural-network.svg",
+  "keywords": [
+   "neural",
+   "network",
+   "neuron",
+   "layer",
+   "weight",
+   "bias",
+   "activation",
+   "backpropagation",
+   "deep learning",
+   "neuronales netz",
+   "schicht",
+   "gewicht"
+  ],
+  "related": [
+   "llm-basics"
+  ],
+  "glossary": [
+   "neuron",
+   "layer",
+   "weight",
+   "bias",
+   "activation",
+   "backpropagation",
+   "parameter"
+  ],
+  "content": "<p class=\"tip\">💡 <strong>In einem Satz:</strong> Ein neuronales Netz ist ein riesiges Netz aus winzigen Rechnern – jeder gewichtet seine Eingaben, und Training stellt diese Gewichte ein, bis das ganze Netz die richtigen Antworten gibt.</p>\n<p>Neuronale Netze sind die Grundlage moderner KI – der [[transformer|Transformer]] in jedem [[llm|LLM]] ist eine besondere Art neuronales Netz. Das Diagramm zeigt den klassischen Aufbau: Daten fließen von links nach rechts durch [[layer|Schichten]] von [[neuron|Neuronen]].</p>\n<h3>Die drei Arten von Schichten</h3>\n<ul>\n<li><strong>Eingabeknoten</strong> – nehmen die Daten auf, z. B. die 784 Pixel eines 28×28-Bildes.</li>\n<li><strong>Versteckte Knoten</strong> – mehrere Schichten, die Rohdaten in immer nützlichere Merkmale umwandeln.</li>\n<li><strong>Ausgabeknoten</strong> – die Antwort, z. B. 10 Wahrscheinlichkeiten für die Ziffern 0–9.</li>\n</ul>\n<h3>Was ein Neuron berechnet</h3>\n<p>Jede Linie im Diagramm ist ein [[weight|Gewicht]]. Ein Neuron multipliziert jede Eingabe mit ihrem Gewicht, summiert, addiert einen [[bias|Bias]] und wendet eine [[activation|Aktivierungsfunktion]] an:</p>\n<pre><code>z = w₁·x₁ + w₂·x₂ + … + wₙ·xₙ + b\nAusgabe = ReLU(z) = max(0, z)</code></pre>\n<p>Eine ganze Schicht macht das für alle Neuronen gleichzeitig als eine Matrixmultiplikation: <code>y = f(W·x + b)</code> – deshalb sind GPUs, gebaut für Matrizenrechnung, ideal für KI.</p>\n<h3>Wie es lernt</h3>\n<ol>\n<li><strong>Vorwärtsdurchlauf:</strong> Beispiel hineingeben, Vorhersage erhalten.</li>\n<li><strong>Verlust:</strong> mit der richtigen Antwort vergleichen – wie falsch war es?</li>\n<li>[[backpropagation|Backpropagation]]<strong>:</strong> berechnen, wie jedes Gewicht zum Fehler beitrug.</li>\n<li><strong>Gradientenabstieg:</strong> alle Gewichte leicht anpassen, um den Fehler zu senken. Wiederholen.</li>\n</ol>\n<p>Gewichte und Biases sind die [[parameter|Parameter]] des Netzes – sein gesamtes „Wissen“ steckt in diesen Zahlen.</p>"
+ },
+ {
   "id": "llm-basics",
   "title": "LLM-Grundlagen",
   "image": "/images/llm.svg",
@@ -141,6 +173,7 @@
    "training"
   ],
   "related": [
+   "neural-networks",
    "http"
   ],
   "glossary": [

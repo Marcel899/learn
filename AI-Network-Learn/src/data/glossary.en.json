@@ -196,5 +196,41 @@
   "term": "Temperature",
   "definition": "A setting for how random the output is.",
   "details": "Before picking the next [[token|token]], the probabilities are reshaped. Low temperature (e.g. 0.2) sharpens them: the model almost always takes the most likely token – focused and repeatable. High temperature (e.g. 1.2) flattens them: unlikely tokens get a chance – creative but riskier. <strong>Top-p</strong> is a related knob that only samples from the most likely tokens covering p% of probability."
+ },
+ {
+  "id": "neuron",
+  "term": "Neuron (node)",
+  "definition": "A small unit that combines its inputs into one number.",
+  "details": "Each neuron takes the outputs of the previous [[layer|layer]], multiplies each by a [[weight|weight]], adds them up, adds a [[bias|bias]] and passes the result through an [[activation|activation function]]: <code>output = f(w₁x₁ + w₂x₂ + … + b)</code>. Alone it is simple; millions of them together can recognise faces or write text."
+ },
+ {
+  "id": "layer",
+  "term": "Layer",
+  "definition": "A column of neurons that work in parallel.",
+  "details": "The <strong>input layer</strong> receives the raw data (pixels, numbers, [[embedding|embeddings]]). <strong>Hidden layers</strong> transform it step by step into more abstract features – edges → shapes → objects. The <strong>output layer</strong> gives the result (e.g. one probability per class). In a <em>fully connected</em> layer every [[neuron|neuron]] is linked to every neuron of the previous layer. “Deep” learning simply means many hidden layers."
+ },
+ {
+  "id": "weight",
+  "term": "Weight",
+  "definition": "How strongly one connection counts.",
+  "details": "Every line between two [[neuron|neurons]] carries one weight. A large positive weight means “this input matters a lot and pushes up”, a negative one “pushes down”, near zero “ignore it”. Weights are the main [[parameter|parameters]] the network learns. A layer with 1000 inputs and 1000 neurons already has 1 million weights."
+ },
+ {
+  "id": "bias",
+  "term": "Bias",
+  "definition": "A learned offset added to a neuron’s sum.",
+  "details": "The bias shifts the threshold at which a [[neuron|neuron]] “fires”. Without it, a neuron whose inputs are all zero could only output <code>f(0)</code>. Think of it as the neuron’s default mood before looking at the inputs. Like [[weight|weights]], biases are learned during [[backpropagation|training]]."
+ },
+ {
+  "id": "activation",
+  "term": "Activation function",
+  "definition": "A non-linear function applied to each neuron’s sum.",
+  "details": "Common choices: <strong>ReLU</strong> <code>max(0, x)</code>, <strong>sigmoid</strong> (squashes to 0…1), <strong>tanh</strong> (−1…1), and <strong>softmax</strong> in the output [[layer|layer]] to turn scores into probabilities. Why needed? Stacking only linear steps would collapse into one single linear step – the network could only draw straight lines. Non-linearity lets it learn curves and complex patterns."
+ },
+ {
+  "id": "backpropagation",
+  "term": "Backpropagation",
+  "definition": "How a network figures out which weights to change.",
+  "details": "Training loop: (1) <strong>forward pass</strong> – compute the output; (2) a <strong>loss function</strong> measures how wrong it is; (3) <strong>backpropagation</strong> uses the chain rule to compute, for every [[weight|weight]] and [[bias|bias]], how much it contributed to the error (the gradient); (4) <strong>gradient descent</strong> nudges each one a little in the direction that lowers the loss. The step size is the <em>learning rate</em>. Repeat millions of times."
  }
 ]

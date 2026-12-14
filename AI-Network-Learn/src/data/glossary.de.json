@@ -196,5 +196,41 @@
   "term": "Temperatur",
   "definition": "Eine Einstellung, wie zufällig die Ausgabe ist.",
   "details": "Vor der Wahl des nächsten [[token|Tokens]] werden die Wahrscheinlichkeiten umgeformt. Niedrige Temperatur (z. B. 0,2) schärft sie: fast immer der wahrscheinlichste Token – fokussiert und wiederholbar. Hohe Temperatur (z. B. 1,2) glättet sie: unwahrscheinliche Tokens bekommen eine Chance – kreativ, aber riskanter. <strong>Top-p</strong> ist ein verwandter Regler, der nur aus den wahrscheinlichsten Tokens zieht, die zusammen p % ausmachen."
+ },
+ {
+  "id": "neuron",
+  "term": "Neuron (Knoten)",
+  "definition": "Eine kleine Einheit, die ihre Eingaben zu einer Zahl verrechnet.",
+  "details": "Jedes Neuron nimmt die Ausgaben der vorherigen [[layer|Schicht]], multipliziert jede mit einem [[weight|Gewicht]], summiert, addiert einen [[bias|Bias]] und schickt das Ergebnis durch eine [[activation|Aktivierungsfunktion]]: <code>Ausgabe = f(w₁x₁ + w₂x₂ + … + b)</code>. Allein ist es simpel; Millionen zusammen erkennen Gesichter oder schreiben Text."
+ },
+ {
+  "id": "layer",
+  "term": "Schicht (Layer)",
+  "definition": "Eine Spalte von Neuronen, die parallel arbeiten.",
+  "details": "Die <strong>Eingabeschicht</strong> bekommt die Rohdaten (Pixel, Zahlen, [[embedding|Embeddings]]). <strong>Versteckte Schichten</strong> formen sie Schritt für Schritt in abstraktere Merkmale um – Kanten → Formen → Objekte. Die <strong>Ausgabeschicht</strong> liefert das Ergebnis (z. B. eine Wahrscheinlichkeit pro Klasse). In einer <em>vollständig verbundenen</em> Schicht ist jedes [[neuron|Neuron]] mit jedem der vorherigen Schicht verbunden. „Deep“ Learning heißt einfach: viele versteckte Schichten."
+ },
+ {
+  "id": "weight",
+  "term": "Gewicht",
+  "definition": "Wie stark eine Verbindung zählt.",
+  "details": "Jede Linie zwischen zwei [[neuron|Neuronen]] trägt ein Gewicht. Großes positives Gewicht heißt „diese Eingabe zählt viel und drückt nach oben“, negatives „drückt nach unten“, nahe null „ignorieren“. Gewichte sind die wichtigsten [[parameter|Parameter]], die das Netz lernt. Eine Schicht mit 1000 Eingaben und 1000 Neuronen hat schon 1 Million Gewichte."
+ },
+ {
+  "id": "bias",
+  "term": "Bias",
+  "definition": "Ein gelernter Versatz, der zur Summe eines Neurons addiert wird.",
+  "details": "Der Bias verschiebt die Schwelle, ab der ein [[neuron|Neuron]] „feuert“. Ohne ihn könnte ein Neuron mit lauter Null-Eingaben nur <code>f(0)</code> ausgeben. Stell ihn dir als Grundstimmung des Neurons vor, bevor es die Eingaben ansieht. Wie [[weight|Gewichte]] werden Biases beim [[backpropagation|Training]] gelernt."
+ },
+ {
+  "id": "activation",
+  "term": "Aktivierungsfunktion",
+  "definition": "Eine nichtlineare Funktion auf der Summe jedes Neurons.",
+  "details": "Übliche: <strong>ReLU</strong> <code>max(0, x)</code>, <strong>Sigmoid</strong> (staucht auf 0…1), <strong>tanh</strong> (−1…1) und <strong>Softmax</strong> in der Ausgabe[[layer|schicht]], um Werte in Wahrscheinlichkeiten zu verwandeln. Warum nötig? Nur lineare Schritte hintereinander ergeben wieder einen einzigen linearen Schritt – das Netz könnte nur gerade Linien ziehen. Nichtlinearität erlaubt Kurven und komplexe Muster."
+ },
+ {
+  "id": "backpropagation",
+  "term": "Backpropagation",
+  "definition": "Wie ein Netz herausfindet, welche Gewichte es ändern muss.",
+  "details": "Trainingsschleife: (1) <strong>Vorwärtsdurchlauf</strong> – Ausgabe berechnen; (2) eine <strong>Verlustfunktion</strong> misst, wie falsch sie ist; (3) <strong>Backpropagation</strong> berechnet mit der Kettenregel für jedes [[weight|Gewicht]] und jeden [[bias|Bias]], wie viel es zum Fehler beitrug (den Gradienten); (4) <strong>Gradientenabstieg</strong> verschiebt jedes ein Stück in die Richtung, die den Verlust senkt. Die Schrittgröße ist die <em>Lernrate</em>. Millionenfach wiederholen."
  }
 ]

@@ -1,131 +1,311 @@
 [
-  {
-    "id": "http-get-users",
-    "title": "Fetch a list of users",
-    "topicId": "http",
-    "difficulty": "easy",
-    "description": "Build an HTTP request that retrieves all users from a REST API as JSON.",
-    "type": "http-builder",
-    "question": "Request the collection at /api/users on host api.example.com and ask for JSON.",
-    "answer": {"method": "GET", "path": "/api/users", "headers": {"Host": "api.example.com", "Accept": "application/json"}},
-    "response": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n[{\"id\":1,\"name\":\"Ada\"},{\"id\":2,\"name\":\"Linus\"}]",
-    "hints": ["Reading data uses the GET method.", "The Accept header tells the server which format you want."],
-    "solution": ["Use GET because you are reading data.", "Set the path to /api/users.", "Add Host: api.example.com (required in HTTP/1.1).", "Add Accept: application/json to request JSON.", "No body is needed for GET."]
+ {
+  "id": "http-get-users",
+  "title": "Fetch a list of users",
+  "topicId": "http",
+  "difficulty": "easy",
+  "description": "Build an HTTP request that retrieves all users from a REST API as JSON.",
+  "type": "http-builder",
+  "question": "Request the collection at /api/users on host api.example.com and ask for JSON.",
+  "answer": {
+   "method": "GET",
+   "path": "/api/users",
+   "headers": {
+    "Host": "api.example.com",
+    "Accept": "application/json"
+   }
   },
-  {
-    "id": "http-post-user",
-    "title": "Create a user",
-    "topicId": "http",
-    "difficulty": "medium",
-    "description": "Build an HTTP request that creates a new user with a JSON body.",
-    "type": "http-builder",
-    "question": "POST to /api/users on api.example.com, sending JSON {\"name\": \"Ada\"}.",
-    "answer": {"method": "POST", "path": "/api/users", "headers": {"Host": "api.example.com", "Content-Type": "application/json"}, "body": {"name": "Ada"}},
-    "response": "HTTP/1.1 201 Created\nLocation: /api/users/3\nContent-Type: application/json\n\n{\"id\":3,\"name\":\"Ada\"}",
-    "hints": ["Creating a resource is usually POST.", "Tell the server what you are sending with Content-Type.", "The body must be valid JSON."],
-    "solution": ["Method POST creates a resource.", "Path /api/users is the collection.", "Header Host: api.example.com.", "Header Content-Type: application/json describes the body.", "Body: {\"name\": \"Ada\"}. The server replies 201 Created."]
+  "response": "HTTP/1.1 200 OK\nContent-Type: application/json\n\n[{\"id\":1,\"name\":\"Ada\"},{\"id\":2,\"name\":\"Linus\"}]",
+  "hints": [
+   "Reading data uses the GET method.",
+   "The Accept header tells the server which format you want."
+  ],
+  "solution": [
+   "Use GET because you are reading data.",
+   "Set the path to /api/users.",
+   "Add Host: api.example.com (required in HTTP/1.1).",
+   "Add Accept: application/json to request JSON.",
+   "No body is needed for GET."
+  ]
+ },
+ {
+  "id": "http-post-user",
+  "title": "Create a user",
+  "topicId": "http",
+  "difficulty": "medium",
+  "description": "Build an HTTP request that creates a new user with a JSON body.",
+  "type": "http-builder",
+  "question": "POST to /api/users on api.example.com, sending JSON {\"name\": \"Ada\"}.",
+  "answer": {
+   "method": "POST",
+   "path": "/api/users",
+   "headers": {
+    "Host": "api.example.com",
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "name": "Ada"
+   }
   },
-  {
-    "id": "dns-a-record",
-    "title": "Look up an A record",
-    "topicId": "dns",
-    "difficulty": "easy",
-    "description": "Use the simulated zone below to answer a DNS lookup.",
-    "type": "dns-quiz",
-    "question": "Simulated zone:\nexample.com.      300  IN  A      93.184.216.34\nwww.example.com.  300  IN  CNAME  example.com.\nexample.com.      300  IN  MX     10 mail.example.com.\n\nWhat IPv4 address does the A record for example.com return?",
-    "answer": "93.184.216.34",
-    "hints": ["A records map names to IPv4 addresses.", "Look for the line with type A."],
-    "solution": ["Find the record with type A for example.com.", "Its value is 93.184.216.34.", "Clients cache this for the TTL of 300 seconds."]
-  },
-  {
-    "id": "dns-record-type",
-    "title": "Name that record type",
-    "topicId": "dns",
-    "difficulty": "easy",
-    "description": "Identify the DNS record type from its purpose.",
-    "type": "dns-quiz",
-    "question": "Which DNS record type tells other servers where to deliver email for a domain?",
-    "answer": "MX",
-    "acceptable": ["mx", "mx record"],
-    "hints": ["Its abbreviation stands for 'Mail eXchanger'."],
-    "solution": ["Email routing uses the MX (Mail Exchanger) record.", "It contains a priority and a mail host, e.g. 10 mail.example.com."]
-  },
-  {
-    "id": "dns-resolution-order",
-    "title": "Resolution order",
-    "topicId": "dns",
-    "difficulty": "medium",
-    "description": "Recall the order of servers in a DNS lookup.",
-    "type": "dns-quiz",
-    "question": "After the recursive resolver, which server is queried first? (root, tld or authoritative)",
-    "answer": "root",
-    "acceptable": ["root server", "root nameserver", "."],
-    "hints": ["It sits at the very top of the DNS hierarchy, represented by a dot."],
-    "solution": ["The resolver asks a root server first.", "The root refers it to the TLD server (.com).", "The TLD refers it to the authoritative server, which returns the answer."]
-  },
-  {
-    "id": "mc-stateless",
-    "title": "HTTP statelessness",
-    "topicId": "client-server",
-    "difficulty": "easy",
-    "description": "Check your understanding of client–server basics.",
-    "type": "multiple-choice",
-    "question": "What does it mean that HTTP is stateless?",
-    "options": ["Each request is independent of previous ones", "The server never stores any files", "Connections are encrypted", "Only GET requests are allowed"],
-    "answer": 0,
-    "hints": ["Think about whether the server remembers you between requests."],
-    "solution": ["Stateless means each request carries everything needed to process it.", "Sessions are added on top using cookies or tokens."]
-  },
-  {
-    "id": "mc-tcp-udp",
-    "title": "TCP or UDP?",
-    "topicId": "tcp-udp",
-    "difficulty": "easy",
-    "description": "Pick the right transport protocol.",
-    "type": "multiple-choice",
-    "question": "Which protocol performs a three-way handshake and guarantees in-order delivery?",
-    "options": ["UDP", "TCP", "DNS", "ICMP"],
-    "answer": 1,
-    "hints": ["SYN, SYN-ACK, ACK."],
-    "solution": ["TCP is connection-oriented and performs SYN → SYN-ACK → ACK.", "UDP has no handshake and no ordering guarantees."]
-  },
-  {
-    "id": "mc-status-404",
-    "title": "Status codes",
-    "topicId": "http",
-    "difficulty": "easy",
-    "description": "Interpret an HTTP status code.",
-    "type": "multiple-choice",
-    "question": "A server replies 404. What does it mean?",
-    "options": ["Success", "Redirect", "Resource not found", "Server crashed"],
-    "answer": 2,
-    "hints": ["4xx codes are client errors."],
-    "solution": ["404 Not Found: the requested resource does not exist.", "2xx = success, 3xx = redirect, 4xx = client error, 5xx = server error."]
-  },
-  {
-    "id": "mc-llm-token",
-    "title": "What is a token?",
-    "topicId": "llm-basics",
-    "difficulty": "easy",
-    "description": "LLM fundamentals.",
-    "type": "multiple-choice",
-    "question": "What is a token in an LLM?",
-    "options": ["A password for the API", "A subword unit of text mapped to an ID", "A single model weight", "A GPU core"],
-    "answer": 1,
-    "hints": ["Tokenizers like BPE split text into pieces."],
-    "solution": ["Text is split by a tokenizer into subword units.", "Each token maps to an integer ID and then to an embedding vector."]
-  },
-  {
-    "id": "mc-llm-temperature",
-    "title": "Temperature",
-    "topicId": "llm-basics",
-    "difficulty": "medium",
-    "description": "Sampling during inference.",
-    "type": "multiple-choice",
-    "question": "Raising the sampling temperature generally makes outputs…",
-    "options": ["More deterministic", "More varied / random", "Shorter", "Faster to compute"],
-    "answer": 1,
-    "hints": ["Temperature reshapes the probability distribution over next tokens."],
-    "solution": ["Higher temperature flattens the distribution, so less-likely tokens are picked more often.", "Lower temperature makes the model favour the most likely token (more conservative)."]
-  }
+  "response": "HTTP/1.1 201 Created\nLocation: /api/users/3\nContent-Type: application/json\n\n{\"id\":3,\"name\":\"Ada\"}",
+  "hints": [
+   "Creating a resource is usually POST.",
+   "Tell the server what you are sending with Content-Type.",
+   "The body must be valid JSON."
+  ],
+  "solution": [
+   "Method POST creates a resource.",
+   "Path /api/users is the collection.",
+   "Header Host: api.example.com.",
+   "Header Content-Type: application/json describes the body.",
+   "Body: {\"name\": \"Ada\"}. The server replies 201 Created."
+  ]
+ },
+ {
+  "id": "dns-a-record",
+  "title": "Look up an A record",
+  "topicId": "dns",
+  "difficulty": "easy",
+  "description": "Use the simulated zone below to answer a DNS lookup.",
+  "type": "dns-quiz",
+  "question": "Simulated zone:\nexample.com.      300  IN  A      93.184.216.34\nwww.example.com.  300  IN  CNAME  example.com.\nexample.com.      300  IN  MX     10 mail.example.com.\n\nWhat IPv4 address does the A record for example.com return?",
+  "answer": "93.184.216.34",
+  "hints": [
+   "A records map names to IPv4 addresses.",
+   "Look for the line with type A."
+  ],
+  "solution": [
+   "Find the record with type A for example.com.",
+   "Its value is 93.184.216.34.",
+   "Clients cache this for the TTL of 300 seconds."
+  ]
+ },
+ {
+  "id": "dns-record-type",
+  "title": "Name that record type",
+  "topicId": "dns",
+  "difficulty": "easy",
+  "description": "Identify the DNS record type from its purpose.",
+  "type": "dns-quiz",
+  "question": "Which DNS record type tells other servers where to deliver email for a domain?",
+  "answer": "MX",
+  "acceptable": [
+   "mx",
+   "mx record"
+  ],
+  "hints": [
+   "Its abbreviation stands for 'Mail eXchanger'."
+  ],
+  "solution": [
+   "Email routing uses the MX (Mail Exchanger) record.",
+   "It contains a priority and a mail host, e.g. 10 mail.example.com."
+  ]
+ },
+ {
+  "id": "dns-resolution-order",
+  "title": "Resolution order",
+  "topicId": "dns",
+  "difficulty": "medium",
+  "description": "Recall the order of servers in a DNS lookup.",
+  "type": "dns-quiz",
+  "question": "After the recursive resolver, which server is queried first? (root, tld or authoritative)",
+  "answer": "root",
+  "acceptable": [
+   "root server",
+   "root nameserver",
+   "."
+  ],
+  "hints": [
+   "It sits at the very top of the DNS hierarchy, represented by a dot."
+  ],
+  "solution": [
+   "The resolver asks a root server first.",
+   "The root refers it to the TLD server (.com).",
+   "The TLD refers it to the authoritative server, which returns the answer."
+  ]
+ },
+ {
+  "id": "mc-stateless",
+  "title": "HTTP statelessness",
+  "topicId": "client-server",
+  "difficulty": "easy",
+  "description": "Check your understanding of client–server basics.",
+  "type": "multiple-choice",
+  "question": "What does it mean that HTTP is stateless?",
+  "options": [
+   "Each request is independent of previous ones",
+   "The server never stores any files",
+   "Connections are encrypted",
+   "Only GET requests are allowed"
+  ],
+  "answer": 0,
+  "hints": [
+   "Think about whether the server remembers you between requests."
+  ],
+  "solution": [
+   "Stateless means each request carries everything needed to process it.",
+   "Sessions are added on top using cookies or tokens."
+  ]
+ },
+ {
+  "id": "mc-tcp-udp",
+  "title": "TCP or UDP?",
+  "topicId": "tcp-udp",
+  "difficulty": "easy",
+  "description": "Pick the right transport protocol.",
+  "type": "multiple-choice",
+  "question": "Which protocol performs a three-way handshake and guarantees in-order delivery?",
+  "options": [
+   "UDP",
+   "TCP",
+   "DNS",
+   "ICMP"
+  ],
+  "answer": 1,
+  "hints": [
+   "SYN, SYN-ACK, ACK."
+  ],
+  "solution": [
+   "TCP is connection-oriented and performs SYN → SYN-ACK → ACK.",
+   "UDP has no handshake and no ordering guarantees."
+  ]
+ },
+ {
+  "id": "mc-status-404",
+  "title": "Status codes",
+  "topicId": "http",
+  "difficulty": "easy",
+  "description": "Interpret an HTTP status code.",
+  "type": "multiple-choice",
+  "question": "A server replies 404. What does it mean?",
+  "options": [
+   "Success",
+   "Redirect",
+   "Resource not found",
+   "Server crashed"
+  ],
+  "answer": 2,
+  "hints": [
+   "4xx codes are client errors."
+  ],
+  "solution": [
+   "404 Not Found: the requested resource does not exist.",
+   "2xx = success, 3xx = redirect, 4xx = client error, 5xx = server error."
+  ]
+ },
+ {
+  "id": "mc-llm-token",
+  "title": "What is a token?",
+  "topicId": "llm-basics",
+  "difficulty": "easy",
+  "description": "LLM fundamentals.",
+  "type": "multiple-choice",
+  "question": "What is a token in an LLM?",
+  "options": [
+   "A password for the API",
+   "A subword unit of text mapped to an ID",
+   "A single model weight",
+   "A GPU core"
+  ],
+  "answer": 1,
+  "hints": [
+   "Tokenizers like BPE split text into pieces."
+  ],
+  "solution": [
+   "Text is split by a tokenizer into subword units.",
+   "Each token maps to an integer ID and then to an embedding vector."
+  ]
+ },
+ {
+  "id": "mc-llm-temperature",
+  "title": "Temperature",
+  "topicId": "llm-basics",
+  "difficulty": "medium",
+  "description": "Sampling during inference.",
+  "type": "multiple-choice",
+  "question": "Raising the sampling temperature generally makes outputs…",
+  "options": [
+   "More deterministic",
+   "More varied / random",
+   "Shorter",
+   "Faster to compute"
+  ],
+  "answer": 1,
+  "hints": [
+   "Temperature reshapes the probability distribution over next tokens."
+  ],
+  "solution": [
+   "Higher temperature flattens the distribution, so less-likely tokens are picked more often.",
+   "Lower temperature makes the model favour the most likely token (more conservative)."
+  ]
+ },
+ {
+  "id": "mc-nn-hidden",
+  "title": "Hidden layers",
+  "topicId": "neural-networks",
+  "difficulty": "easy",
+  "description": "Structure of a neural network.",
+  "type": "multiple-choice",
+  "question": "What do the hidden layers of a neural network do?",
+  "options": [
+   "Store the training data",
+   "Transform the input step by step into more useful features",
+   "Display the result to the user",
+   "Encrypt the data"
+  ],
+  "answer": 1,
+  "hints": [
+   "They sit between input and output."
+  ],
+  "solution": [
+   "Hidden layers turn raw input into increasingly abstract features (e.g. edges → shapes → objects).",
+   "The output layer then uses these features to produce the answer."
+  ]
+ },
+ {
+  "id": "mc-nn-weights",
+  "title": "Count the weights",
+  "topicId": "neural-networks",
+  "difficulty": "medium",
+  "description": "Fully connected layers.",
+  "type": "multiple-choice",
+  "question": "A fully connected layer has 4 inputs and 3 neurons. How many weights does it have (not counting biases)?",
+  "options": [
+   "7",
+   "12",
+   "3",
+   "64"
+  ],
+  "answer": 1,
+  "hints": [
+   "Every input is connected to every neuron."
+  ],
+  "solution": [
+   "Each of the 3 neurons has one weight per input: 4 weights.",
+   "3 × 4 = 12 weights. Plus 3 biases = 15 parameters in total."
+  ]
+ },
+ {
+  "id": "mc-nn-activation",
+  "title": "Why activation functions?",
+  "topicId": "neural-networks",
+  "difficulty": "hard",
+  "description": "Non-linearity.",
+  "type": "multiple-choice",
+  "question": "Why does a neural network need non-linear activation functions like ReLU?",
+  "options": [
+   "To make training faster on CPUs",
+   "Without them, all layers together would equal one single linear function",
+   "To reduce the number of weights",
+   "To encrypt the weights"
+  ],
+  "answer": 1,
+  "hints": [
+   "What happens if you chain several linear functions?"
+  ],
+  "solution": [
+   "A chain of linear functions is still linear: W₂(W₁x) = (W₂W₁)x.",
+   "Non-linear activations let the network model curves and complex patterns."
+  ]
+ }
 ]
