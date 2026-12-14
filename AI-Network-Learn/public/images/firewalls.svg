@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 150" role="img" aria-label="Internet traffic → Firewall rules: allow 443 ✓ · deny 3306 ✗ → Server">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#455a64"/></marker></defs>
+<rect x="10" y="35" width="203" height="80" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<text x="111" y="79" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#222">Internet traffic</text>
+<line x1="215" y1="75" x2="236" y2="75" stroke="#455a64" stroke-width="2" marker-end="url(#a)"/>
+<rect x="239" y="35" width="203" height="80" rx="10" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<text x="340" y="71" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#222">Firewall rules: allow 443</text>
+<text x="340" y="87" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#222">✓ · deny 3306 ✗</text>
+<line x1="443" y1="75" x2="464" y2="75" stroke="#455a64" stroke-width="2" marker-end="url(#a)"/>
+<rect x="467" y="35" width="203" height="80" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+<text x="569" y="79" text-anchor="middle" font-family="sans-serif" font-size="12.5" fill="#222">Server</text>
+</svg>

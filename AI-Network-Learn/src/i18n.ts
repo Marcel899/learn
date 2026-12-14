@@ -20,6 +20,11 @@ const en = {
   prev: '← Prev', next: 'Next →', missed: 'Missed it', gotIt: 'Got it', reshuffle: 'Reshuffle (missed first)', review: 'Needs review',
   podcasts: 'Podcasts', podcast: 'Podcast', podcastIntro: 'Short audio lessons (~3 min each). Listen from start to finish to mark an episode as done.',
   listened: (a: number, b: number) => `${a} of ${b} episodes listened`, readMore: 'Read more',
+  openArticle: 'Open full article', s1: 'Simple explanation', s2: 'Visual diagram', s3: 'How it works internally',
+  s4: 'Real-world example', s5: 'Example code / configuration', s6: 'Common misconceptions', s7: 'Related concepts', s8: 'Mini knowledge check',
+  termsHere: 'Terms in this article', check: 'Check answer', tryAgain: 'Try again', quizScore: (a: number, b: number) => `${a} of ${b} correct`,
+  categories: { 'ai-fundamentals': 'AI fundamentals', 'ai-development': 'AI development', 'ai-infrastructure': 'AI infrastructure',
+    networking: 'Networking', infrastructure: 'Infrastructure', cybersecurity: 'Cybersecurity', programming: 'Programming' } as Record<string, string>,
   close: 'Close', inShort: 'In short', inDetail: 'In detail', openGlossary: 'Open in glossary', moreDetails: 'More details',
 };
 type Strings = typeof en;
@@ -43,6 +48,11 @@ const de: Strings = {
   prev: '← Zurück', next: 'Weiter →', missed: 'Nicht gewusst', gotIt: 'Gewusst', reshuffle: 'Neu mischen (Unbekanntes zuerst)', review: 'Wiederholen',
   podcasts: 'Podcasts', podcast: 'Podcast', podcastIntro: 'Kurze Audio-Lektionen (je ca. 3 Min.). Hör eine Folge bis zum Ende, um sie als erledigt zu markieren.',
   listened: (a, b) => `${a} von ${b} Folgen gehört`, readMore: 'Mehr lesen',
+  openArticle: 'Ganzen Artikel öffnen', s1: 'Einfach erklärt', s2: 'Diagramm', s3: 'So funktioniert es intern',
+  s4: 'Beispiel aus der Praxis', s5: 'Beispielcode / Konfiguration', s6: 'Häufige Irrtümer', s7: 'Verwandte Konzepte', s8: 'Mini-Wissenscheck',
+  termsHere: 'Begriffe in diesem Artikel', check: 'Antwort prüfen', tryAgain: 'Nochmal versuchen', quizScore: (a, b) => `${a} von ${b} richtig`,
+  categories: { 'ai-fundamentals': 'KI-Grundlagen', 'ai-development': 'KI-Entwicklung', 'ai-infrastructure': 'KI-Infrastruktur',
+    networking: 'Netzwerke', infrastructure: 'Infrastruktur', cybersecurity: 'Cybersicherheit', programming: 'Programmierung' },
   close: 'Schließen', inShort: 'Kurz gesagt', inDetail: 'Ausführlich', openGlossary: 'Im Glossar öffnen', moreDetails: 'Mehr Details',
 };
 export const strings: Record<Lang, Strings> = { en, de };

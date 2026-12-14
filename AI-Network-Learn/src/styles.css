@@ -7,3 +7,12 @@
   text-decoration: underline dotted; text-underline-offset: 3px; }
 .term:hover, .term:focus-visible { background: #e3f2fd; border-radius: 3px; outline: 2px solid #90caf9; }
 .tip { background: #fff8e1; border-left: 4px solid #ffb300; padding: 10px 14px; border-radius: 6px; }
+.tip-box { background: #fff8e1; border-left: 4px solid #ffb300; padding: 4px 16px; border-radius: 6px; font-size: 1.05rem; }
+.example-box { background: #e8f5e9; border-left: 4px solid #43a047; padding: 4px 16px; border-radius: 6px; }
+.code-block { position: relative; background: #263238; border-radius: 8px; overflow: hidden; }
+.code-block pre { margin: 0; padding: 28px 16px 16px; overflow-x: auto; color: #eceff1; font-size: 13px; line-height: 1.5; }
+.code-block code { font-family: ui-monospace, Menlo, monospace; }
+.code-lang { position: absolute; top: 6px; right: 10px; font-size: 11px; color: #90a4ae; text-transform: uppercase; letter-spacing: 1px; }
+.misconceptions { list-style: none; padding-left: 0; }
+.misconceptions li { background: #ffebee; border-left: 4px solid #e53935; padding: 8px 12px; border-radius: 6px; margin-bottom: 8px; }
+.misconceptions li::before { content: "✗ "; color: #c62828; font-weight: bold; }

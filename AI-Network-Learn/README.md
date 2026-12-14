@@ -46,9 +46,18 @@ server/index.js         Optional Express simulation API
 5. **Progress**: the sidebar shows "X of 10 exercises completed" and keeps it after a refresh (localStorage keys `completedExercises` and `exerciseScores`). A wrong answer marks an exercise incomplete (❌) so you can come back to it. Scoring is 100 on the first try and 25 less for each extra attempt.
 6. **Glossary**: a searchable list of terms. **Flashcards**: flip a card, then mark it Got it or Missed it. Missed terms are saved (`flashcardMisses`) and come back earlier when you reshuffle.
 
+## Knowledge base
+28 articles in 7 categories (AI fundamentals, AI development, AI infrastructure, Networking, Infrastructure, Cybersecurity, Programming). Every article has the same 8 sections: simple explanation, diagram, internals, real-world example, code/configuration, misconceptions, related concepts and a mini knowledge check. Knowledge-check questions also appear in the Train tab.
+
+Articles and glossary are authored in `content-src/` (Python, EN + DE side by side). Regenerate the JSON and diagrams with:
+```bash
+python3 content-src/build.py
+```
+
 ## Language & clickable terms
 - The **EN / DE** toggle in the top bar switches the UI and all content; the choice is saved (`language` in localStorage). First visit follows the browser language.
-- In topic and glossary texts, write `[[termId|label]]` to make a word clickable. It opens a dialog with a short definition and a detailed explanation, which can contain further clickable terms. `termId` must exist in both `glossary.*.json` files.
+- Every known technical term is linked automatically: each glossary entry has `aliases` (plurals, German forms), and `src/lib/linkify.ts` turns matches into buttons (code blocks excluded). Terms with their own article get an “Open full article” button.
+- You can still force a link with `[[termId|label]]`. It opens a dialog with a short definition and a detailed explanation, which can contain further clickable terms. `termId` must exist in both `glossary.*.json` files.
 
 ## Deploying to GitHub Pages
 Rebuild the committed `docs/` folder after changes:

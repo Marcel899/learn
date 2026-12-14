@@ -1,192 +1,1606 @@
 [
  {
-  "id": "client-server",
-  "title": "Client-Server-Architektur",
-  "image": "/images/client-server.svg",
-  "keywords": [
-   "client",
-   "server",
-   "request",
-   "response",
-   "stateless",
-   "port",
-   "client",
-   "server",
-   "client",
-   "server",
-   "anfrage",
-   "port"
-  ],
-  "related": [
-   "tcp-udp",
-   "http"
-  ],
-  "glossary": [
-   "client",
-   "server",
-   "request",
-   "response",
-   "stateless",
-   "port"
-  ],
-  "content": "<p class=\"tip\">💡 <strong>In einem Satz:</strong> Das Internet funktioniert wie ein Restaurant – Gäste (<em>Clients</em>) bestellen, die Küche (<em>Server</em>) kocht und serviert.</p>\n<p>Fast alles im Netz folgt diesem Muster. Ein [[client|Client]] – dein Browser, eine App – sendet eine [[request|Anfrage]]. Ein [[server|Server]] nimmt sie an, erledigt die Arbeit und schickt eine [[response|Antwort]] zurück. Der Client fängt immer an; der Server wartet.</p>\n<h3>Was beim Öffnen einer Website wirklich passiert</h3>\n<ol>\n<li>Dein Browser findet über [[dns|DNS]] die [[ip-address|IP-Adresse]] des Servers.</li>\n<li>Er öffnet eine [[tcp|TCP]]-Verbindung zum [[port|Port]] des Servers (443 für [[https|HTTPS]]).</li>\n<li>Er sendet eine [[http|HTTP]]-Anfrage: <code>GET / HTTP/1.1</code></li>\n<li>Der Server antwortet: <code>HTTP/1.1 200 OK</code> plus das HTML der Seite.</li>\n<li>Der Browser zeigt die Seite an – und fragt weitere Bilder, CSS und Skripte an.</li>\n</ol>\n<h3>Zustandslos: Der Server hat kein Gedächtnis</h3>\n<p>HTTP ist [[stateless|zustandslos]]: Jede Anfrage wird behandelt, als wäre sie die erste. Das hält Server einfach und erlaubt, leicht weitere Server hinzuzufügen. Damit du „eingeloggt“ bleibst, schickt der Browser bei <em>jeder</em> Anfrage ein Cookie oder Token mit.</p>\n<h3>Ports: die Wohnungsnummer</h3>\n<p>Die IP-Adresse findet das Haus, der [[port|Port]] die Wohnung: 80 = HTTP, 443 = HTTPS, 22 = SSH.</p>"
- },
- {
-  "id": "tcp-udp",
-  "title": "TCP vs. UDP",
-  "image": "/images/tcp-udp.svg",
-  "keywords": [
-   "tcp",
-   "udp",
-   "transport",
-   "handshake",
-   "datagram",
-   "latency",
-   "transport",
-   "handshake",
-   "paket"
-  ],
-  "related": [
-   "client-server",
-   "dns"
-  ],
-  "glossary": [
-   "tcp",
-   "udp",
-   "handshake",
-   "latency",
-   "port"
-  ],
-  "content": "<p class=\"tip\">💡 <strong>In einem Satz:</strong> [[tcp|TCP]] ist ein Einschreiben (garantiert, geordnet, langsamer); [[udp|UDP]] ist eine Postkarte (schnell, kann aber verloren gehen).</p>\n<p>Beides sind <em>Transportprotokolle</em>: Sie bewegen Daten zwischen Programmen, die über [[port|Ports]] erkannt werden. Welches eine Anwendung nutzt, ist eine Abwägung zwischen Zuverlässigkeit und Tempo.</p>\n<h3>TCP – zuverlässig</h3>\n<ul>\n<li>Beginnt mit einem dreistufigen [[handshake|Handshake]]: <code>SYN → SYN-ACK → ACK</code>.</li>\n<li>Nummeriert jedes Byte; der Empfänger bestätigt; Verlorenes wird neu gesendet.</li>\n<li>Liefert in richtiger Reihenfolge und bremst bei Netzüberlastung.</li>\n<li>Preis: zusätzliche Hin- und Rückwege → mehr [[latency|Latenz]].</li>\n</ul>\n<h3>UDP – schnell</h3>\n<ul>\n<li>Kein Handshake, keine Bestätigung, kein erneutes Senden, keine Reihenfolge.</li>\n<li>Jedes Paket („Datagramm“) reist allein.</li>\n<li>Ideal, wenn ein verspätetes Paket sowieso nutzlos ist: Videoanrufe, Spiele, [[dns|DNS]].</li>\n</ul>\n<pre><code>TCP: zuverlässig · geordnet · schwerer  → Web, E-Mail, SSH\nUDP: ohne Garantie · leichtgewichtig     → Streaming, Spiele, DNS</code></pre>"
- },
- {
-  "id": "http",
-  "title": "HTTP & HTTPS",
-  "image": "/images/http.svg",
-  "keywords": [
-   "http",
-   "https",
-   "method",
-   "header",
-   "status",
-   "tls",
-   "rest",
-   "json",
-   "methode",
-   "statuscode",
-   "tls"
-  ],
-  "related": [
-   "client-server",
-   "dns"
-  ],
-  "glossary": [
-   "http",
-   "https",
-   "method",
-   "header",
-   "status-code",
-   "rest",
-   "json"
-  ],
-  "content": "<p class=\"tip\">💡 <strong>In einem Satz:</strong> [[http|HTTP]] ist die gemeinsame Sprache von Browsern und Servern – ein kurzer, strukturierter Brief und eine Antwort mit Ergebniscode.</p>\n<h3>Aufbau einer Anfrage</h3>\n<p>Eine [[request|Anfrage]] hat vier Teile: die [[method|Methode]] (was tun), den <strong>Pfad</strong> (welche Ressource), [[header|Header]] (Zusatzinfos) und einen optionalen <strong>Body</strong> (gesendete Daten).</p>\n<pre><code>GET / HTTP/1.1\nHost: developer.mozilla.org\nAccept-Language: de</code></pre>\n<h3>Aufbau einer Antwort</h3>\n<p>Die [[response|Antwort]] beginnt mit einem [[status-code|Statuscode]], dann Header, dann der Inhalt:</p>\n<pre><code>HTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 125</code></pre>\n<h3>Statuscodes im Überblick</h3>\n<ul>\n<li><code>2xx</code> Erfolg – <code>200 OK</code>, <code>201 Created</code></li>\n<li><code>3xx</code> woanders hin – <code>301</code>, <code>302</code></li>\n<li><code>4xx</code> Fehler des Clients – <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code></li>\n<li><code>5xx</code> Fehler des Servers – <code>500</code></li>\n</ul>\n<h3>APIs: REST + JSON</h3>\n<p>Apps sprechen mit Servern über [[rest|REST]]-APIs: Ressourcen wie <code>/users</code> plus Methoden (<code>GET</code> lesen, <code>POST</code> erstellen, <code>DELETE</code> löschen). Daten reisen als [[json|JSON]]. Logins nutzen meist <code>Authorization: Bearer &lt;token&gt;</code>.</p>\n<h3>HTTPS = HTTP + Verschlüsselung</h3>\n<p>[[https|HTTPS]] verpackt HTTP in TLS. Nach einem [[handshake|TLS-Handshake]] ist alles verschlüsselt (niemand liest mit), gegen Manipulation geschützt, und der Server weist sich per Zertifikat aus. Das ist das Schloss im Browser.</p>"
- },
- {
-  "id": "dns",
-  "title": "Domain Name System (DNS)",
-  "image": "/images/dns.svg",
-  "keywords": [
-   "dns",
-   "domain",
-   "resolver",
-   "record",
-   "ttl",
-   "cname",
-   "ip",
-   "domain",
-   "eintrag",
-   "namensauflösung"
-  ],
-  "related": [
-   "client-server",
-   "http"
-  ],
-  "glossary": [
-   "dns",
-   "resolver",
-   "ttl",
-   "a-record",
-   "cname",
-   "ip-address"
-  ],
-  "content": "<p class=\"tip\">💡 <strong>In einem Satz:</strong> [[dns|DNS]] ist das Telefonbuch des Internets – du kennst den Namen (<code>example.com</code>), DNS findet die Nummer ([[ip-address|IP-Adresse]]).</p>\n<p>Computer verbinden sich über IP-Adressen wie <code>93.184.216.34</code>; Menschen bevorzugen Namen. DNS übersetzt dazwischen – in Millisekunden, milliardenfach am Tag.</p>\n<h3>Die Abfrage Schritt für Schritt</h3>\n<ol>\n<li>Dein Gerät fragt einen [[resolver|rekursiven Resolver]]: „IP von example.com?“</li>\n<li>Der Resolver fragt einen <strong>Root-Server</strong> → „frag die <code>.com</code>-Server“.</li>\n<li>Er fragt den <strong>TLD-Server</strong> für <code>.com</code> → „frag den Nameserver von example.com“.</li>\n<li>Der <strong>autoritative Server</strong> antwortet mit dem Eintrag.</li>\n<li>Der Resolver gibt ihn dir und speichert ihn für seine [[ttl|TTL]].</li>\n</ol>\n<h3>Eintragstypen</h3>\n<pre><code>A      → IPv4-Adresse\nAAAA   → IPv6-Adresse\nCNAME  → Alias auf anderen Namen\nMX     → Mailserver\nNS     → Nameserver\nTXT    → freier Text</code></pre>\n<p>Einen Eintrag lesen: <code>example.com. 300 IN A 93.184.216.34</code> = Name, TTL in Sekunden, Klasse, Typ, Wert. Siehe [[a-record|A-Record]] und [[cname|CNAME]].</p>"
- },
- {
-  "id": "neural-networks",
-  "title": "Neuronale Netze",
-  "image": "/images/neural-network.svg",
-  "keywords": [
-   "neural",
-   "network",
-   "neuron",
-   "layer",
-   "weight",
-   "bias",
-   "activation",
-   "backpropagation",
-   "deep learning",
-   "neuronales netz",
-   "schicht",
-   "gewicht"
-  ],
-  "related": [
-   "llm-basics"
-  ],
-  "glossary": [
-   "neuron",
-   "layer",
-   "weight",
-   "bias",
-   "activation",
-   "backpropagation",
-   "parameter"
-  ],
-  "content": "<p class=\"tip\">💡 <strong>In einem Satz:</strong> Ein neuronales Netz ist ein riesiges Netz aus winzigen Rechnern – jeder gewichtet seine Eingaben, und Training stellt diese Gewichte ein, bis das ganze Netz die richtigen Antworten gibt.</p>\n<p>Neuronale Netze sind die Grundlage moderner KI – der [[transformer|Transformer]] in jedem [[llm|LLM]] ist eine besondere Art neuronales Netz. Das Diagramm zeigt den klassischen Aufbau: Daten fließen von links nach rechts durch [[layer|Schichten]] von [[neuron|Neuronen]].</p>\n<h3>Die drei Arten von Schichten</h3>\n<ul>\n<li><strong>Eingabeknoten</strong> – nehmen die Daten auf, z. B. die 784 Pixel eines 28×28-Bildes.</li>\n<li><strong>Versteckte Knoten</strong> – mehrere Schichten, die Rohdaten in immer nützlichere Merkmale umwandeln.</li>\n<li><strong>Ausgabeknoten</strong> – die Antwort, z. B. 10 Wahrscheinlichkeiten für die Ziffern 0–9.</li>\n</ul>\n<h3>Was ein Neuron berechnet</h3>\n<p>Jede Linie im Diagramm ist ein [[weight|Gewicht]]. Ein Neuron multipliziert jede Eingabe mit ihrem Gewicht, summiert, addiert einen [[bias|Bias]] und wendet eine [[activation|Aktivierungsfunktion]] an:</p>\n<pre><code>z = w₁·x₁ + w₂·x₂ + … + wₙ·xₙ + b\nAusgabe = ReLU(z) = max(0, z)</code></pre>\n<p>Eine ganze Schicht macht das für alle Neuronen gleichzeitig als eine Matrixmultiplikation: <code>y = f(W·x + b)</code> – deshalb sind GPUs, gebaut für Matrizenrechnung, ideal für KI.</p>\n<h3>Wie es lernt</h3>\n<ol>\n<li><strong>Vorwärtsdurchlauf:</strong> Beispiel hineingeben, Vorhersage erhalten.</li>\n<li><strong>Verlust:</strong> mit der richtigen Antwort vergleichen – wie falsch war es?</li>\n<li>[[backpropagation|Backpropagation]]<strong>:</strong> berechnen, wie jedes Gewicht zum Fehler beitrug.</li>\n<li><strong>Gradientenabstieg:</strong> alle Gewichte leicht anpassen, um den Fehler zu senken. Wiederholen.</li>\n</ol>\n<p>Gewichte und Biases sind die [[parameter|Parameter]] des Netzes – sein gesamtes „Wissen“ steckt in diesen Zahlen.</p>"
- },
- {
-  "id": "llm-basics",
-  "title": "LLM-Grundlagen",
+  "id": "llms",
+  "category": "ai-fundamentals",
+  "title": "Große Sprachmodelle (LLMs)",
+  "term": "LLM",
+  "short": "Ein KI-Modell, das Text erzeugt, indem es den nächsten Token vorhersagt.",
   "image": "/images/llm.svg",
   "keywords": [
-   "llm",
-   "ai",
-   "token",
-   "transformer",
-   "attention",
-   "embedding",
-   "inference",
-   "training",
-   "hallucination",
-   "temperature",
-   "ki",
-   "sprachmodell",
-   "training"
+   "LLM",
+   "LLMs",
+   "Sprachmodell",
+   "Sprachmodelle",
+   "Sprachmodells",
+   "großes Sprachmodell"
+  ],
+  "simple": "<p>Ein LLM ist eine extrem gut trainierte Autovervollständigung. Es hat riesige Textmengen gelesen und gelernt, welches Wortstück meist als Nächstes kommt. Stellst du eine Frage, schreibt es die Antwort Stück für Stück – jedes Stück, weil es am besten zu allem davor passt.</p>",
+  "internals": "<ol><li>Dein Text wird in Tokens zerlegt, jeder Token wird zu einem Embedding-Vektor.</li>\n<li>Die Vektoren laufen durch Dutzende Transformer-Schichten. In jeder lässt Self-Attention jeden Token auf jeden anderen schauen, um den Kontext zu verstehen.</li>\n<li>Die letzte Schicht gibt für jeden möglichen nächsten Token eine Wahrscheinlichkeit aus.</li>\n<li>Ein Token wird gezogen (gesteuert durch die Temperatur), angehängt, und alles wiederholt sich – das nennt man autoregressive Erzeugung.</li></ol>\n<p>Das gesamte Wissen steckt in den Parametern – Milliarden Zahlen, die beim Training festgelegt werden. Bei der Inferenz bleiben sie unverändert.</p>",
+  "example": "<p>Ein Support-Chatbot bekommt „Meine Bestellung ist nicht angekommen“. Das LLM wurde nie auf genau diesen Satz programmiert – es erkennt das Muster aus dem Training, antwortet verständnisvoll und fragt nach der Bestellnummer. Mit Function Calling kann es die Bestellung dann in einem echten System nachschlagen.</p>",
+  "code": {
+   "lang": "python",
+   "source": "# Asking an LLM through an HTTP API (illustrative – endpoint and key are placeholders)\nimport requests\n\nresp = requests.post(\n    \"https://api.example.com/v1/messages\",\n    headers={\"Authorization\": \"Bearer YOUR_API_KEY\"},\n    json={\n        \"model\": \"example-model\",\n        \"max_tokens\": 200,\n        \"temperature\": 0.2,\n        \"messages\": [{\"role\": \"user\", \"content\": \"Explain DNS in one sentence.\"}],\n    },\n)\nprint(resp.json()[\"content\"])"
+  },
+  "misconceptions": [
+   "<strong>„Das LLM schlägt Antworten in einer Datenbank nach.“</strong> Nein – es erzeugt Text aus Mustern in seinen Parametern. Ohne RAG oder Tools hat es keine aktuellen Daten.",
+   "<strong>„Es versteht wie ein Mensch.“</strong> Es ist hervorragend bei Mustern, kann aber trotzdem überzeugt halluzinieren (Halluzination).",
+   "<strong>„Größer ist immer besser.“</strong> Kleinere Modelle sind schneller und billiger und mit gutem Prompting oft ausreichend."
   ],
   "related": [
    "neural-networks",
+   "tokens",
+   "parameters",
+   "prompting",
+   "rag"
+  ],
+  "quiz": [
+   {
+    "q": "Was sagt ein LLM grundsätzlich vorher?",
+    "options": [
+     "Den nächsten Token",
+     "Den Wahrheitswert des nächsten Satzes",
+     "Datenbankzeilen",
+     "Pixel"
+    ],
+    "answer": 0,
+    "explain": "Ein LLM sagt immer den nächsten Token vorher; lange Antworten sind viele solcher Vorhersagen hintereinander."
+   },
+   {
+    "q": "Was passiert mit den Parametern bei der Inferenz?",
+    "options": [
+     "Sie werden neu trainiert",
+     "Sie bleiben unverändert",
+     "Sie werden gelöscht",
+     "Sie verdoppeln sich"
+    ],
+    "answer": 1,
+    "explain": "Parameter ändern sich nur beim Training; Inferenz nutzt sie nur."
+   }
+  ]
+ },
+ {
+  "id": "neural-networks",
+  "category": "ai-fundamentals",
+  "title": "Neuronale Netze",
+  "term": "Neuronales Netz",
+  "short": "Ein Netz einfacher Recheneinheiten, deren Verbindungsstärken aus Daten gelernt werden.",
+  "image": "/images/neural-network.svg",
+  "keywords": [
+   "neuronales Netz",
+   "neuronale Netz",
+   "neuronale Netze",
+   "neuronalen Netze",
+   "neuronalen Netzes",
+   "neuronalen Netzen"
+  ],
+  "simple": "<p>Ein neuronales Netz ist ein großes Netz winziger Rechner (Neuronen). Jedes schaut auf seine Eingaben, entscheidet, wie wichtig jede ist, und gibt eine Zahl weiter. Training stellt diese „wie wichtig“-Werte ein, bis das ganze Netz die richtigen Antworten liefert.</p>",
+  "internals": "<p>Neuronen sind in Schichten angeordnet: Eingabeschicht, mehrere versteckte Schichten und Ausgabeschicht. Jede Linie im Diagramm ist ein Gewicht. Jedes Neuron berechnet</p>\n<p><code>Ausgabe = Aktivierung(w₁·x₁ + w₂·x₂ + … + b)</code></p>\n<p>mit einem Bias <code>b</code> und einer Aktivierungsfunktion wie ReLU. Eine ganze Schicht ist eine Matrixmultiplikation – deshalb sind GPUs so nützlich.</p>\n<p>Lernen: Ein Vorwärtsdurchlauf macht eine Vorhersage, eine Verlustfunktion misst den Fehler, Backpropagation berechnet den Beitrag jedes Gewichts, und Gradientenabstieg verschiebt jedes Gewicht ein wenig. Millionenfach wiederholen.</p>",
+  "example": "<p>Handschrift-Ziffernerkennung: 784 Eingabeneuronen bekommen die Pixel eines 28×28-Bildes, versteckte Schichten erkennen Striche und Schleifen, und 10 Ausgabeneuronen liefern eine Wahrscheinlichkeit für jede Ziffer 0–9.</p>",
+  "code": {
+   "lang": "python",
+   "source": "import numpy as np\n\nx = np.array([0.5, 0.2, 0.9])          # 3 inputs\nW = np.random.randn(4, 3)               # 4 neurons × 3 inputs = 12 weights\nb = np.zeros(4)                         # 4 biases\n\ndef relu(z):\n    return np.maximum(0, z)\n\nhidden = relu(W @ x + b)                # one layer = one matrix multiplication\nprint(hidden)"
+  },
+  "misconceptions": [
+   "<strong>„Es funktioniert wie ein Gehirn.“</strong> Es ist nur lose vom Gehirn inspiriert – eigentlich sind es sehr viele Multiplikationen und Additionen.",
+   "<strong>„Mehr Schichten helfen immer.“</strong> Tiefere Netze brauchen mehr Daten und Rechenleistung und können überanpassen.",
+   "<strong>„Man kann ablesen, was jedes Neuron tut.“</strong> Meist nicht – Wissen ist über viele Gewichte verteilt."
+  ],
+  "related": [
+   "parameters",
+   "llms",
+   "embeddings",
+   "python"
+  ],
+  "quiz": [
+   {
+    "q": "Eine vollständig verbundene Schicht hat 4 Eingaben und 3 Neuronen. Wie viele Gewichte?",
+    "options": [
+     "7",
+     "12",
+     "3",
+     "64"
+    ],
+    "answer": 1,
+    "explain": "Jedes der 3 Neuronen hat 4 Gewichte: 3 × 4 = 12 (plus 3 Biases)."
+   },
+   {
+    "q": "Warum braucht man Aktivierungsfunktionen?",
+    "options": [
+     "Um Downloads zu beschleunigen",
+     "Ohne sie fallen alle Schichten zu einer linearen Funktion zusammen",
+     "Um Daten zu speichern",
+     "Um Gewichte zu verschlüsseln"
+    ],
+    "answer": 1,
+    "explain": "Lineare Schritte hintereinander bleiben linear; nichtlineare Aktivierungsfunktionen erlauben komplexe Muster."
+   }
+  ]
+ },
+ {
+  "id": "tokens",
+  "category": "ai-fundamentals",
+  "title": "Tokens",
+  "term": "Token",
+  "short": "Ein kleines Textstück – oft ein Wortteil –, mit dem ein Sprachmodell arbeitet.",
+  "image": "/images/tokens.svg",
+  "keywords": [
+   "Token",
+   "Tokens",
+   "Tokenizer",
+   "Tokenisierung"
+  ],
+  "simple": "<p>LLMs lesen keine Buchstaben oder ganzen Wörter, sondern Tokens – kleine Textstücke wie <code>un</code>, <code>glaub</code>, <code>lich</code>. Jedes Token hat eine Nummer. Das Modell sieht und erzeugt nur diese Nummern.</p>",
+  "internals": "<p>Ein Tokenizer wird vor dem Training gebaut, meist mit Byte-Pair-Encoding (BPE): Man startet mit einzelnen Zeichen und verschmilzt immer wieder das häufigste benachbarte Paar zu einem neuen Token, bis das Vokabular z. B. 50.000–200.000 Einträge hat.</p>\n<p>Häufige Wörter werden ein Token, seltene in mehrere zerlegt. Jede Token-ID wird dann in einer Embedding-Tabelle nachgeschlagen, um ihren Vektor zu bekommen.</p>\n<p>Faustregel: 1 Token ≈ ¾ englisches Wort. Deutsch und Code brauchen meist mehr Tokens pro Wort.</p>",
+  "example": "<p>API-Preise und das Kontextfenster werden in Tokens gezählt. Ein englischer Aufsatz mit 1.500 Wörtern hat etwa 2.000 Tokens – liegt das Limit bei 8.000 Tokens, müssen Prompt und Antwort darunter bleiben.</p>",
+  "code": {
+   "lang": "python",
+   "source": "# Very simplified tokenizer: greedy longest match against a tiny vocabulary\nvocab = {\"un\": 403, \"believ\": 7891, \"able\": 481, \"the\": 5, \" \": 1}\n\ndef tokenize(text):\n    ids, i = [], 0\n    while i < len(text):\n        for size in range(len(text) - i, 0, -1):\n            piece = text[i:i + size]\n            if piece in vocab:\n                ids.append(vocab[piece]); i += size; break\n        else:\n            raise ValueError(f\"unknown character {text[i]!r}\")\n    return ids\n\nprint(tokenize(\"unbelievable\"))   # [403, 7891, 481]"
+  },
+  "misconceptions": [
+   "<strong>„Ein Token = ein Wort.“</strong> Oft wird ein Wort in mehrere Tokens zerlegt; Leerzeichen und Satzzeichen zählen mit.",
+   "<strong>„Das Modell sieht Buchstaben.“</strong> Es sieht Token-IDs – deshalb ist Buchstabenzählen für LLMs überraschend schwer.",
+   "<strong>„Alle Sprachen kosten gleich viel.“</strong> Im Tokenizer unterrepräsentierte Sprachen brauchen mehr Tokens für dieselbe Bedeutung."
+  ],
+  "related": [
+   "llms",
+   "embeddings",
+   "parameters",
+   "prompting"
+  ],
+  "quiz": [
+   {
+    "q": "Was gibt ein Tokenizer aus?",
+    "options": [
+     "Bilder",
+     "Eine Liste von Token-IDs",
+     "SQL-Abfragen",
+     "IP-Adressen"
+    ],
+    "answer": 1,
+    "explain": "Ein Tokenizer verwandelt Text in eine Liste ganzzahliger Token-IDs."
+   },
+   {
+    "q": "Etwa wie viele Tokens sind 300 englische Wörter?",
+    "options": [
+     "Etwa 40",
+     "Etwa 400",
+     "Etwa 3.000",
+     "Genau 300"
+    ],
+    "answer": 1,
+    "explain": "1 Token ≈ ¾ Wort, also 300 Wörter ≈ 400 Tokens."
+   }
+  ]
+ },
+ {
+  "id": "parameters",
+  "category": "ai-fundamentals",
+  "title": "Parameter",
+  "term": "Parameter",
+  "short": "Die gelernten Zahlen (Gewichte und Biases) in einem Modell.",
+  "image": "/images/parameters.svg",
+  "keywords": [
+   "Parameter",
+   "Parametern",
+   "Parameters"
+  ],
+  "simple": "<p>Parameter sind die verstellbaren Regler des Modells. Vor dem Training sind sie zufällig; das Training dreht jeden Regler milliardenfach ein kleines Stück, bis das Modell gute Antworten gibt. „Ein 70B-Modell“ heißt: 70 Milliarden solcher Regler.</p>",
+  "internals": "<p>In einem neuronalen Netz sind die Parameter die Gewichte aller Verbindungen und die Biases aller Neuronen. Bei einem LLM gehören auch die Embedding-Tabelle und die Attention-Matrizen des Transformers dazu.</p>\n<p>Training misst den Fehler mit einer Verlustfunktion und aktualisiert jeden Parameter per Backpropagation und Gradientenabstieg. Jeder Parameter ist eine Gleitkommazahl – 2 Byte bei 16 Bit, ein 7B-Modell braucht also etwa 14 GB nur für die Gewichte.</p>",
+  "example": "<p>Ein 7-Milliarden-Parameter-Modell auf dem Laptop: In 16 Bit braucht es ~14 GB Speicher. „Quantisiert“ auf 4 Bit schrumpft es auf ~4 GB und passt auf eine normale GPU – bei leichtem Qualitätsverlust.</p>",
+  "code": {
+   "lang": "python",
+   "source": "# Counting parameters of a tiny 2-layer network\nlayers = [784, 128, 10]          # input, hidden, output sizes\n\ntotal = 0\nfor n_in, n_out in zip(layers, layers[1:]):\n    weights = n_in * n_out\n    biases = n_out\n    total += weights + biases\n    print(f\"{n_in}→{n_out}: {weights} weights + {biases} biases\")\n\nprint(\"total parameters:\", total)   # 101,770"
+  },
+  "misconceptions": [
+   "<strong>„Parameter speichern die Trainingstexte.“</strong> Sie speichern Muster, keine Kopien von Dokumenten.",
+   "<strong>„Parameter = Einstellungen wie die Temperatur.“</strong> Die Temperatur wählst du bei der Inferenz; Parameter werden gelernt.",
+   "<strong>„Mehr Parameter heißt immer klüger.“</strong> Datenqualität und Training zählen genauso."
+  ],
+  "related": [
+   "neural-networks",
+   "llms",
+   "tokens"
+  ],
+  "quiz": [
+   {
+    "q": "Was sind Parameter?",
+    "options": [
+     "Nutzereinstellungen",
+     "Gelernte Gewichte und Biases",
+     "Anzahl der Nutzer",
+     "API-Schlüssel"
+    ],
+    "answer": 1,
+    "explain": "Parameter sind die gelernten Gewichte und Biases."
+   },
+   {
+    "q": "Wie viel Speicher brauchen die Gewichte eines 7B-Modells in 16 Bit ungefähr?",
+    "options": [
+     "14 MB",
+     "14 GB",
+     "1,4 TB",
+     "7 KB"
+    ],
+    "answer": 1,
+    "explain": "7 Milliarden × 2 Byte ≈ 14 GB."
+   }
+  ]
+ },
+ {
+  "id": "apis",
+  "category": "ai-development",
+  "title": "APIs",
+  "term": "API",
+  "short": "Ein festgelegter Weg, wie ein Programm Funktionen oder Daten eines anderen nutzt.",
+  "image": "/images/apis.svg",
+  "keywords": [
+   "API",
+   "APIs",
+   "Programmierschnittstelle",
+   "Schnittstelle"
+  ],
+  "simple": "<p>Eine API ist wie die Speisekarte im Restaurant: Sie zeigt, was du bestellen kannst und wie. Wie die Küche arbeitet, musst du nicht wissen – du schickst eine Anfrage im vereinbarten Format und bekommst eine Antwort.</p>",
+  "internals": "<p>Die meisten Web-APIs laufen über HTTP. Der Anbieter veröffentlicht Endpunkte (URLs wie <code>/v1/weather</code>), welche HTTP-Methoden sie annehmen, welche Parameter und Header nötig sind und wie die Antwort aussieht – meist JSON.</p>\n<p>Zugriff wird mit einem API-Schlüssel oder einem OAuth-Token im <code>Authorization</code>-Header geregelt. Anbieter setzen Rate-Limits (z. B. 60 Anfragen pro Minute) und antworten bei Überschreitung mit Statuscodes wie <code>429 Too Many Requests</code>.</p>\n<p>Ein verbreiteter Stil ist REST; andere sind GraphQL und gRPC.</p>",
+  "example": "<p>Eine Reise-App zeigt Wetter, Karten und Flugpreise – baut aber nichts davon selbst. Sie ruft eine Wetter-API, eine Karten-API und eine Airline-API auf und kombiniert die Ergebnisse. KI-Apps machen dasselbe mit LLM-APIs.</p>",
+  "code": {
+   "lang": "bash",
+   "source": "# Calling a (fictional) weather API with curl\ncurl -s \"https://api.example.com/v1/weather?city=Berlin\" \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -H \"Accept: application/json\"\n\n# Response\n# {\"city\": \"Berlin\", \"temp_c\": 4.5, \"condition\": \"cloudy\"}"
+  },
+  "misconceptions": [
+   "<strong>„API = Website.“</strong> Eine Website ist für Menschen; eine API ist für Programme und liefert Rohdaten.",
+   "<strong>„Ein API-Schlüssel darf in den Frontend-Code.“</strong> Dort kann ihn jeder lesen – Schlüssel gehören auf den Server.",
+   "<strong>„Alle APIs sind REST.“</strong> REST ist verbreitet, aber es gibt GraphQL, gRPC und mehr."
+  ],
+  "related": [
+   "rest-apis",
+   "json",
+   "http",
+   "function-calling",
+   "authentication"
+  ],
+  "quiz": [
+   {
+    "q": "Wo sollte ein API-Schlüssel normalerweise liegen?",
+    "options": [
+     "In öffentlichem JavaScript",
+     "Auf dem Server / in Umgebungsvariablen",
+     "In einem geteilten Link",
+     "In einem öffentlichen GitHub-Repo"
+    ],
+    "answer": 1,
+    "explain": "Schlüssel müssen geheim bleiben – auf dem Server oder in Umgebungsvariablen."
+   },
+   {
+    "q": "Was bedeutet Statuscode 429?",
+    "options": [
+     "Erstellt",
+     "Zu viele Anfragen (Rate-Limit)",
+     "Nicht gefunden",
+     "Serverfehler"
+    ],
+    "answer": 1,
+    "explain": "429 heißt: Rate-Limit erreicht."
+   }
+  ]
+ },
+ {
+  "id": "prompting",
+  "category": "ai-development",
+  "title": "Prompting",
+  "term": "Prompt",
+  "short": "Die Eingabe für ein LLM so formulieren, dass das gewünschte Ergebnis entsteht.",
+  "image": "/images/prompting.svg",
+  "keywords": [
+   "Prompt",
+   "Prompts",
+   "Prompting",
+   "Prompt Engineering",
+   "Systemprompt",
+   "System-Prompt",
+   "Few-Shot"
+  ],
+  "simple": "<p>Ein Prompt ist die Anweisung an ein LLM. Klare Prompts bringen bessere Antworten – wie eine klare Aufgabenbeschreibung für eine neue Kollegin: wer du bist, was du brauchst, in welchem Format, mit Beispiel.</p>",
+  "internals": "<p>Das Modell sieht nur eine lange Folge von Tokens: Systemprompt + Gespräch + deine Nachricht. Es setzt diesen Text so plausibel wie möglich fort. Gute Prompts machen die gewünschte Antwort zur wahrscheinlichsten Fortsetzung:</p>\n<ul><li><strong>Rolle & Ziel</strong> im Systemprompt („Du bist Tutor …“).</li>\n<li><strong>Kontext</strong>: relevante Fakten oder Dokumente einfügen (genau das automatisiert RAG).</li>\n<li><strong>Few-Shot-Beispiele</strong>: Eingabe → gewünschte Ausgabe.</li>\n<li><strong>Format</strong>: „Antworte als JSON mit den Schlüsseln …“.</li>\n<li><strong>Raum zum Denken</strong>: Schritt-für-Schritt-Begründung verbessert mehrstufige Aufgaben.</li></ul>\n<p>Alles zählt gegen das Kontextfenster.</p>",
+  "example": "<p>„Fass das zusammen“ liefert etwas Vages. „Fass dieses Support-Ticket in 3 Stichpunkten für einen Techniker zusammen; nenne Produkt, Fehlercode und was der Kunde schon versucht hat“ liefert etwas Brauchbares.</p>",
+  "code": {
+   "lang": "text",
+   "source": "SYSTEM:\nYou are a networking tutor for beginners. Answer in at most 3 sentences.\nIf you are not sure, say so. Use one everyday analogy.\n\nEXAMPLE\nUser: What is a port?\nAssistant: A port is like an apartment number: the IP address finds the\nbuilding, the port finds the right door. Web servers usually live at 443.\n\nUSER:\nWhat is DNS?"
+  },
+  "misconceptions": [
+   "<strong>„Es gibt Zauberwörter.“</strong> Klarheit und Kontext zählen viel mehr als Tricks.",
+   "<strong>„Länger ist immer besser.“</strong> Irrelevanter Text lenkt ab und kostet Tokens.",
+   "<strong>„Ein guter Prompt verhindert alle Fehler.“</strong> Er senkt Halluzinationen (Halluzination), beseitigt sie aber nicht – Wichtiges prüfen."
+  ],
+  "related": [
+   "llms",
+   "function-calling",
+   "rag",
+   "tokens"
+  ],
+  "quiz": [
+   {
+    "q": "Was sind Few-Shot-Beispiele?",
+    "options": [
+     "Kurze API-Schlüssel",
+     "Beispiel-Eingaben mit gewünschter Ausgabe im Prompt",
+     "Schnelle GPUs",
+     "Kleine Modelle"
+    ],
+    "answer": 1,
+    "explain": "Few-Shot-Beispiele zeigen dem Modell das gewünschte Muster."
+   },
+   {
+    "q": "Wohin gehören meist Rolle und Regeln des Modells?",
+    "options": [
+     "In den Systemprompt",
+     "In den DNS-Eintrag",
+     "In die Firewall",
+     "In die Token-ID"
+    ],
+    "answer": 0,
+    "explain": "Der Systemprompt legt Rolle, Regeln und Format fest."
+   }
+  ]
+ },
+ {
+  "id": "function-calling",
+  "category": "ai-development",
+  "title": "Function Calling (Tool Use)",
+  "term": "Function Calling",
+  "short": "Ein LLM darf anfordern, dass dein Code eine bestimmte Funktion mit Argumenten ausführt.",
+  "image": "/images/function-calling.svg",
+  "keywords": [
+   "Function Calling",
+   "Funktionsaufruf",
+   "Funktionsaufrufe",
+   "Tool Use",
+   "Tool-Aufruf",
+   "Tool-Aufrufe",
+   "Toolaufruf"
+  ],
+  "simple": "<p>Ein LLM kann nur Text schreiben. Mit Function Calling kann es sagen: „Bitte führe <code>get_weather</code> mit Stadt = Berlin aus.“ Dein Programm führt die Funktion aus, gibt das Ergebnis zurück, und das Modell nutzt es in der Antwort. Das Modell bekommt Hände – aber du bestimmst, was sie dürfen.</p>",
+  "internals": "<ol><li>Du schickst dem Modell eine Liste von Tools: Name, Beschreibung und ein JSON Schema für die Argumente.</li>\n<li>Das Modell entscheidet, ob ein Tool hilft. Wenn ja, gibt es statt Text einen strukturierten Tool-Aufruf in JSON aus.</li>\n<li>Dein Code prüft die Argumente, führt die echte Funktion aus (API-Aufruf, Datenbankabfrage …) und gibt das Ergebnis zurück.</li>\n<li>Das Modell liest das Ergebnis und schreibt die Antwort – oder ruft ein weiteres Tool. Diese Schleife macht einen KI-Agenten aus.</li></ol>\n<p>Das Modell führt nie selbst Code aus; deine Anwendung tut es – so kontrollierst du die Berechtigungen.</p>",
+  "example": "<p>„Reservier mir morgen um 19 Uhr einen Tisch für zwei“ → das Modell ruft <code>check_availability</code>, dann <code>create_reservation</code> auf und bestätigt in normaler Sprache. Das Buchungssystem selbst ist eine ganz normale REST-API.</p>",
+  "code": {
+   "lang": "json",
+   "source": "// 1. You describe a tool to the model (JSON Schema)\n{\n  \"name\": \"get_weather\",\n  \"description\": \"Current weather for a city\",\n  \"input_schema\": {\n    \"type\": \"object\",\n    \"properties\": { \"city\": { \"type\": \"string\" } },\n    \"required\": [\"city\"]\n  }\n}\n\n// 2. The model answers with a tool call instead of text\n{ \"type\": \"tool_use\", \"name\": \"get_weather\", \"input\": { \"city\": \"Berlin\" } }\n\n// 3. Your code runs it and sends the result back\n{ \"type\": \"tool_result\", \"content\": \"{\\\"temp_c\\\": 4.5, \\\"condition\\\": \\\"cloudy\\\"}\" }"
+  },
+  "misconceptions": [
+   "<strong>„Das Modell führt die Funktion aus.“</strong> Es <em>fordert</em> sie nur an; dein Code führt sie aus.",
+   "<strong>„Tool-Argumente sind immer gültig.“</strong> Immer prüfen – das Modell kann falsche oder bösartige Argumente erzeugen (Prompt-Injection).",
+   "<strong>„Dafür braucht man eine Spezial-API.“</strong> Es ist strukturiertes JSON auf normalen LLM-APIs; MCP standardisiert, wie Tools angeboten werden."
+  ],
+  "related": [
+   "apis",
+   "json",
+   "mcp",
+   "llms",
+   "prompting"
+  ],
+  "quiz": [
+   {
+    "q": "Wer führt beim Function Calling die Funktion tatsächlich aus?",
+    "options": [
+     "Das LLM",
+     "Dein Anwendungscode",
+     "Der DNS-Server",
+     "Der Browser-Cache"
+    ],
+    "answer": 1,
+    "explain": "Das Modell gibt nur eine strukturierte Anfrage aus; dein Code führt sie aus."
+   },
+   {
+    "q": "Wie werden die Argumente eines Tools meist beschrieben?",
+    "options": [
+     "Mit einem JSON Schema",
+     "Mit einer SQL-Tabelle",
+     "Mit einem TLS-Zertifikat",
+     "Mit einem Dockerfile"
+    ],
+    "answer": 0,
+    "explain": "Tools werden mit Name, Beschreibung und JSON Schema beschrieben."
+   }
+  ]
+ },
+ {
+  "id": "mcp",
+  "category": "ai-infrastructure",
+  "title": "MCP (Model Context Protocol)",
+  "term": "MCP",
+  "short": "Ein offener Standard, um KI-Apps mit Tools und Datenquellen zu verbinden.",
+  "image": "/images/mcp.svg",
+  "keywords": [
+   "MCP",
+   "Model Context Protocol",
+   "MCP-Server",
+   "MCP-Client"
+  ],
+  "simple": "<p>MCP ist wie USB-C für KI: Statt dass jede KI-App für jeden Dienst einen eigenen Anschluss baut, bietet ein Dienst einen MCP-Server an, und jede MCP-fähige App kann sich einstecken.</p>",
+  "internals": "<p>MCP hat drei Rollen: den <strong>Host</strong> (die KI-App, z. B. Chat oder IDE), den <strong>Client</strong> im Host und <strong>Server</strong>, die Fähigkeiten anbieten. Sie tauschen JSON-RPC-Nachrichten über stdio (lokaler Prozess) oder HTTP (entfernt) aus.</p>\n<p>Ein Server kann anbieten:</p>\n<ul><li><strong>Tools</strong> – Funktionen, die das Modell aufrufen darf (Function Calling).</li>\n<li><strong>Resources</strong> – Daten, die die App lesen kann (Dateien, Datenbankzeilen).</li>\n<li><strong>Prompts</strong> – wiederverwendbare Prompt-Vorlagen.</li></ul>\n<p>Beim Verbinden fragt der Client, was der Server anbietet (<code>tools/list</code>), und gibt die Tool-Beschreibungen an das LLM. Ruft das Modell ein Tool auf, sendet der Client <code>tools/call</code> an den Server und gibt das Ergebnis zurück. Entfernte Server nutzen OAuth zur Authentifizierung.</p>",
+  "example": "<p>Eine Entwicklerin verbindet ihren KI-Assistenten mit einem GitHub-MCP-Server und einem Datenbank-MCP-Server. Nun fragt sie: „Welche offenen Issues erwähnen den Checkout-Fehler, und wie viele Bestellungen sind gestern fehlgeschlagen?“ – der Assistent ruft beide Server auf und kombiniert die Antworten.</p>",
+  "code": {
+   "lang": "json",
+   "source": "// Claude Desktop-style config: start two local MCP servers\n{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/home/me/notes\"]\n    },\n    \"sqlite\": {\n      \"command\": \"uvx\",\n      \"args\": [\"mcp-server-sqlite\", \"--db-path\", \"shop.db\"]\n    }\n  }\n}"
+  },
+  "misconceptions": [
+   "<strong>„MCP ist ein KI-Modell.“</strong> Es ist ein Protokoll – die Verkabelung zwischen Apps und Tools.",
+   "<strong>„MCP ersetzt APIs.“</strong> MCP-Server verpacken meist bestehende APIs.",
+   "<strong>„Jeder MCP-Server ist sicher.“</strong> Ein Server führt Code aus und bekommt Zugriff auf deine Daten – nur vertrauenswürdige nutzen."
+  ],
+  "related": [
+   "function-calling",
+   "apis",
+   "json",
+   "rag"
+  ],
+  "quiz": [
+   {
+    "q": "Womit lässt sich MCP am besten vergleichen?",
+    "options": [
+     "Mit einer GPU",
+     "Mit einem universellen Anschluss (wie USB-C) für KI-Tools",
+     "Mit einer Firewall-Regel",
+     "Mit einem DNS-Eintrag"
+    ],
+    "answer": 1,
+    "explain": "MCP standardisiert, wie KI-Apps sich mit Tools und Daten verbinden."
+   },
+   {
+    "q": "Welche Nachricht listet die Tools eines Servers?",
+    "options": [
+     "tools/list",
+     "GET /index.html",
+     "SYN-ACK",
+     "SELECT * FROM tools"
+    ],
+    "answer": 0,
+    "explain": "Der Client ruft tools/list auf, um verfügbare Tools zu finden."
+   }
+  ]
+ },
+ {
+  "id": "rag",
+  "category": "ai-infrastructure",
+  "title": "RAG (Retrieval-Augmented Generation)",
+  "term": "RAG",
+  "short": "Erst passende Dokumente suchen, dann das LLM damit antworten lassen.",
+  "image": "/images/rag.svg",
+  "keywords": [
+   "RAG",
+   "Retrieval-Augmented Generation"
+  ],
+  "simple": "<p>RAG ist eine Prüfung mit offenem Buch für ein LLM. Vor der Antwort sucht das System in deinen Dokumenten die passendsten Abschnitte und legt sie in den Prompt. Das Modell antwortet dann aus diesen Abschnitten statt aus dem Gedächtnis.</p>",
+  "internals": "<p><strong>Vorbereitung (Indexierung):</strong> Dokumente werden in Abschnitte (Chunks) von einigen hundert Tokens zerlegt, jeder wird zu einem Embedding und in einer Vektordatenbank gespeichert.</p>\n<p><strong>Bei der Frage:</strong></p>\n<ol><li>Die Frage wird mit demselben Modell eingebettet.</li>\n<li>Die Vektordatenbank liefert die Abschnitte mit den ähnlichsten Vektoren (Kosinus-Ähnlichkeit), oft kombiniert mit Stichwortsuche.</li>\n<li>Die Abschnitte kommen in den Prompt, mit einer Anweisung wie „antworte nur aus diesem Kontext“.</li>\n<li>Das LLM schreibt die Antwort und nennt idealerweise die Quellen.</li></ol>\n<p>Die Qualität hängt stark von Chunk-Größe, Embedding-Modell und der Anzahl der Treffer (Top-k) im Kontextfenster ab.</p>",
+  "example": "<p>Ein Firmen-Chatbot beantwortet „Wie viele Urlaubstage habe ich?“, indem er den richtigen Absatz des Personalhandbuchs findet – und verlinkt. Ändert sich das Handbuch, wird nur neu indexiert; kein neues Training nötig.</p>",
+  "code": {
+   "lang": "python",
+   "source": "# Minimal RAG loop (pseudo-code with a vector database client)\nquestion = \"What is our refund policy for damaged items?\"\n\nq_vec = embed(question)                                  # 1. embed the question\nhits = vector_db.search(q_vec, top_k=3)                  # 2. nearest chunks\n\ncontext = \"\\n\\n\".join(h.text for h in hits)\nprompt = f\"\"\"Answer using ONLY the context. If it is not there, say so.\nContext:\n{context}\n\nQuestion: {question}\"\"\"\n\nanswer = llm.generate(prompt)                            # 3. grounded answer\nprint(answer, [h.source for h in hits])                  # 4. show sources"
+  },
+  "misconceptions": [
+   "<strong>„RAG trainiert das Modell mit meinen Daten.“</strong> Nein – die Parameter ändern sich nicht; Dokumente landen nur im Prompt.",
+   "<strong>„RAG beseitigt Halluzinationen.“</strong> Es senkt sie stark, aber schlechte Suche führt trotzdem zu falschen Antworten (Halluzination).",
+   "<strong>„Einfach alle Dokumente in den Prompt.“</strong> Sie passen selten ins Kontextfenster, und Irrelevantes verschlechtert die Qualität."
+  ],
+  "related": [
+   "embeddings",
+   "vector-databases",
+   "llms",
+   "prompting"
+  ],
+  "quiz": [
+   {
+    "q": "Was ändert RAG am Modell?",
+    "options": [
+     "Seine Parameter",
+     "Nichts – es fügt gefundenen Text in den Prompt ein",
+     "Seinen Tokenizer",
+     "Seine GPU"
+    ],
+    "answer": 1,
+    "explain": "RAG wirkt beim Prompt; das Modell selbst bleibt unverändert."
+   },
+   {
+    "q": "Wie werden passende Abschnitte meist gefunden?",
+    "options": [
+     "Zufällig",
+     "Durch Vergleich von Embedding-Vektoren",
+     "Alphabetisch",
+     "Nach Dateigröße"
+    ],
+    "answer": 1,
+    "explain": "Das Embedding der Frage wird in einer Vektordatenbank mit den Abschnitts-Embeddings verglichen."
+   }
+  ]
+ },
+ {
+  "id": "embeddings",
+  "category": "ai-infrastructure",
+  "title": "Embeddings",
+  "term": "Embedding",
+  "short": "Eine Zahlenliste, die die Bedeutung von Text (oder Bildern) darstellt, sodass Ähnliches nah beieinander liegt.",
+  "image": "/images/embeddings.svg",
+  "keywords": [
+   "Embedding",
+   "Embeddings",
+   "Embedding-Vektor",
+   "Embedding-Vektoren",
+   "Einbettung",
+   "Einbettungen"
+  ],
+  "simple": "<p>Ein Embedding verwandelt Bedeutung in Koordinaten. Texte über Ähnliches bekommen ähnliche Koordinaten – „günstige Flüge“ landet direkt neben „billige Flugtickets“, obwohl kein Wort gleich ist. So kann der Computer Bedeutung als Abstand messen.</p>",
+  "internals": "<p>Ein Embedding-Modell (ein neuronales Netz) bildet eine Eingabe auf einen Vektor mit z. B. 384–3.072 Zahlen ab. Es wird so trainiert, dass zusammengehörige Paare (Frage/Antwort, Bildunterschrift/Bild) nah und Unzusammenhängendes weit entfernt landet.</p>\n<p>Nähe misst man meist mit Kosinus-Ähnlichkeit: 1 = gleiche Richtung, 0 = unabhängig. In LLMs beginnt auch jeder Token als Embedding, das der Transformer mit Kontext verfeinert.</p>\n<p>Embeddings werden in Vektordatenbanken gespeichert und durchsucht – der Kern von RAG und semantischer Suche.</p>",
+  "example": "<p>Die Suche eines Onlineshops findet „wasserdichte Wanderschuhe“, wenn jemand „Schuhe für Bergtouren im Regen“ tippt – Stichwortsuche scheitert, Embedding-Suche klappt.</p>",
+  "code": {
+   "lang": "python",
+   "source": "import numpy as np\n\ndef cosine(a, b):\n    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))\n\n# toy 3-dimensional embeddings (real ones have hundreds to thousands of dimensions)\nking   = np.array([0.90, 0.80, 0.10])\nqueen  = np.array([0.88, 0.82, 0.15])\nbanana = np.array([0.05, 0.10, 0.95])\n\nprint(cosine(king, queen))    # ≈ 0.99 → very similar\nprint(cosine(king, banana))   # ≈ 0.20 → unrelated"
+  },
+  "misconceptions": [
+   "<strong>„Jede Zahl bedeutet etwas Bestimmtes.“</strong> Einzelne Dimensionen sind selten deutbar; die Bedeutung steckt im ganzen Vektor.",
+   "<strong>„Embeddings verschiedener Modelle passen zusammen.“</strong> Nie mischen – nur Vektoren desselben Modells vergleichen.",
+   "<strong>„Embeddings sind dasselbe wie Tokens.“</strong> Tokens sind IDs; Embeddings sind die Vektoren, auf die diese IDs (oder ganze Texte) abgebildet werden."
+  ],
+  "related": [
+   "vector-databases",
+   "rag",
+   "tokens",
+   "neural-networks"
+  ],
+  "quiz": [
+   {
+    "q": "Was bedeutet eine Kosinus-Ähnlichkeit nahe 1?",
+    "options": [
+     "Sehr ähnliche Bedeutung",
+     "Unabhängig",
+     "Ein Fehler",
+     "Verschlüsselter Text"
+    ],
+    "answer": 0,
+    "explain": "Nahe 1 = Vektoren zeigen in dieselbe Richtung = ähnliche Bedeutung."
+   },
+   {
+    "q": "Kann man Embeddings zweier verschiedener Modelle vergleichen?",
+    "options": [
+     "Ja, immer",
+     "Nein, nur Vektoren desselben Modells sind vergleichbar",
+     "Nur unter Linux",
+     "Nur in JSON"
+    ],
+    "answer": 1,
+    "explain": "Verschiedene Modelle erzeugen verschiedene Vektorräume."
+   }
+  ]
+ },
+ {
+  "id": "vector-databases",
+  "category": "ai-infrastructure",
+  "title": "Vektordatenbanken",
+  "term": "Vektordatenbank",
+  "short": "Eine Datenbank, die Embeddings speichert und die ähnlichsten schnell findet.",
+  "image": "/images/vector-databases.svg",
+  "keywords": [
+   "Vektordatenbank",
+   "Vektordatenbanken",
+   "Vector Store"
+  ],
+  "simple": "<p>Eine normale Datenbank beantwortet „gib mir die Zeile mit ID 7“. Eine Vektordatenbank beantwortet „gib mir die 5 Einträge, deren Bedeutung dem hier am nächsten ist“. Sie speichert Embeddings und findet sehr schnell die nächsten Nachbarn – unter Millionen.</p>",
+  "internals": "<p>Eine Anfrage mit jedem gespeicherten Vektor zu vergleichen ist bei großen Mengen zu langsam. Vektordatenbanken bauen einen <strong>Approximate-Nearest-Neighbour-Index (ANN)</strong> wie HNSW – einen geschichteten Graphen, in dem man von groben zu feinen Nachbarschaften springt – und finden fast perfekte Ergebnisse in Millisekunden.</p>\n<p>Jeder Vektor wird mit Metadaten (Quelle, Datum, Nutzer) gespeichert, damit man filtern kann („nur Dokumente aus 2026“). Ähnlichkeit ist Kosinus-Ähnlichkeit oder Skalarprodukt. Es gibt eigene Systeme und Erweiterungen wie pgvector für normale SQL-Datenbanken.</p>",
+  "example": "<p>Ein RAG-Chatbot über 200.000 Support-Artikel: Jeder Abschnitt ist ein Vektor. Pro Frage liefert die Datenbank in ~10 ms die 5 nächsten Abschnitte, gefiltert auf das Produkt des Kunden.</p>",
+  "code": {
+   "lang": "sql",
+   "source": "-- PostgreSQL with the pgvector extension\nCREATE EXTENSION IF NOT EXISTS vector;\n\nCREATE TABLE docs (\n  id        serial PRIMARY KEY,\n  content   text,\n  embedding vector(384)          -- one embedding per chunk\n);\n\nCREATE INDEX ON docs USING hnsw (embedding vector_cosine_ops);\n\n-- 5 chunks closest to the query embedding ($1)\nSELECT content, 1 - (embedding <=> $1) AS similarity\nFROM docs\nORDER BY embedding <=> $1\nLIMIT 5;"
+  },
+  "misconceptions": [
+   "<strong>„Sie ersetzt meine normale Datenbank.“</strong> Meist ergänzt sie sie – oder ist nur eine Erweiterung davon.",
+   "<strong>„Ergebnisse sind immer exakt die nächsten.“</strong> ANN tauscht ein wenig Genauigkeit gegen enorme Geschwindigkeit.",
+   "<strong>„Sie versteht Text.“</strong> Sie vergleicht nur Zahlen; das Verstehen kommt vom Embedding-Modell."
+  ],
+  "related": [
+   "embeddings",
+   "rag",
+   "sql"
+  ],
+  "quiz": [
+   {
+    "q": "Was macht eine Vektordatenbank hauptsächlich?",
+    "options": [
+     "Passwörter speichern",
+     "Ähnlichste Embeddings schnell finden",
+     "Domainnamen auflösen",
+     "Python kompilieren"
+    ],
+    "answer": 1,
+    "explain": "Ihre Aufgabe ist schnelle Ähnlichkeitssuche über Embeddings."
+   },
+   {
+    "q": "Wofür steht ANN hier?",
+    "options": [
+     "Approximate Nearest Neighbour",
+     "Automatisches neuronales Netz",
+     "API-Namens-Normalisierer",
+     "Erweiterter Netzknoten"
+    ],
+    "answer": 0,
+    "explain": "ANN-Indizes finden ungefähr nächste Vektoren sehr schnell."
+   }
+  ]
+ },
+ {
+  "id": "dns",
+  "category": "networking",
+  "title": "DNS (Domain Name System)",
+  "term": "DNS",
+  "short": "Das Telefonbuch des Internets: übersetzt Domainnamen in IP-Adressen.",
+  "image": "/images/dns.svg",
+  "keywords": [
+   "DNS",
+   "Domain Name System",
+   "DNS-Abfrage",
+   "DNS-Abfragen",
+   "DNS-Server"
+  ],
+  "simple": "<p>Du merkst dir Namen wie <code>example.com</code>; Computer brauchen Zahlen wie <code>93.184.216.34</code>. DNS sucht zur Name die Nummer – wie die Kontaktliste im Handy, nur fürs ganze Internet.</p>",
+  "internals": "<ol><li>Dein Gerät fragt einen rekursiven Resolver (vom Provider oder z. B. 1.1.1.1).</li>\n<li>Der Resolver fragt einen <strong>Root-Server</strong>, der auf die <code>.com</code>-Server verweist.</li>\n<li>Der <strong>TLD-Server</strong> verweist auf den autoritativen Server der Domain.</li>\n<li>Der <strong>autoritative Server</strong> liefert den Eintrag.</li>\n<li>Der Resolver speichert die Antwort für ihre TTL und gibt sie zurück.</li></ol>\n<p>Eintragstypen: A-Record (IPv4), AAAA (IPv6), CNAME (Alias), MX (Mail), NS (Nameserver), TXT (Text). Abfragen laufen normalerweise über UDP auf Port 53.</p>",
+  "example": "<p>Du ziehst deine Website zu einem neuen Hosting-Anbieter um: Du änderst den A-Record auf die neue IP. Besucher wechseln, sobald gecachte Antworten ablaufen – spätestens nach der TTL (z. B. 300 Sekunden).</p>",
+  "code": {
+   "lang": "bash",
+   "source": "# Ask DNS yourself (dig is part of most Linux systems)\ndig example.com A +short          # → 93.184.216.34\ndig www.example.com CNAME +short  # → example.com.\ndig example.com MX +short         # → 10 mail.example.com.\n\n# A zone file entry:  name  TTL  class  type  value\n# example.com.        300  IN     A     93.184.216.34"
+  },
+  "misconceptions": [
+   "<strong>„DNS speichert Websites.“</strong> Es speichert nur Verweise (Einträge); die Seite liegt auf einem Server.",
+   "<strong>„Änderungen gelten sofort überall.“</strong> Caches behalten alte Antworten bis die TTL abläuft.",
+   "<strong>„DNS ist verschlüsselt.“</strong> Klassisches DNS ist Klartext; DNS over HTTPS (DoH) ergänzt TLS."
+  ],
+  "related": [
+   "http",
+   "hosting",
+   "udp",
+   "firewalls"
+  ],
+  "quiz": [
+   {
+    "q": "Welcher Eintrag ordnet einem Namen eine IPv4-Adresse zu?",
+    "options": [
+     "MX",
+     "A",
+     "CNAME",
+     "TXT"
+    ],
+    "answer": 1,
+    "explain": "Ein A-Record enthält eine IPv4-Adresse."
+   },
+   {
+    "q": "Welchen Server fragt der Resolver zuerst?",
+    "options": [
+     "Autoritativ",
+     "TLD",
+     "Root",
+     "Webserver"
+    ],
+    "answer": 2,
+    "explain": "Root → TLD → autoritativ."
+   }
+  ]
+ },
+ {
+  "id": "http",
+  "category": "networking",
+  "title": "HTTP",
+  "term": "HTTP",
+  "short": "Das Anfrage/Antwort-Protokoll, mit dem Browser und Server Webinhalte austauschen.",
+  "image": "/images/http.svg",
+  "keywords": [
+   "HTTP",
+   "Hypertext Transfer Protocol",
+   "HTTP-Anfrage",
+   "HTTP-Anfragen",
+   "HTTP-Antwort"
+  ],
+  "simple": "<p>HTTP ist die Sprache des Webs. Dein Browser schickt eine kurze, strukturierte Anfrage („GET mir /index.html“), der Server antwortet mit einem Statuscode („200 OK“) und dem Inhalt. Jede Seite, jedes Bild und jeder API-Aufruf reist so.</p>",
+  "internals": "<p>Eine Anfrage hat eine Methode (GET, POST, PUT, PATCH, DELETE), einen Pfad, Header und optional einen Body. Eine Antwort hat einen Statuscode, Header und einen Body.</p>\n<p>HTTP ist zustandslos: Jede Anfrage steht für sich, deshalb nutzen Logins Cookies oder Zugriffstoken. Es läuft auf TCP (HTTP/1.1 und HTTP/2) oder QUIC über UDP (HTTP/3). HTTP/1.1 nutzt Verbindungen mehrfach; HTTP/2 schickt viele Anfragen parallel über eine Verbindung.</p>\n<p>Statuscodes: 2xx Erfolg, 3xx Weiterleitung, 4xx Client-Fehler (404), 5xx Server-Fehler.</p>",
+  "example": "<p>Das Öffnen einer Nachrichtenseite löst Dutzende HTTP-Anfragen aus: eine für das HTML, dann je eine pro Bild, Stylesheet und Skript. Die Entwicklertools des Browsers (Tab „Netzwerk“) zeigen jede mit Methode, Statuscode und Dauer.</p>",
+  "code": {
+   "lang": "http",
+   "source": "GET /api/users/7 HTTP/1.1\nHost: api.example.com\nAccept: application/json\n\nHTTP/1.1 200 OK\nContent-Type: application/json\nCache-Control: max-age=60\n\n{\"id\": 7, \"name\": \"Ada\"}"
+  },
+  "misconceptions": [
+   "<strong>„HTTP ist sicher.“</strong> Reines HTTP kann jeder auf dem Weg mitlesen – HTTPS verwenden.",
+   "<strong>„GET darf Daten ändern.“</strong> GET sollte nie Daten ändern; Caches und Crawler wiederholen es.",
+   "<strong>„404 heißt, der Server ist aus.“</strong> Der Server läuft – nur die Ressource existiert nicht."
+  ],
+  "related": [
+   "https",
+   "rest-apis",
+   "tcp",
+   "dns",
+   "json"
+  ],
+  "quiz": [
+   {
+    "q": "Welche Methode liest Daten?",
+    "options": [
+     "POST",
+     "GET",
+     "DELETE",
+     "PATCH"
+    ],
+    "answer": 1,
+    "explain": "GET liest Daten ohne Nebenwirkungen."
+   },
+   {
+    "q": "Was bedeutet ein 5xx-Statuscode?",
+    "options": [
+     "Client-Fehler",
+     "Weiterleitung",
+     "Server-Fehler",
+     "Erfolg"
+    ],
+    "answer": 2,
+    "explain": "5xx = der Server hat versagt."
+   }
+  ]
+ },
+ {
+  "id": "https",
+  "category": "networking",
+  "title": "HTTPS",
+  "term": "HTTPS",
+  "short": "HTTP, geschützt durch TLS-Verschlüsselung.",
+  "image": "/images/https.svg",
+  "keywords": [
+   "HTTPS"
+  ],
+  "simple": "<p>HTTPS ist HTTP in einem verschlossenen, fälschungssicheren Umschlag. Niemand unterwegs – das Café-WLAN, dein Provider – kann mitlesen oder etwas ändern, und ein Zertifikat beweist, dass du mit der echten Website sprichst. Das ist das Schloss im Browser.</p>",
+  "internals": "<ol><li>Der Browser öffnet eine TCP-Verbindung zu Port 443.</li>\n<li><strong>TLS-Handshake:</strong> Der Server schickt sein Zertifikat; der Browser prüft, ob eine vertrauenswürdige Zertifizierungsstelle es signiert hat und ob es zur Domain passt.</li>\n<li>Beide Seiten führen einen Schlüsselaustausch (Diffie-Hellman, mit Public-Key-Kryptografie) durch und einigen sich auf ein gemeinsames Geheimnis, ohne es je zu senden.</li>\n<li>Der gesamte HTTP-Verkehr wird dann mit schneller symmetrischer Verschlüsselung (z. B. AES) verschlüsselt und gegen Manipulation geschützt.</li></ol>\n<p>TLS bietet Vertraulichkeit, Integrität und Server-Authentifizierung.</p>",
+  "example": "<p>Im öffentlichen WLAN loggst du dich bei deiner Bank ein. Ohne HTTPS könnte jeder im Netz dein Passwort lesen. Mit HTTPS sieht man nur, dass du dich mit der Domain der Bank verbunden hast – nicht, was du gesendet hast.</p>",
+  "code": {
+   "lang": "bash",
+   "source": "# Inspect a site's TLS certificate\nopenssl s_client -connect example.com:443 -servername example.com </dev/null 2>/dev/null \\\n  | openssl x509 -noout -subject -issuer -dates\n\n# Free certificate for your own server (Let's Encrypt)\nsudo certbot --nginx -d mysite.example"
+  },
+  "misconceptions": [
+   "<strong>„Das Schloss heißt, die Seite ist vertrauenswürdig.“</strong> Es beweist nur die verschlüsselte Verbindung zu dieser Domain – auch Betrüger haben Zertifikate.",
+   "<strong>„HTTPS verbirgt, welche Seite ich besuche.“</strong> Der Domainname ist meist trotzdem sichtbar (DNS und TLS-Handshake).",
+   "<strong>„HTTPS ist langsam.“</strong> Modernes TLS 1.3 kostet nur einen zusätzlichen Hin- und Rückweg."
+  ],
+  "related": [
+   "http",
+   "encryption",
+   "authentication",
+   "tcp"
+  ],
+  "quiz": [
+   {
+    "q": "Welchen Standardport nutzt HTTPS?",
+    "options": [
+     "80",
+     "22",
+     "443",
+     "53"
+    ],
+    "answer": 2,
+    "explain": "HTTPS nutzt Port 443."
+   },
+   {
+    "q": "Was beweist das Zertifikat?",
+    "options": [
+     "Die Seite ist ehrlich",
+     "Der Server ist für die Domain berechtigt",
+     "Die Seite ist schnell",
+     "Der Nutzer ist eingeloggt"
+    ],
+    "answer": 1,
+    "explain": "Ein gültiges Zertifikat beweist, dass der Server für diese Domain berechtigt ist."
+   }
+  ]
+ },
+ {
+  "id": "tcp",
+  "category": "networking",
+  "title": "TCP",
+  "term": "TCP",
+  "short": "Ein zuverlässiges Transportprotokoll: alle Daten kommen an, in Reihenfolge, ohne Duplikate.",
+  "image": "/images/tcp-udp.svg",
+  "keywords": [
+   "TCP",
+   "Transmission Control Protocol",
+   "TCP-Verbindung",
+   "TCP-Verbindungen"
+  ],
+  "simple": "<p>TCP ist ein Einschreiben-Dienst für Daten. Es prüft zuerst, ob die Gegenseite bereit ist, nummeriert jedes Stück, wartet auf Bestätigung und sendet Verlorenes erneut. Langsamer als UDP – aber nichts geht verloren.</p>",
+  "internals": "<p><strong>Verbindungsaufbau:</strong> ein Drei-Wege-Handshake – <code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>.</p>\n<p><strong>Zuverlässigkeit:</strong> Jedes Byte hat eine Sequenznummer; der Empfänger schickt Bestätigungen (ACKs). Fehlende Daten werden nach einem Timeout neu gesendet, vertauschte neu sortiert.</p>\n<p><strong>Fluss- und Staukontrolle:</strong> Der Sender passt sein Tempo an den Puffer des Empfängers und die Netzlast an – darum werden Downloads allmählich schneller.</p>\n<p>Eine Verbindung wird durch Quell-IP-Adresse + Port und Ziel-IP + Port bestimmt. HTTP/1.1, HTTP/2, SSH und E-Mail nutzen TCP.</p>",
+  "example": "<p>Download einer 1-GB-Datei: Unterwegs gehen Pakete verloren, aber TCP sendet sie still neu – die Datei auf deiner Festplatte ist Byte für Byte identisch mit dem Original.</p>",
+  "code": {
+   "lang": "python",
+   "source": "# A tiny TCP echo server and client on localhost (no external network)\nimport socket, threading\n\ndef serve():\n    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:   # SOCK_STREAM = TCP\n        s.bind((\"127.0.0.1\", 5050)); s.listen()\n        conn, _ = s.accept()            # handshake completed here\n        with conn:\n            conn.sendall(conn.recv(1024).upper())\n\nthreading.Thread(target=serve, daemon=True).start()\nimport time; time.sleep(0.2)\n\nwith socket.create_connection((\"127.0.0.1\", 5050)) as c:          # SYN → SYN-ACK → ACK\n    c.sendall(b\"hello tcp\")\n    print(c.recv(1024))                 # b'HELLO TCP'"
+  },
+  "misconceptions": [
+   "<strong>„TCP ist immer besser als UDP.“</strong> Bei Live-Video oder Spielen verursacht das Warten auf neu gesendete Daten Ruckler.",
+   "<strong>„TCP sendet Nachrichten.“</strong> Es sendet einen Bytestrom; Anwendungen müssen Nachrichtengrenzen selbst markieren.",
+   "<strong>„Der Handshake verschlüsselt die Verbindung.“</strong> Nein – Verschlüsselung kommt von TLS obendrauf."
+  ],
+  "related": [
+   "udp",
+   "http",
+   "firewalls",
+   "ssh"
+  ],
+  "quiz": [
+   {
+    "q": "Welche Reihenfolge hat der TCP-Handshake?",
+    "options": [
+     "ACK, SYN, SYN-ACK",
+     "SYN, SYN-ACK, ACK",
+     "SYN, ACK, FIN",
+     "HALLO, OK, LOS"
+    ],
+    "answer": 1,
+    "explain": "SYN → SYN-ACK → ACK."
+   },
+   {
+    "q": "Was macht TCP mit verlorenen Daten?",
+    "options": [
+     "Ignoriert sie",
+     "Sendet sie erneut",
+     "Verschlüsselt sie",
+     "Schickt sie an DNS"
+    ],
+    "answer": 1,
+    "explain": "Unbestätigte Daten werden erneut gesendet."
+   }
+  ]
+ },
+ {
+  "id": "udp",
+  "category": "networking",
+  "title": "UDP",
+  "term": "UDP",
+  "short": "Ein leichtgewichtiges Transportprotokoll, das Pakete ohne Garantien sendet.",
+  "image": "/images/udp.svg",
+  "keywords": [
+   "UDP",
+   "User Datagram Protocol",
+   "Datagramm",
+   "Datagramme"
+  ],
+  "simple": "<p>UDP ist wie Postkarten in den Briefkasten werfen: schnell und einfach, kein Warten – aber eine Karte kann zu spät, in falscher Reihenfolge oder gar nicht ankommen. Perfekt, wenn Tempo wichtiger ist als Perfektion.</p>",
+  "internals": "<p>Ein UDP-Datagramm hat nur einen 8-Byte-Header: Quellport, Zielport, Länge und Prüfsumme. Kein Handshake, keine Bestätigungen, kein erneutes Senden, keine Reihenfolge, keine Staukontrolle.</p>\n<p>Anwendungen, die etwas Zuverlässigkeit brauchen, bauen genau das obendrauf. Bekanntestes Beispiel ist QUIC, die Basis von HTTP/3: Es ergänzt Verschlüsselung, Reihenfolge pro Stream und schnelle Fehlerbehebung auf UDP.</p>\n<p>Typische Nutzer: DNS (eine kleine Frage, eine kleine Antwort), Videoanrufe, Onlinespiele, Livestreams, VPN-Tunnel.</p>",
+  "example": "<p>Im Videoanruf bedeutet ein verlorenes Paket einen winzigen Aussetzer von 20 ms. Mit TCP würde der ganze Stream einfrieren, bis das Paket neu gesendet ist – viel schlimmer im Live-Gespräch.</p>",
+  "code": {
+   "lang": "python",
+   "source": "# UDP on localhost: no connection, no handshake, no delivery guarantee\nimport socket\n\nrx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)    # SOCK_DGRAM = UDP\nrx.bind((\"127.0.0.1\", 5353))\n\ntx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ntx.sendto(b\"frame 1\", (\"127.0.0.1\", 5353))              # fire and forget\n\ndata, sender = rx.recvfrom(1024)\nprint(data, sender)"
+  },
+  "misconceptions": [
+   "<strong>„UDP ist unzuverlässig, also schlecht.“</strong> Es ist eine bewusste Abwägung; viele Echtzeit-Apps bevorzugen es.",
+   "<strong>„UDP ist immer schneller.“</strong> Es hat weniger Overhead, aber das Netz selbst ist gleich schnell.",
+   "<strong>„Moderner Webverkehr ist nur TCP.“</strong> HTTP/3 läuft über QUIC auf UDP."
+  ],
+  "related": [
+   "tcp",
+   "dns",
+   "firewalls",
    "http"
   ],
-  "glossary": [
-   "llm",
-   "token",
-   "embedding",
-   "transformer",
-   "attention",
-   "parameter",
-   "context-window",
-   "temperature",
-   "hallucination"
+  "quiz": [
+   {
+    "q": "Was ist typisch für UDP?",
+    "options": [
+     "Drei-Wege-Handshake",
+     "Keine Zustellgarantie",
+     "Garantierte Reihenfolge",
+     "Pflicht-Verschlüsselung"
+    ],
+    "answer": 1,
+    "explain": "UDP sendet ohne Garantien."
+   },
+   {
+    "q": "Welches moderne Protokoll baut auf UDP auf?",
+    "options": [
+     "QUIC / HTTP/3",
+     "SSH",
+     "SMTP",
+     "FTP"
+    ],
+    "answer": 0,
+    "explain": "QUIC (genutzt von HTTP/3) läuft auf UDP."
+   }
+  ]
+ },
+ {
+  "id": "vps",
+  "category": "infrastructure",
+  "title": "VPS (Virtual Private Server)",
+  "term": "VPS",
+  "short": "Eine gemietete virtuelle Maschine auf einem geteilten physischen Server, mit voller Kontrolle über das Betriebssystem.",
+  "image": "/images/vps.svg",
+  "keywords": [
+   "VPS",
+   "Virtual Private Server",
+   "virtueller privater Server",
+   "virtuellen Server"
   ],
-  "content": "<p class=\"tip\">💡 <strong>In einem Satz:</strong> Ein [[llm|LLM]] ist eine extrem gut trainierte Autovervollständigung – es sagt immer wieder das nächste Textstück voraus.</p>\n<h3>Vom Text zur Antwort</h3>\n<ol>\n<li><strong>Tokenisieren:</strong> Text wird in [[token|Tokens]] (Wortteile) zerlegt, jedes bekommt eine ID.</li>\n<li><strong>Einbetten:</strong> Jede ID wird zu einem [[embedding|Embedding]] – einem Vektor, der Bedeutung erfasst.</li>\n<li><strong>Transformieren:</strong> Viele [[transformer|Transformer]]-Schichten lassen Tokens über [[attention|Self-Attention]] Informationen austauschen.</li>\n<li><strong>Vorhersagen:</strong> Das Modell gibt für jeden möglichen nächsten Token eine Wahrscheinlichkeit aus, wählt einen, hängt ihn an und wiederholt („autoregressiv“).</li>\n</ol>\n<pre><code>attention(Q, K, V) = softmax(Q·Kᵀ / √d) · V</code></pre>\n<h3>Training vs. Inferenz</h3>\n<p><strong>Training</strong> passt Milliarden [[parameter|Parameter]] an, damit Vorhersagen besser werden (Vortraining auf riesigen Texten, dann Feintuning und RLHF, damit es hilfreich wird). <strong>Inferenz</strong> heißt, das fertige Modell zum Erzeugen von Text zu nutzen – die Parameter ändern sich dabei nicht mehr.</p>\n<h3>Regler und Grenzen</h3>\n<ul>\n<li>[[temperature|Temperatur]] / Top-p: wie zufällig der nächste Token gewählt wird.</li>\n<li>[[context-window|Kontextfenster]]: wie viele Tokens das Modell auf einmal sieht.</li>\n<li>[[hallucination|Halluzination]]: Das Modell schreibt, was <em>plausibel</em> ist, nicht was <em>geprüft</em> ist – wichtige Fakten also prüfen oder mit Suche (RAG) absichern.</li>\n</ul>"
+  "simple": "<p>Ein VPS ist wie eine Mietwohnung in einem großen Haus: Das Haus (der physische Server) wird geteilt, aber deine Wohnung ist privat, hat einen eigenen Schlüssel, und du richtest sie ein, wie du willst. Du bekommst Root-Zugriff auf dein eigenes Linux-System für ein paar Euro im Monat.</p>",
+  "internals": "<p>Ein <strong>Hypervisor</strong> (z. B. KVM) teilt eine physische Maschine in mehrere virtuelle Maschinen. Jede VM bekommt einen festen Anteil an CPU, RAM und Festplatte und hat einen eigenen Kernel und ein eigenes Betriebssystem, isoliert von den Nachbarn.</p>\n<p>Du bekommst eine öffentliche IP-Adresse und verbindest dich per SSH. Ab dann bist du Administrator: Software installieren, Firewall einrichten, Updates und Backups. Im Vergleich zu Containern sind VMs schwerer, aber stärker isoliert.</p>",
+  "example": "<p>Ein Student mietet einen VPS mit 2 CPUs / 4 GB, zeigt seine Domain per A-Record im DNS darauf und betreibt seine Web-App in Docker hinter HTTPS – ein komplettes Produktiv-Setup für den Preis eines Kaffees im Monat.</p>",
+  "code": {
+   "lang": "bash",
+   "source": "# First steps on a fresh VPS (Ubuntu)\nssh root@203.0.113.10                     # log in with your SSH key\nadduser deploy && usermod -aG sudo deploy # never work as root\napt update && apt upgrade -y\nufw allow OpenSSH && ufw allow 443/tcp && ufw enable   # firewall\napt install -y docker.io                   # run apps in containers"
+  },
+  "misconceptions": [
+   "<strong>„Ein VPS wird für mich verwaltet.“</strong> Meist nicht – Updates, Sicherheit und Backups sind deine Aufgabe.",
+   "<strong>„Ein VPS ist ein eigener physischer Server.“</strong> Er teilt sich die Hardware mit anderen Kunden.",
+   "<strong>„Root-Login mit Passwort ist okay.“</strong> SSH-Schlüssel und einen Nicht-Root-Benutzer verwenden."
+  ],
+  "related": [
+   "hosting",
+   "linux",
+   "ssh",
+   "docker",
+   "firewalls"
+  ],
+  "quiz": [
+   {
+    "q": "Was trennt VPS auf einer physischen Maschine?",
+    "options": [
+     "DNS",
+     "Ein Hypervisor",
+     "Ein CDN",
+     "JSON"
+    ],
+    "answer": 1,
+    "explain": "Der Hypervisor erzeugt und isoliert die virtuellen Maschinen."
+   },
+   {
+    "q": "Wer spielt bei einem unverwalteten VPS meist Sicherheitsupdates ein?",
+    "options": [
+     "Der Anbieter",
+     "Du",
+     "Niemand, das geht automatisch",
+     "Der DNS-Resolver"
+    ],
+    "answer": 1,
+    "explain": "Bei einem unverwalteten VPS bist du der Administrator."
+   }
+  ]
+ },
+ {
+  "id": "hosting",
+  "category": "infrastructure",
+  "title": "Hosting & Domains",
+  "term": "Hosting",
+  "short": "Deine Website oder App auf einem Server betreiben, der aus dem Internet erreichbar ist.",
+  "image": "/images/hosting.svg",
+  "keywords": [
+   "Hosting",
+   "Webhosting",
+   "Hosting-Anbieter",
+   "Hoster",
+   "Domain",
+   "Domains",
+   "Domainname",
+   "Domainnamen",
+   "CDN",
+   "CDNs",
+   "Content Delivery Network"
+  ],
+  "simple": "<p>Um eine Website online zu bringen, brauchst du drei Dinge: eine <strong>Domain</strong> (den Namen, gemietet bei einem Registrar), <strong>DNS</strong> (den Wegweiser vom Namen zum Server) und <strong>Hosting</strong> (einen Rechner, der deine Dateien speichert und rund um die Uhr Anfragen beantwortet). Ein CDN kann Kopien nah an deine Besucher bringen.</p>",
+  "internals": "<p><strong>Hosting-Arten:</strong> statisches Hosting (nur Dateien, z. B. GitHub Pages), Shared Hosting (viele Seiten auf einem Server), ein VPS (eigener virtueller Server), verwaltete Plattformen, die deinen Code ausführen, und Serverless-Funktionen.</p>\n<p><strong>Der Weg einer Anfrage:</strong> Besucher → DNS-Abfrage → (CDN-Edge) → Webserver wie nginx → deine App. Der Webserver beendet HTTPS mit einem TLS-Zertifikat.</p>\n<p><strong>CDN:</strong> Ein Content Delivery Network hält zwischengespeicherte Kopien auf Servern weltweit, senkt die Latenz und schützt den Ursprungsserver vor Lastspitzen.</p>",
+  "example": "<p>Diese Lern-App liegt auf GitHub Pages: statische Dateien, per HTTPS aus GitHubs CDN ausgeliefert, unter <code>marcel899.github.io</code>. Für eine eigene Domain braucht es nur einen DNS-Eintrag.</p>",
+  "code": {
+   "lang": "nginx",
+   "source": "# /etc/nginx/sites-available/mysite – serve a static site over HTTPS\nserver {\n    listen 443 ssl;\n    server_name mysite.example;\n\n    ssl_certificate     /etc/letsencrypt/live/mysite.example/fullchain.pem;\n    ssl_certificate_key /etc/letsencrypt/live/mysite.example/privkey.pem;\n\n    root /var/www/mysite;          # your HTML, CSS, JS\n    index index.html;\n}\n\nserver {                           # redirect plain HTTP to HTTPS\n    listen 80;\n    server_name mysite.example;\n    return 301 https://$host$request_uri;\n}"
+  },
+  "misconceptions": [
+   "<strong>„Mit einer Domain habe ich eine Website.“</strong> Eine Domain ist nur ein Name; Hosting brauchst du trotzdem.",
+   "<strong>„Statische Seiten können nicht interaktiv sein.“</strong> Sie können viel JavaScript ausführen – nur keinen Servercode.",
+   "<strong>„Ein CDN ist nur für große Firmen.“</strong> Viele Hoster bieten eines gratis an."
+  ],
+  "related": [
+   "vps",
+   "dns",
+   "https",
+   "docker",
+   "linux"
+  ],
+  "quiz": [
+   {
+    "q": "Was verbindet deine Domain mit deinem Server?",
+    "options": [
+     "Eine Firewall",
+     "Ein DNS-Eintrag",
+     "Eine JSON-Datei",
+     "Ein Docker-Image"
+    ],
+    "answer": 1,
+    "explain": "DNS-Einträge (z. B. ein A-Record) zeigen von der Domain auf den Server."
+   },
+   {
+    "q": "Wofür ist ein CDN hauptsächlich da?",
+    "options": [
+     "Passwörter speichern",
+     "Zwischengespeicherte Kopien nah bei Nutzern ausliefern",
+     "Code kompilieren",
+     "Domains vergeben"
+    ],
+    "answer": 1,
+    "explain": "CDNs senken die Latenz durch nahe Edge-Server."
+   }
+  ]
+ },
+ {
+  "id": "linux",
+  "category": "infrastructure",
+  "title": "Linux-Grundlagen",
+  "term": "Linux",
+  "short": "Das Open-Source-Betriebssystem, auf dem die meisten Server, Container und die Cloud laufen.",
+  "image": "/images/linux.svg",
+  "keywords": [
+   "Linux",
+   "Ubuntu",
+   "Debian",
+   "Distribution",
+   "Distributionen"
+  ],
+  "simple": "<p>Linux ist das Betriebssystem hinter fast jedem Server im Internet. Statt Symbole anzuklicken, tippen Administratoren Befehle in eine Shell. Klingt altmodisch, ist aber schnell, automatisierbar und funktioniert per SSH von überall gleich.</p>",
+  "internals": "<p>Der <strong>Kernel</strong> verwaltet Hardware, Prozesse, Speicher, Dateien und das Netzwerk. Alles andere – Shell, Werkzeuge, Server – läuft darüber im User Space. Eine <strong>Distribution</strong> (Ubuntu, Debian, Fedora …) bündelt Kernel, Werkzeuge und einen Paketmanager (<code>apt</code>, <code>dnf</code>).</p>\n<p>Kernideen: <strong>Alles ist eine Datei</strong> in einem Baum ab <code>/</code>; jede Datei hat <strong>Rechte</strong> für Besitzer, Gruppe und andere (Lesen/Schreiben/Ausführen); der Benutzer <code>root</code> darf alles, darum nutzt man <code>sudo</code> für einzelne Admin-Befehle; Dienste verwaltet <code>systemd</code>; Logs liegen in <code>/var/log</code>.</p>",
+  "example": "<p>Eine Website ist down. Du verbindest dich per SSH mit dem Server, startest <code>systemctl status nginx</code>, siehst den Absturz, liest den Grund in <code>/var/log/nginx/error.log</code> (ein Tippfehler in der Konfiguration), korrigierst ihn und startest neu – in zwei Minuten vom Laptop aus.</p>",
+  "code": {
+   "lang": "bash",
+   "source": "pwd                      # where am I?          → /home/ada\nls -la                   # list files incl. hidden ones and permissions\ncd /var/log && tail -f syslog   # follow a log file live\ncat /etc/os-release      # which distribution?\nps aux | grep nginx      # running processes\nsudo systemctl restart nginx    # restart a service as admin\nchmod 600 ~/.ssh/id_ed25519      # owner read/write only\ndf -h && free -h         # disk and memory usage"
+  },
+  "misconceptions": [
+   "<strong>„Linux ist nur für Experten.“</strong> Ein Dutzend Befehle deckt die meiste Serverarbeit ab.",
+   "<strong>„Immer als root arbeiten.“</strong> Ein falscher Befehl kann das System löschen – normalen Benutzer und sudo nutzen.",
+   "<strong>„Docker-Container sind kein Linux.“</strong> Sie nutzen den Linux-Kernel des Hosts."
+  ],
+  "related": [
+   "ssh",
+   "vps",
+   "docker",
+   "python"
+  ],
+  "quiz": [
+   {
+    "q": "Welcher Befehl listet Dateien mit Rechten?",
+    "options": [
+     "ls -la",
+     "cd ..",
+     "pwd",
+     "ping"
+    ],
+    "answer": 0,
+    "explain": "ls -la zeigt alle Dateien mit Details."
+   },
+   {
+    "q": "Was macht sudo?",
+    "options": [
+     "Löscht Dateien",
+     "Führt einen Befehl mit Admin-Rechten aus",
+     "Startet die Oberfläche",
+     "Verschlüsselt die Festplatte"
+    ],
+    "answer": 1,
+    "explain": "sudo führt einen einzelnen Befehl als root aus."
+   }
+  ]
+ },
+ {
+  "id": "ssh",
+  "category": "infrastructure",
+  "title": "SSH (Secure Shell)",
+  "term": "SSH",
+  "short": "Ein verschlüsseltes Protokoll, um sich auf entfernten Rechnern anzumelden und sie zu steuern.",
+  "image": "/images/ssh.svg",
+  "keywords": [
+   "SSH",
+   "Secure Shell",
+   "SSH-Schlüssel"
+  ],
+  "simple": "<p>SSH gibt dir ein Terminal auf einem weit entfernten Rechner, als säßest du davor – durch einen verschlüsselten Tunnel, den niemand lesen kann. Statt mit Passwort weist du dich meist mit einem Schlüsselpaar aus.</p>",
+  "internals": "<ol><li>Der Client öffnet eine TCP-Verbindung zu Port 22.</li>\n<li>Der Server weist sich mit seinem Host-Schlüssel aus (du bestätigst den Fingerabdruck einmal; er landet in <code>known_hosts</code>).</li>\n<li>Beide Seiten führen einen Schlüsselaustausch durch und erzeugen Sitzungsschlüssel – alles danach ist verschlüsselt.</li>\n<li>Du authentifizierst dich: Der Server hat deinen <strong>öffentlichen Schlüssel</strong> in <code>~/.ssh/authorized_keys</code> und lässt dich eine Aufgabe mit deinem <strong>privaten Schlüssel</strong> signieren, der deinen Laptop nie verlässt (Public-Key-Kryptografie).</li></ol>\n<p>SSH kann auch Dateien kopieren (<code>scp</code>, <code>sftp</code>) und Ports weiterleiten (Tunnel).</p>",
+  "example": "<p>Du spielst ein Update auf deinen VPS: <code>ssh myvps</code>, <code>git pull</code>, <code>docker compose up -d</code>. Danach schaltest du Passwort-Logins in <code>/etc/ssh/sshd_config</code> ab – Bots, die Passwörter raten, kommen nicht weiter.</p>",
+  "code": {
+   "lang": "bash",
+   "source": "ssh-keygen -t ed25519 -C \"laptop\"          # create a key pair\nssh-copy-id deploy@203.0.113.10             # put the public key on the server\nssh deploy@203.0.113.10                     # log in – no password needed\n\n# ~/.ssh/config – short aliases\nHost myvps\n    HostName 203.0.113.10\n    User deploy\n    IdentityFile ~/.ssh/id_ed25519\n\nscp report.pdf myvps:/home/deploy/          # copy a file over SSH\nssh -L 8080:localhost:80 myvps              # tunnel: local 8080 → server's port 80"
+  },
+  "misconceptions": [
+   "<strong>„Meinen privaten Schlüssel kann ich teilen.“</strong> Niemals – wer ihn hat, kann sich als du anmelden. Nur den öffentlichen teilen.",
+   "<strong>„Passwörter sind so gut wie Schlüssel.“</strong> Schlüssel sind viel schwerer zu erraten oder abzufischen.",
+   "<strong>„Ein anderer Port macht SSH sicher.“</strong> Er reduziert Log-Rauschen, ist aber kein echter Schutz – Schlüssel und Firewall sind es."
+  ],
+  "related": [
+   "linux",
+   "vps",
+   "encryption",
+   "authentication",
+   "tcp"
+  ],
+  "quiz": [
+   {
+    "q": "Welcher Schlüssel kommt auf den Server?",
+    "options": [
+     "Privater Schlüssel",
+     "Öffentlicher Schlüssel",
+     "Beide",
+     "Keiner"
+    ],
+    "answer": 1,
+    "explain": "Der öffentliche kommt in authorized_keys; der private bleibt bei dir."
+   },
+   {
+    "q": "Welchen Port nutzt SSH standardmäßig?",
+    "options": [
+     "22",
+     "80",
+     "443",
+     "53"
+    ],
+    "answer": 0,
+    "explain": "SSH nutzt TCP-Port 22."
+   }
+  ]
+ },
+ {
+  "id": "docker",
+  "category": "infrastructure",
+  "title": "Docker & Container",
+  "term": "Docker",
+  "short": "Ein Werkzeug, das eine App mit allem Nötigen in einen portablen Container packt.",
+  "image": "/images/docker.svg",
+  "keywords": [
+   "Docker",
+   "Dockerfile",
+   "docker compose"
+  ],
+  "simple": "<p>Ein Container ist ein Schiffscontainer für Software: deine App plus genau die Bibliotheken und Einstellungen, die sie braucht, in einer versiegelten Kiste. Die Kiste läuft auf dem Laptop, einem VPS oder in der Cloud gleich – kein „bei mir funktioniert’s aber“ mehr.</p>",
+  "internals": "<p>Ein <strong>Dockerfile</strong> beschreibt, wie ein <strong>Image</strong> gebaut wird: Basissystem, installierte Pakete, dein Code, der Startbefehl. Jeder Schritt ist eine zwischengespeicherte Schicht.</p>\n<p>Ein <strong>Container</strong> ist eine laufende Instanz eines Images. Anders als eine VM bootet er keinen eigenen Kernel – er teilt sich den Linux-Kernel des Hosts. Die Isolation kommt von Kernel-Funktionen: <em>Namespaces</em> (eigene Prozessliste, eigenes Netzwerk, eigene Dateisicht) und <em>cgroups</em> (Grenzen für CPU und RAM). Deshalb starten Container in Millisekunden und brauchen wenig Speicher.</p>\n<p>Images werden über Registries geteilt; <code>docker compose</code> startet mehrere Container (App + Datenbank) zusammen.</p>",
+  "example": "<p>Die App eines Teams braucht Python 3.12, PostgreSQL und Redis. Mit einer <code>compose.yaml</code> startet jeder Entwickler <code>docker compose up</code> und hat in Sekunden den identischen Stack – und dieselben Images laufen produktiv auf dem VPS.</p>",
+  "code": {
+   "lang": "dockerfile",
+   "source": "# Dockerfile – package a small Python web app\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"python\", \"-m\", \"http.server\", \"8000\"]\n\n# Build and run:\n#   docker build -t myapp .\n#   docker run -d -p 8080:8000 myapp     # host port 8080 → container port 8000"
+  },
+  "misconceptions": [
+   "<strong>„Ein Container ist eine kleine VM.“</strong> Er teilt den Host-Kernel; eine VM hat einen eigenen.",
+   "<strong>„Daten im Container bleiben erhalten.“</strong> Sie verschwinden mit dem Container, außer du nutzt ein Volume.",
+   "<strong>„Container sind automatisch sicher.“</strong> Die Isolation ist schwächer als bei VMs; nicht als root laufen lassen, Images aktuell halten."
+  ],
+  "related": [
+   "linux",
+   "vps",
+   "hosting",
+   "python"
+  ],
+  "quiz": [
+   {
+    "q": "Was teilt ein Container mit dem Host?",
+    "options": [
+     "Nichts",
+     "Den Kernel",
+     "Den Monitor",
+     "Die DNS-Einträge"
+    ],
+    "answer": 1,
+    "explain": "Container teilen sich den Linux-Kernel des Hosts."
+   },
+   {
+    "q": "Was ist ein Image?",
+    "options": [
+     "Ein laufender Container",
+     "Die Vorlage, aus der ein Container gestartet wird",
+     "Ein Screenshot",
+     "Eine Firewall-Regel"
+    ],
+    "answer": 1,
+    "explain": "Ein Image ist die gepackte Vorlage; ein Container ist eine laufende Instanz."
+   }
+  ]
+ },
+ {
+  "id": "encryption",
+  "category": "cybersecurity",
+  "title": "Verschlüsselung",
+  "term": "Verschlüsselung",
+  "short": "Lesbare Daten in unlesbare verwandeln, die nur jemand mit dem richtigen Schlüssel zurückverwandeln kann.",
+  "image": "/images/encryption.svg",
+  "keywords": [
+   "Verschlüsselung",
+   "verschlüsselt",
+   "verschlüsselte",
+   "verschlüsselten",
+   "verschlüsseln",
+   "entschlüsseln",
+   "Entschlüsselung",
+   "Chiffretext",
+   "symmetrische Verschlüsselung",
+   "asymmetrische Verschlüsselung",
+   "AES"
+  ],
+  "simple": "<p>Verschlüsselung ist ein Tresor für Daten. Jeder kann den Tresor sehen, aber nur wer den Schlüssel hat, kann ihn öffnen. Deine Nachrichten, Passwörter auf dem Weg zur Website und Dateien auf dem Handy sind so geschützt.</p>",
+  "internals": "<p><strong>Symmetrische Verschlüsselung</strong> (z. B. AES): Derselbe Schlüssel schließt auf und zu. Sehr schnell – für den Großteil der Daten. Problem: Wie tauschen zwei Parteien den Schlüssel sicher aus?</p>\n<p><strong>Asymmetrische / Public-Key-Kryptografie</strong> (z. B. RSA, elliptische Kurven): ein Schlüsselpaar. Den öffentlichen Schlüssel darf jeder haben; nur der passende private Schlüssel kann entschlüsseln oder signieren. Langsamer, daher wird damit ein symmetrischer Schlüssel vereinbart – genau das tun TLS bei HTTPS und SSH.</p>\n<p><strong>Hashing</strong> (z. B. SHA-256) ist verwandt, aber anders: ein Einweg-Fingerabdruck, der nicht umkehrbar ist – für Integritätsprüfungen und zum Speichern von Passwörtern.</p>\n<p>Sicherheit beruht darauf, die Schlüssel geheim zu halten – nicht den Algorithmus.</p>",
+  "example": "<p>Messenger nutzen Ende-zu-Ende-Verschlüsselung: Dein Handy verschlüsselt jede Nachricht mit einem Schlüssel, den nur das Handy deiner Freundin hat. Selbst die Firma, die die Server betreibt, sieht nur Chiffretext.</p>",
+  "code": {
+   "lang": "python",
+   "source": "# Symmetric encryption with the 'cryptography' package (AES under the hood)\nfrom cryptography.fernet import Fernet\n\nkey = Fernet.generate_key()          # keep this secret!\nbox = Fernet(key)\n\ntoken = box.encrypt(b\"meet at 7pm\")\nprint(token)                         # unreadable ciphertext\nprint(box.decrypt(token))            # b'meet at 7pm'\n\n# Hashing is NOT encryption – it cannot be reversed\nimport hashlib\nprint(hashlib.sha256(b\"meet at 7pm\").hexdigest())"
+  },
+  "misconceptions": [
+   "<strong>„Hashing ist Verschlüsselung.“</strong> Verschlüsselung lässt sich mit dem Schlüssel umkehren; ein Hash gar nicht.",
+   "<strong>„Ein selbst erfundener Algorithmus ist sicherer.“</strong> Bewährte Standards nutzen – Eigenbau-Krypto bricht fast immer.",
+   "<strong>„Verschlüsselt heißt anonym.“</strong> Metadaten (wer, wann, wie viel) sind oft trotzdem sichtbar."
+  ],
+  "related": [
+   "https",
+   "ssh",
+   "authentication",
+   "firewalls"
+  ],
+  "quiz": [
+   {
+    "q": "Bei symmetrischer Verschlüsselung …",
+    "options": [
+     "ver- und entschlüsselt derselbe Schlüssel",
+     "werden zwei verschiedene Schlüssel genutzt",
+     "braucht man keinen Schlüssel",
+     "werden Daten gehasht"
+    ],
+    "answer": 0,
+    "explain": "Symmetrisch = ein gemeinsamer Schlüssel."
+   },
+   {
+    "q": "Welchen Schlüssel darfst du öffentlich teilen?",
+    "options": [
+     "Den privaten",
+     "Den öffentlichen",
+     "Den AES-Schlüssel",
+     "Alle"
+    ],
+    "answer": 1,
+    "explain": "Nur der öffentliche Schlüssel ist zum Teilen gedacht."
+   }
+  ]
+ },
+ {
+  "id": "authentication",
+  "category": "cybersecurity",
+  "title": "Authentifizierung & Autorisierung",
+  "term": "Authentifizierung",
+  "short": "Authentifizierung prüft, wer du bist; Autorisierung entscheidet, was du darfst.",
+  "image": "/images/authentication.svg",
+  "keywords": [
+   "Authentifizierung",
+   "authentifizieren",
+   "authentifiziert",
+   "Autorisierung",
+   "Login",
+   "Logins",
+   "Anmeldung",
+   "2FA",
+   "MFA",
+   "Zwei-Faktor-Authentifizierung"
+  ],
+  "simple": "<p>Im Hotel ist das Vorzeigen des Ausweises an der Rezeption <strong>Authentifizierung</strong> („du bist Ada“). Die Schlüsselkarte, die nur Zimmer 214 öffnet, ist <strong>Autorisierung</strong> („Ada darf in 214“). Websites und APIs machen dasselbe mit Passwörtern, Tokens und Berechtigungen.</p>",
+  "internals": "<p><strong>Faktoren:</strong> etwas, das du weißt (Passwort), hast (Handy, Sicherheitsschlüssel) oder bist (Fingerabdruck). Zwei kombiniert = 2FA/MFA.</p>\n<p><strong>Passwörter</strong> werden nie im Klartext gespeichert – nur als langsamer, gesalzener Hash (bcrypt, Argon2). Beim Login wird der Versuch gehasht und verglichen.</p>\n<p><strong>Angemeldet bleiben:</strong> Weil HTTP zustandslos ist, gibt der Server ein Sitzungs-Cookie oder ein Zugriffstoken (oft ein JWT) aus, das der Client bei jeder Anfrage im <code>Authorization</code>-Header mitschickt.</p>\n<p><strong>Delegation:</strong> OAuth erlaubt, einer App begrenzten Zugriff zu geben („Kalender lesen“), ohne ihr das Passwort zu verraten – genutzt von „Anmelden mit …“-Buttons und MCP-Servern.</p>\n<p>Alles muss über HTTPS laufen, sonst können Tokens gestohlen werden.</p>",
+  "example": "<p>Du loggst dich mit Passwort + Code aus deiner Authenticator-App ein. Der Server gibt ein Zugriffstoken zurück, das 1 Stunde gilt. Der Browser hängt es an jeden API-Aufruf; der Server prüft es und deine Rolle („Betrachter“ darf lesen, „Admin“ darf löschen).</p>",
+  "code": {
+   "lang": "python",
+   "source": "# Storing and checking passwords safely (bcrypt hashes with a random salt)\nimport bcrypt\n\nstored = bcrypt.hashpw(b\"correct horse battery staple\", bcrypt.gensalt())\nprint(stored)        # b'$2b$12$…' – this goes into the database, never the password\n\ndef login(attempt: bytes) -> bool:\n    return bcrypt.checkpw(attempt, stored)\n\nprint(login(b\"correct horse battery staple\"))   # True\nprint(login(b\"123456\"))                          # False\n\n# After login, API requests carry a token:\n#   Authorization: Bearer eyJhbGciOiJIUzI1NiJ9…   (e.g. a JWT)"
+  },
+  "misconceptions": [
+   "<strong>„Authentifizierung und Autorisierung sind dasselbe.“</strong> Wer du bist ≠ was du darfst.",
+   "<strong>„Passwörter mit SHA-256 hashen reicht.“</strong> Langsame, gesalzene Passwort-Hashes wie bcrypt oder Argon2 nutzen.",
+   "<strong>„SMS-Codes sind absolut sicher.“</strong> Besser als nichts, aber Authenticator-Apps oder Hardware-Schlüssel sind stärker."
+  ],
+  "related": [
+   "encryption",
+   "https",
+   "apis",
+   "ssh"
+  ],
+  "quiz": [
+   {
+    "q": "Die Identität eines Nutzers prüfen heißt …",
+    "options": [
+     "Autorisierung",
+     "Authentifizierung",
+     "Verschlüsselung",
+     "Caching"
+    ],
+    "answer": 1,
+    "explain": "Authentifizierung = Wer bist du?"
+   },
+   {
+    "q": "Wie sollten Passwörter gespeichert werden?",
+    "options": [
+     "Im Klartext",
+     "Als langsame, gesalzene Hashes",
+     "Base64-kodiert",
+     "In der URL"
+    ],
+    "answer": 1,
+    "explain": "Nur gesalzene Hashes speichern (bcrypt/Argon2)."
+   }
+  ]
+ },
+ {
+  "id": "firewalls",
+  "category": "cybersecurity",
+  "title": "Firewalls",
+  "term": "Firewall",
+  "short": "Ein Filter, der Netzwerkverkehr nach Regeln erlaubt oder blockiert.",
+  "image": "/images/firewalls.svg",
+  "keywords": [
+   "Firewall",
+   "Firewalls",
+   "NAT",
+   "Portweiterleitung"
+  ],
+  "simple": "<p>Eine Firewall ist ein Türsteher vor einem Netzwerk oder Server. Sie prüft jede ein- (und aus-)gehende Verbindung gegen eine Liste: „HTTPS auf Port 443? Rein. Datenbank-Port aus dem Internet? Nicht auf der Liste – blockiert.“</p>",
+  "internals": "<p>Regeln prüfen Quell-/Ziel-IP-Adresse, Port und Protokoll (TCP oder UDP) und entscheiden <em>erlauben</em> oder <em>verweigern</em>. Regeln werden der Reihe nach geprüft; eine gute Grundeinstellung ist „alles Eingehende verweigern, dann nur Nötiges erlauben“.</p>\n<p><strong>Zustandsbehaftete</strong> Firewalls merken sich Verbindungen, die du gestartet hast – Antworten dürfen automatisch zurück. Heimrouter machen das zusammen mit NAT, das deine Geräte auch hinter einer öffentlichen IP versteckt.</p>\n<p>Arten: Host-Firewalls auf dem Server (<code>ufw</code>, <code>nftables</code>), Netzwerk-Firewalls und Cloud-Security-Groups sowie Web Application Firewalls (WAF), die HTTP-Inhalte prüfen.</p>",
+  "example": "<p>Ein VPS betreibt eine Website und eine Datenbank. Die Firewall erlaubt 443 von überall, 22 nur von der IP der Admin und sperrt den Datenbank-Port komplett – selbst wenn das Datenbank-Passwort leakt, erreicht sie niemand aus dem Internet.</p>",
+  "code": {
+   "lang": "bash",
+   "source": "# ufw (Uncomplicated Firewall) on Ubuntu\nsudo ufw default deny incoming     # block everything coming in…\nsudo ufw default allow outgoing    # …but allow the server to reach out\nsudo ufw allow 22/tcp              # SSH (better: only from your IP)\nsudo ufw allow 443/tcp             # HTTPS\nsudo ufw enable\nsudo ufw status numbered\n\n# Only allow SSH from one address:\n# sudo ufw allow from 198.51.100.7 to any port 22 proto tcp"
+  },
+  "misconceptions": [
+   "<strong>„Eine Firewall macht mich komplett sicher.“</strong> Sie blockt unerwünschte Verbindungen, aber keine Fehler in Apps, die du freigibst.",
+   "<strong>„Ping blockieren versteckt meinen Server.“</strong> Portscans finden offene Dienste trotzdem.",
+   "<strong>„Docker-Ports schützt ufw.“</strong> Docker kann ufw-Regeln umgehen – Ports an localhost binden oder sorgfältig konfigurieren."
+  ],
+  "related": [
+   "vps",
+   "ssh",
+   "tcp",
+   "udp",
+   "encryption"
+  ],
+  "quiz": [
+   {
+    "q": "Was ist eine gute Grundregel für eingehenden Verkehr?",
+    "options": [
+     "Alles erlauben",
+     "Alles verweigern, dann Nötiges erlauben",
+     "Nur UDP erlauben",
+     "Nur von DNS erlauben"
+    ],
+    "answer": 1,
+    "explain": "Standardmäßig verweigern mit expliziten Ausnahmen ist am sichersten."
+   },
+   {
+    "q": "Was merkt sich eine zustandsbehaftete Firewall?",
+    "options": [
+     "Passwörter",
+     "Von innen gestartete Verbindungen",
+     "DNS-Einträge",
+     "Tokens"
+    ],
+    "answer": 1,
+    "explain": "Sie verfolgt Verbindungen, damit Antworten zurückdürfen."
+   }
+  ]
+ },
+ {
+  "id": "python",
+  "category": "programming",
+  "title": "Python",
+  "term": "Python",
+  "short": "Eine gut lesbare Allzweck-Programmiersprache – die Hauptsprache für KI und Automatisierung.",
+  "image": "/images/python.svg",
+  "keywords": [
+   "Python",
+   "pip"
+  ],
+  "simple": "<p>Python liest sich fast wie Englisch, daher lernen Anfänger es schnell – trotzdem treibt es KI-Forschung, Webserver, Datenanalyse und unzählige Automatisierungsskripte an. Die meisten KI-Bibliotheken und LLM-SDKs gibt es zuerst für Python.</p>",
+  "internals": "<p>Python wird <strong>interpretiert</strong>: Der Interpreter übersetzt deine <code>.py</code>-Datei in Bytecode und führt ihn aus – kein separater Build-Schritt. Es ist <strong>dynamisch typisiert</strong> (Typen werden zur Laufzeit geprüft; optionale Type Hints helfen Werkzeugen, Fehler zu finden).</p>\n<p>Einrückung legt Codeblöcke fest. Wichtige Datentypen: <code>list</code>, <code>dict</code>, <code>str</code>, <code>int</code>. Pakete installiert man mit <code>pip</code> aus PyPI, am besten in einer virtuellen Umgebung.</p>\n<p>Reines Python ist relativ langsam, aber die schwere Arbeit läuft in Bibliotheken in C/C++/CUDA (NumPy, PyTorch) – deshalb kann Python neuronale Netze auf GPUs steuern.</p>",
+  "example": "<p>Ein 10-Zeilen-Python-Skript liest einen CSV-Export, ruft pro Zeile eine API auf und schreibt einen JSON-Bericht – eine Aufgabe von Stunden läuft jede Nacht in Sekunden.</p>",
+  "code": {
+   "lang": "python",
+   "source": "# Read JSON, filter, and print – a typical small Python task\nimport json\n\ndata = json.loads('''[\n  {\"name\": \"Ada\",   \"role\": \"admin\",  \"logins\": 42},\n  {\"name\": \"Linus\", \"role\": \"viewer\", \"logins\": 7}\n]''')\n\nadmins = [u[\"name\"] for u in data if u[\"role\"] == \"admin\"]\ntotal = sum(u[\"logins\"] for u in data)\n\ndef greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n\nprint(admins, total)       # ['Ada'] 49\nprint(greet(\"Ada\"))"
+  },
+  "misconceptions": [
+   "<strong>„Python ist zu langsam für KI.“</strong> Die schwere Mathematik läuft in optimierten C/CUDA-Bibliotheken, die Python aufruft.",
+   "<strong>„Python ist nur für Anfänger.“</strong> Es läuft in Industrie und Forschung in riesigem Maßstab.",
+   "<strong>„Einrückung ist nur Stil.“</strong> In Python bestimmt sie die Programmstruktur."
+  ],
+  "related": [
+   "json",
+   "sql",
+   "apis",
+   "docker"
+  ],
+  "quiz": [
+   {
+    "q": "Was legt in Python einen Codeblock fest?",
+    "options": [
+     "Geschweifte Klammern",
+     "Einrückung",
+     "Semikolons",
+     "Kommentare"
+    ],
+    "answer": 1,
+    "explain": "Python nutzt Einrückung für Blöcke."
+   },
+   {
+    "q": "Wie installiert man meist Fremdpakete?",
+    "options": [
+     "Nur mit apt",
+     "Mit pip",
+     "Mit ssh",
+     "Per curl nach /etc"
+    ],
+    "answer": 1,
+    "explain": "pip installiert Pakete aus PyPI."
+   }
+  ]
+ },
+ {
+  "id": "json",
+  "category": "programming",
+  "title": "JSON",
+  "term": "JSON",
+  "short": "Ein einfaches Textformat für strukturierte Daten – die gemeinsame Sprache von Web-APIs.",
+  "image": "/images/json.svg",
+  "keywords": [
+   "JSON",
+   "JSON Schema",
+   "JavaScript Object Notation"
+  ],
+  "simple": "<p>JSON schreibt Daten als verschachtelte Listen und benannte Werte in reinem Text. Für Menschen leicht lesbar und von jeder Programmiersprache verarbeitbar – daher nutzen es fast alle APIs, Konfigurationsdateien und LLM-Tool-Aufrufe.</p>",
+  "internals": "<p>Sechs Bausteine: <strong>Objekte</strong> <code>{\"key\": value}</code>, <strong>Arrays</strong> <code>[1, 2]</code>, <strong>Strings</strong> in doppelten Anführungszeichen, <strong>Zahlen</strong>, <code>true/false</code> und <code>null</code>. Sie lassen sich beliebig verschachteln.</p>\n<p>Strenge Regeln: Schlüssel müssen Strings in doppelten Anführungszeichen sein, kein Komma am Ende, keine Kommentare. Text → Daten heißt <em>Parsen</em>; Daten → Text <em>Serialisieren</em>. Über HTTP wird es als <code>Content-Type: application/json</code> gekennzeichnet.</p>\n<p><strong>JSON Schema</strong> beschreibt, wie gültiges JSON aussehen muss (Pflichtfelder, Typen) – für API-Validierung und zur Beschreibung von Tools beim Function Calling.</p>",
+  "example": "<p>Eine Wetter-API liefert <code>{\"city\": \"Berlin\", \"temp_c\": 4.5}</code>. Dein Python-Code macht <code>json.loads(text)[\"temp_c\"]</code> und bekommt <code>4.5</code> als Zahl.</p>",
+  "code": {
+   "lang": "json",
+   "source": "{\n  \"id\": 7,\n  \"name\": \"Ada Lovelace\",\n  \"active\": true,\n  \"roles\": [\"admin\", \"editor\"],\n  \"address\": { \"city\": \"London\", \"zip\": null },\n  \"score\": 98.5\n}"
+  },
+  "misconceptions": [
+   "<strong>„JSON ist JavaScript.“</strong> Es stammt aus der JavaScript-Syntax, ist aber sprachunabhängig.",
+   "<strong>„Einfache Anführungszeichen gehen auch.“</strong> JSON verlangt doppelte.",
+   "<strong>„JSON erlaubt Kommentare.“</strong> Standard-JSON nicht."
+  ],
+  "related": [
+   "rest-apis",
+   "apis",
+   "python",
+   "function-calling"
+  ],
+  "quiz": [
+   {
+    "q": "Was ist gültiges JSON?",
+    "options": [
+     "{name: 'Ada'}",
+     "{\"name\": \"Ada\"}",
+     "{\"name\": \"Ada\",}",
+     "<name>Ada</name>"
+    ],
+    "answer": 1,
+    "explain": "Schlüssel und Strings brauchen doppelte Anführungszeichen; kein Komma am Ende."
+   },
+   {
+    "q": "JSON-Text in eine Datenstruktur umwandeln heißt …",
+    "options": [
+     "Hashen",
+     "Parsen",
+     "Routen",
+     "Tokenisieren"
+    ],
+    "answer": 1,
+    "explain": "Parsen verwandelt Text in Daten."
+   }
+  ]
+ },
+ {
+  "id": "sql",
+  "category": "programming",
+  "title": "SQL & Datenbanken",
+  "term": "SQL",
+  "short": "Die Standardsprache, um Daten in relationalen Datenbanken zu speichern und abzufragen.",
+  "image": "/images/sql.svg",
+  "keywords": [
+   "SQL",
+   "Datenbank",
+   "Datenbanken",
+   "relationale Datenbank",
+   "SQL-Injection",
+   "PostgreSQL",
+   "SQLite",
+   "MySQL"
+  ],
+  "simple": "<p>Eine relationale Datenbank ist eine Sammlung sehr mächtiger Tabellen, die aufeinander verweisen können. Mit SQL stellst du Fragen: „Zeig alle Bestellungen von Kunden aus Berlin, sortiert nach Preis“ – in einem lesbaren Satz.</p>",
+  "internals": "<p>Daten liegen in <strong>Tabellen</strong> aus Zeilen und Spalten. Jede Zeile hat einen <strong>Primärschlüssel</strong>; ein <strong>Fremdschlüssel</strong> verknüpft Zeilen über Tabellen hinweg (eine Bestellung gehört zu einem Nutzer). <code>JOIN</code> verbindet sie bei der Abfrage.</p>\n<p>SQL ist <em>deklarativ</em>: Du sagst, <em>was</em> du willst; der Query Planner der Datenbank entscheidet, <em>wie</em> – mit <strong>Indizes</strong> (wie ein Buchregister), um nicht jede Zeile zu durchsuchen. <strong>Transaktionen</strong> garantieren, dass zusammengehörige Änderungen ganz oder gar nicht passieren (ACID).</p>\n<p>Sicherheit: Nutzereingaben nie in SQL-Strings einfügen – parametrisierte Abfragen nutzen, sonst können Angreifer eigenes SQL ausführen (<em>SQL-Injection</em>).</p>",
+  "example": "<p>Hinter der REST-API eines Onlineshops wird <code>GET /users/7/orders</code> zu <code>SELECT * FROM orders WHERE user_id = ?</code> mit 7 als Parameter. Aus den Zeilen entsteht die JSON-Antwort.</p>",
+  "code": {
+   "lang": "sql",
+   "source": "CREATE TABLE users (\n  id    INTEGER PRIMARY KEY,\n  name  TEXT NOT NULL,\n  city  TEXT\n);\nCREATE TABLE orders (\n  id      INTEGER PRIMARY KEY,\n  user_id INTEGER REFERENCES users(id),\n  total   REAL\n);\n\nINSERT INTO users (name, city) VALUES ('Ada', 'London'), ('Linus', 'Helsinki');\nINSERT INTO orders (user_id, total) VALUES (1, 30.0), (1, 12.5), (2, 99.0);\n\n-- revenue per user, biggest first\nSELECT u.name, SUM(o.total) AS revenue\nFROM users u JOIN orders o ON o.user_id = u.id\nGROUP BY u.name\nORDER BY revenue DESC;"
+  },
+  "misconceptions": [
+   "<strong>„SQL ist eine Datenbank.“</strong> SQL ist die Sprache; PostgreSQL, MySQL und SQLite sind Datenbanken.",
+   "<strong>„Abfragen per Stringverkettung bauen ist okay.“</strong> Das führt zu SQL-Injection – Parameter nutzen.",
+   "<strong>„NoSQL hat SQL ersetzt.“</strong> Beides ist verbreitet; relationale Datenbanken sind für die meisten Apps weiterhin Standard."
+  ],
+  "related": [
+   "python",
+   "vector-databases",
+   "rest-apis",
+   "authentication"
+  ],
+  "quiz": [
+   {
+    "q": "Was schützt vor SQL-Injection?",
+    "options": [
+     "Längere Tabellennamen",
+     "Parametrisierte Abfragen",
+     "Mehr Indizes",
+     "UDP nutzen"
+    ],
+    "answer": 1,
+    "explain": "Parameter trennen Nutzereingaben vom SQL-Code."
+   },
+   {
+    "q": "Was macht ein JOIN?",
+    "options": [
+     "Löscht Tabellen",
+     "Verbindet Zeilen zusammengehöriger Tabellen",
+     "Verschlüsselt Daten",
+     "Erstellt ein Backup"
+    ],
+    "answer": 1,
+    "explain": "JOIN verbindet Zeilen über passende Schlüssel."
+   }
+  ]
+ },
+ {
+  "id": "rest-apis",
+  "category": "programming",
+  "title": "REST-APIs",
+  "term": "REST",
+  "short": "Ein Designstil für Web-APIs, aufgebaut aus Ressourcen, URLs und HTTP-Methoden.",
+  "image": "/images/rest-apis.svg",
+  "keywords": [
+   "REST",
+   "REST-API",
+   "REST-APIs",
+   "RESTful",
+   "Endpunkt",
+   "Endpunkte"
+  ],
+  "simple": "<p>REST ordnet eine API wie einen Aktenschrank: Jedes Ding (Nutzer, Bestellung, Beitrag) hat eine eigene Adresse, und du nutzt wenige Verben – lesen, anlegen, ändern, löschen – auf diesen Adressen. Kennst du das Muster, wirken die meisten APIs vertraut.</p>",
+  "internals": "<p><strong>Ressourcen</strong> sind Substantive in der URL: <code>/users</code> (Sammlung), <code>/users/7</code> (ein Element), <code>/users/7/orders</code> (verschachtelt). Jede URL ist ein <strong>Endpunkt</strong>.</p>\n<p><strong>HTTP-Methoden</strong> sind die Verben: GET lesen, POST anlegen, PUT ersetzen, PATCH ändern, DELETE löschen. <strong>Statuscodes</strong> melden das Ergebnis: 200, 201 Created, 204, 400, 401, 404, 500.</p>\n<p>REST ist zustandslos – jede Anfrage bringt ihre eigene Authentifizierung (Zugriffstoken) mit. Bodies sind meist JSON. Gute APIs bieten Seitenumbruch (<code>?page=2</code>), Filter (<code>?city=Berlin</code>) und Versionierung (<code>/v1/</code>).</p>",
+  "example": "<p>Das Frontend einer To-do-App ruft <code>GET /todos</code> für die Liste auf, <code>POST /todos</code> zum Hinzufügen, <code>PATCH /todos/3</code> mit <code>{\"done\": true}</code> zum Abhaken und <code>DELETE /todos/3</code> zum Löschen.</p>",
+  "code": {
+   "lang": "http",
+   "source": "GET    /users          → 200 list of users\nGET    /users/7        → 200 one user       | 404 if missing\nPOST   /users          → 201 Created        (JSON body = new user)\nPATCH  /users/7        → 200 updated fields\nDELETE /users/7        → 204 No Content\n\nPOST /users HTTP/1.1\nHost: api.example.com\nContent-Type: application/json\nAuthorization: Bearer <token>\n\n{\"name\": \"Ada\"}"
+  },
+  "misconceptions": [
+   "<strong>„Jede HTTP-API ist REST.“</strong> REST heißt ressourcenorientierte URLs und korrekte Methoden – <code>/getUserById?id=7</code> ist eigentlich kein REST.",
+   "<strong>„Für alles POST nehmen.“</strong> Korrekte Methoden sorgen dafür, dass Caches, Browser und Werkzeuge richtig funktionieren.",
+   "<strong>„REST verlangt JSON.“</strong> JSON ist üblich, aber nicht Pflicht."
+  ],
+  "related": [
+   "apis",
+   "http",
+   "json",
+   "sql",
+   "authentication"
+  ],
+  "quiz": [
+   {
+    "q": "Welche Anfrage legt einen neuen Nutzer an?",
+    "options": [
+     "GET /users",
+     "POST /users",
+     "DELETE /users/7",
+     "GET /users/new"
+    ],
+    "answer": 1,
+    "explain": "POST an die Sammlung legt eine Ressource an."
+   },
+   {
+    "q": "Welcher Statuscode passt zu erfolgreichem Anlegen?",
+    "options": [
+     "200",
+     "201",
+     "404",
+     "500"
+    ],
+    "answer": 1,
+    "explain": "201 Created."
+   }
+  ]
  }
 ]

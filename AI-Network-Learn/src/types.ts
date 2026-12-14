@@ -1,8 +1,10 @@
+export interface QuizItem { q: string; options: string[]; answer: number; explain: string }
 export interface Topic {
-  id: string; title: string; content: string; image?: string;
-  keywords?: string[]; related?: string[]; glossary?: string[];
+  id: string; category: string; title: string; term: string; short: string; image: string;
+  keywords: string[]; simple: string; internals: string; example: string;
+  code: { lang: string; source: string }; misconceptions: string[]; related: string[]; quiz: QuizItem[];
 }
-export interface GlossaryTerm { id: string; term: string; definition: string; details: string }
+export interface GlossaryTerm { id: string; term: string; aliases: string[]; definition: string; details: string; topicId?: string }
 export type Difficulty = 'easy' | 'medium' | 'hard';
 export interface HttpAnswer { method: string; path: string; headers: Record<string, string>; body?: unknown }
 interface Base {
