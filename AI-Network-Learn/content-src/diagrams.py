@@ -428,7 +428,53 @@ def d_dns():
         (1, 4, 'example.com A?', ''), (4, 1, '93.184.216.34', 'dash'), (1, 0, 'IP · TTL 300', 'dash')],
         'DNS lookup: device asks resolver, resolver asks root, TLD and authoritative servers')
 
-DIAGRAMS = {
+def d_neural():
+    import random; rnd = random.Random(7)
+    b = []
+    layers = [(70, 3, BLUE, 'Input'), (210, 4, PURPLE, 'Hidden 1'), (330, 4, PURPLE, 'Hidden 2'), (440, 2, GREEN, 'Output')]
+    pos = [[(x, 60 + (200 - (n - 1) * 52) / 2 + i * 52) for i in range(n)] for x, n, c, t in layers]
+    for L in range(3):
+        for (x1, y1) in pos[L]:
+            for (x2, y2) in pos[L + 1]:
+                w = rnd.uniform(-1, 1); c = GREEN if w > 0 else RED
+                b.append(f'<line x1="{x1}" y1="{y1:.0f}" x2="{x2}" y2="{y2:.0f}" stroke="{c}" stroke-width="{0.6 + 2.6 * abs(w):.1f}" opacity="{0.25 + 0.5 * abs(w):.2f}"/>')
+    for (x, n, c, t), ps in zip(layers, pos):
+        b.append(text(x, 40, t, 12, c, weight='700'))
+        for (px, py) in ps:
+            b.append(f'<circle cx="{px}" cy="{py:.0f}" r="15" fill="{LIGHT[c]}" stroke="{c}" stroke-width="2.5"/>')
+    # inputs
+    for (px, py), lab in zip(pos[0], ['pixel 1', 'pixel 2', 'pixel 3']):
+        b.append(text(px - 22, py + 4, lab, 10.5, GREY, anchor='end'))
+    b.append(f'<rect x="6" y="250" width="44" height="44" rx="4" fill="#fff" stroke="{BLUE}" stroke-width="2"/>')
+    for i in range(4):
+        for j in range(4):
+            v = (i * 4 + j * 7) % 5
+            b.append(f'<rect x="{9 + j * 10}" y="{253 + i * 10}" width="9" height="9" fill="{BLUE}" opacity="{0.15 + v * 0.18:.2f}"/>')
+    b.append(text(56, 276, 'image → numbers', 10.5, BLUE, anchor='start'))
+    # outputs
+    for (px, py), (lab, p, c) in zip(pos[3], [('cat', .92, GREEN), ('dog', .08, GREY)]):
+        b.append(f'<rect x="{px + 24}" y="{py - 9:.0f}" width="{p * 45:.0f}" height="18" rx="3" fill="{c}" opacity="{1 if c == GREEN else .45}"/>')
+        b.append(text(px + 28 + p * 45, py + 4, f'{lab} {p:.2f}', 11.5, anchor='start', weight='700'))
+    # zoom on one neuron
+    zx, zy = pos[1][1]
+    b.append(f'<line x1="{zx}" y1="{zy - 15:.0f}" x2="560" y2="74" stroke="{PURPLE}" stroke-dasharray="3 3"/>')
+    b.append(box(560, 14, 152, 120, PURPLE, rx=8))
+    b.append(text(636, 34, 'one neuron', 12, PURPLE, weight='700'))
+    b.append(text(636, 56, 'z = Σ wᵢ·xᵢ + b', 12, mono=True))
+    b.append(f'<path d="M578 116 L620 116 L660 74 L700 74" fill="none" stroke="{PURPLE}" stroke-width="1.5" opacity=".3"/>')
+    b.append(f'<path d="M578 116 L630 116 L694 70" fill="none" stroke="{PURPLE}" stroke-width="2.5"/>')
+    b.append(text(636, 128, 'activation (ReLU)', 10.5, PURPLE))
+    # legend
+    b.append(f'<line x1="566" y1="160" x2="596" y2="160" stroke="{GREEN}" stroke-width="3"/>'); b.append(text(602, 164, 'positive weight', 10.5, anchor='start'))
+    b.append(f'<line x1="566" y1="180" x2="596" y2="180" stroke="{RED}" stroke-width="3"/>'); b.append(text(602, 184, 'negative weight', 10.5, anchor='start'))
+    b.append(text(566, 202, 'thicker = stronger', 10.5, GREY, anchor='start', italic=True))
+    # forward / backward
+    b.append(arrow(110, 300, 440, 300, BLUE, label='① forward pass: compute prediction', ly=-7))
+    b.append(f'<path d="M520 270 C 560 330, 300 345, 120 325" fill="none" stroke="{ORANGE}" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>')
+    b.append(text(380, 352, '② backpropagation: loss → nudge every weight', 11.5, ORANGE, weight='700'))
+    return svg(720, 364, 'Neural network: inputs flow through weighted layers of neurons to output probabilities; backpropagation adjusts the weights', b)
+
+DIAGRAMS = {'neural-networks': d_neural, 
  'llms': d_llms, 'tokens': d_tokens, 'parameters': d_parameters, 'prompting': d_prompting, 'function-calling': d_function_calling, 'apis': d_apis,
  'mcp': d_mcp, 'rag': d_rag, 'embeddings': d_embeddings, 'vector-databases': d_vector_db, 'https': d_https, 'tcp': d_tcp, 'udp': d_udp,
  'vps': d_vps, 'hosting': d_hosting, 'linux': d_linux, 'ssh': d_ssh, 'docker': d_docker, 'encryption': d_encryption,
