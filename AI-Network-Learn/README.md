@@ -1,4 +1,4 @@
-# AI-Network-Learn
+# ByteWise
 
 An offline educational app for networking and LLM fundamentals, with a **Learn** tab (illustrated wiki) and a **Train** tab (interactive exercises). Everything runs locally. The app makes no external network calls and every exercise is simulated.
 

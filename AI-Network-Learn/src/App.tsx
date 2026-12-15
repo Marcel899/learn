@@ -23,7 +23,7 @@ export default function App() {
     <Box sx={{ minHeight: '100vh', bgcolor: 'grey.50' }}>
       <AppBar position="sticky" component="header">
         <Toolbar sx={{ flexWrap: 'wrap', gap: 1 }}>
-          <Typography variant="h6" component="h1" sx={{ mr: 2 }}>AI-Network-Learn</Typography>
+          <Typography variant="h6" component="h1" sx={{ mr: 2 }}>ByteWise</Typography>
           <Tabs
             value={current === -1 ? false : current}
             textColor="inherit"
